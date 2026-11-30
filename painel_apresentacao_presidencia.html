@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Executivo: Avaliação Responsável da Pesquisa (RRA) - CNPq 2027-2029</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    :root {
+      --primary: #0F2A4A;
+      --primary-light: #1E3A8A;
+      --accent: #2563EB;
+      --teal: #0D9488;
+      --amber: #D97706;
+      --rose: #E11D48;
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --presentation-scale: 1.15;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .slide {
+      display: none;
+    }
+    .slide.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-shadow {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    /* Modificador de zoom de apresentação */
+    .scale-normal { font-size: 16px; }
+    .scale-large { font-size: 18px; }
+    .scale-xlarge { font-size: 20px; }
+  </style>
+</head>
+<body id="mainBody" class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col scale-normal">
+
+  <!-- HEADER EXECUTIVO -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-2xl tracking-wider text-white shadow-md">
+          CNPq
+        </div>
+        <div>
+          <div class="flex items-center gap-2 mb-0.5">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-500/25 text-blue-300 border border-blue-400/40 uppercase tracking-wider">
+              Diretoria Científica • DCTI
+            </span>
+            <span class="text-xs text-slate-300 font-medium">Apresentação Olival Freire Jr.</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+            Painel Estratégico: Avaliação Responsável (RRA) — 2027-2029
+          </h1>
+        </div>
+      </div>
+
+      <!-- CONTROLES DE NAVEGAÇÃO & TAMANHO DE FONTE -->
+      <div class="flex items-center gap-3">
+        <!-- CONTROLE DE TAMANHO DE LETRA (A- / A+) -->
+        <div class="bg-slate-800 p-1 rounded-xl flex items-center border border-slate-700 text-xs">
+          <span class="text-slate-400 px-2 font-semibold">Fonte:</span>
+          <button onclick="changeFontSize('normal')" id="btnFontNormal" title="Tamanho Padrão (16px)" class="px-2.5 py-1.5 font-bold rounded-lg transition-all bg-blue-600 text-white">
+            A
+          </button>
+          <button onclick="changeFontSize('large')" id="btnFontLarge" title="Tamanho Grande (18px - Apresentação)" class="px-2.5 py-1.5 font-bold rounded-lg transition-all text-slate-300 hover:text-white">
+            A+
+          </button>
+          <button onclick="changeFontSize('xlarge')" id="btnFontXLarge" title="Tamanho Muito Grande (20px - Projetor)" class="px-2.5 py-1.5 font-bold rounded-lg transition-all text-slate-300 hover:text-white">
+            A++
+          </button>
+        </div>
+
+        <!-- MODO APRESENTAÇÃO / PAINEL -->
+        <div class="bg-slate-800 p-1 rounded-xl flex items-center border border-slate-700">
+          <button id="btnModeSlides" onclick="setMode('slides')" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all bg-blue-600 text-white shadow-sm flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Slides
+          </button>
+          <button id="btnModeDoc" onclick="setMode('doc')" class="px-3.5 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-all text-slate-300 hover:text-white flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+            Painel Completo
+          </button>
+        </div>
+
+        <!-- NAVEGADOR DE SLIDES -->
+        <div id="slideNavControls" class="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-xl border border-slate-700">
+          <button onclick="prevSlide()" class="p-1.5 text-slate-200 hover:text-white hover:bg-slate-700 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <span id="slideCounter" class="text-xs sm:text-sm font-mono font-bold px-2 text-blue-300">Slide 1 / 7</span>
+          <button onclick="nextSlide()" class="p-1.5 text-slate-200 hover:text-white hover:bg-slate-700 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS / ÍNDICE DE SLIDES -->
+    <div id="slideTabs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800 flex space-x-1 overflow-x-auto py-1.5 text-xs sm:text-sm">
+      <button onclick="goToSlide(1)" class="tab-btn px-3.5 py-1.5 rounded-lg text-blue-200 whitespace-nowrap active-tab font-bold bg-blue-900/70 border border-blue-500/40">
+        1. Diagnóstico Executivo & KPIs
+      </button>
+      <button onclick="goToSlide(2)" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white whitespace-nowrap font-medium hover:bg-slate-800">
+        2. O que os CAs Estão Pedindo
+      </button>
+      <button onclick="goToSlide(3)" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white whitespace-nowrap font-medium hover:bg-slate-800">
+        3. DORA na Prática (Conformidade)
+      </button>
+      <button onclick="goToSlide(4)" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white whitespace-nowrap font-medium hover:bg-slate-800">
+        4. Viabilidade Técnica no CNPq
+      </button>
+      <button onclick="goToSlide(5)" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white whitespace-nowrap font-medium hover:bg-slate-800">
+        5. Cenários de Custo & Acordos
+      </button>
+      <button onclick="goToSlide(6)" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white whitespace-nowrap font-medium hover:bg-slate-800">
+        6. Dilemas para o Presidente
+      </button>
+      <button onclick="goToSlide(7)" class="tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white whitespace-nowrap font-medium hover:bg-slate-800">
+        7. Explorador dos 49 CAs
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- ========================================== -->
+    <!-- SLIDE 1: DIAGNÓSTICO EXECUTIVO & KPIS      -->
+    <!-- ========================================== -->
+    <div id="slide-1" class="slide active space-y-8">
+      
+      <!-- BANNER DE CONTEXTO E TENSÃO INSTITUCIONAL -->
+      <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 text-white p-8 rounded-2xl card-shadow border border-blue-800/50 relative overflow-hidden space-y-4">
+        <div class="inline-flex items-center gap-2 bg-amber-500/25 text-amber-300 border border-amber-400/40 text-xs sm:text-sm px-3 py-1 rounded-full font-bold uppercase tracking-wider">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          Tensão Estratégica Central
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          O Choque entre a Avaliação Responsável (DORA) e a Inércia dos Comitês
+        </h2>
+        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-5xl">
+          Enquanto a Diretoria Científica lidera a transição do CNPq para a <strong class="text-white font-bold underline decoration-blue-400 decoration-2">Avaliação Responsável da Pesquisa (DORA/CoARA)</strong> — focando na leitura do mérito qualitativo da obra, formação de recursos humanos e soberania de dados abertos —, <strong class="text-amber-300 font-extrabold">mais de 75% dos Comitês de Assessoramento exigem manter métricas comerciais de periódicos</strong> (Web of Science/JCR e Scopus) e criaram notas de corte numéricas para descartar candidatos.
+        </p>
+      </div>
+
+      <!-- 4 CARDS DE KPIS ESSENCIAIS COM NÚMEROS GRANDES -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow hover:border-blue-400 transition-all space-y-2">
+          <div class="flex items-center justify-between text-slate-500 text-xs sm:text-sm font-bold uppercase tracking-wider">
+            <span>Demanda Web of Science</span>
+            <span class="p-1.5 rounded-lg bg-blue-50 text-blue-700 font-extrabold">Clarivate</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-4xl sm:text-5xl font-black text-blue-900 tracking-tight">77,5%</span>
+            <span class="text-sm font-bold text-slate-500">(38 CAs)</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-snug font-medium">
+            Exigem Fator de Impacto JCR da revista e indexação WoS na planilha de julgamento.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow hover:border-indigo-400 transition-all space-y-2">
+          <div class="flex items-center justify-between text-slate-500 text-xs sm:text-sm font-bold uppercase tracking-wider">
+            <span>Demanda Scopus / SciVal</span>
+            <span class="p-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-extrabold">Elsevier</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-4xl sm:text-5xl font-black text-indigo-900 tracking-tight">65,3%</span>
+            <span class="text-sm font-bold text-slate-500">(32 CAs)</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-snug font-medium">
+            Solicitam base Scopus, índices H e métricas normalizadas de citação (FWCI).
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow hover:border-amber-400 transition-all space-y-2">
+          <div class="flex items-center justify-between text-slate-500 text-xs sm:text-sm font-bold uppercase tracking-wider">
+            <span>Notas de Corte Rígidas</span>
+            <span class="p-1.5 rounded-lg bg-amber-50 text-amber-700 font-extrabold">Filtro</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-4xl sm:text-5xl font-black text-amber-700 tracking-tight">67,3%</span>
+            <span class="text-sm font-bold text-slate-500">(33 CAs)</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-snug font-medium">
+            Instituíram notas de corte eliminatórias baseadas no Fator de Impacto da revista.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow hover:border-rose-400 transition-all space-y-2">
+          <div class="flex items-center justify-between text-slate-500 text-xs sm:text-sm font-bold uppercase tracking-wider">
+            <span>Custo Comercial Anual</span>
+            <span class="p-1.5 rounded-lg bg-rose-50 text-rose-700 font-extrabold">Privado</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl sm:text-4xl font-black text-rose-700 tracking-tight">R$ 1,5M - 3,5M</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-snug font-medium">
+            Estimativa caso o CNPq contrate APIs proprietárias das multinacionais de dados.
+          </p>
+        </div>
+      </div>
+
+      <!-- GRÁFICO COMPARATIVO DE DEMANDA POR BASE (BARRAS GRANDES) -->
+      <div class="bg-white p-8 rounded-2xl border-2 border-slate-200 card-shadow space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              Quais Bases Bibliométricas os 49 Comitês Estão Demandando?
+            </h3>
+            <p class="text-sm sm:text-base text-slate-600 font-medium">
+              Contagem e percentual sobre a totalidade dos 49 Comitês de Assessoramento (58 respostas)
+            </p>
+          </div>
+          <span class="text-sm font-mono font-bold bg-slate-100 text-slate-800 px-3.5 py-1.5 rounded-xl border border-slate-200">
+            Amostra: 100% dos CAs
+          </span>
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <!-- WoS -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-sm sm:text-base font-bold">
+              <span class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-md bg-blue-600 inline-block shadow-sm"></span>
+                Web of Science / InCites (Clarivate) <span class="text-rose-600 text-xs sm:text-sm font-semibold">[PAGA / VIOLA DORA]</span>
+              </span>
+              <span class="font-mono text-blue-900 font-black text-base sm:text-lg">38 CAs (77,5%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden border border-slate-200">
+              <div class="bg-blue-600 h-4 rounded-full" style="width: 77.5%"></div>
+            </div>
+          </div>
+
+          <!-- Scopus -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-sm sm:text-base font-bold">
+              <span class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-md bg-indigo-600 inline-block shadow-sm"></span>
+                Scopus / SciVal (Elsevier) <span class="text-rose-600 text-xs sm:text-sm font-semibold">[PAGA / PROPRIETÁRIA]</span>
+              </span>
+              <span class="font-mono text-indigo-900 font-black text-base sm:text-lg">32 CAs (65,3%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden border border-slate-200">
+              <div class="bg-indigo-600 h-4 rounded-full" style="width: 65.3%"></div>
+            </div>
+          </div>
+
+          <!-- Google Scholar -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-sm sm:text-base font-bold">
+              <span class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-md bg-emerald-600 inline-block shadow-sm"></span>
+                Google Scholar (Google Acadêmico) <span class="text-slate-500 text-xs sm:text-sm font-medium">[Público / Não-estruturado]</span>
+              </span>
+              <span class="font-mono text-emerald-900 font-black text-base sm:text-lg">27 CAs (55,1%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden border border-slate-200">
+              <div class="bg-emerald-600 h-4 rounded-full" style="width: 55.1%"></div>
+            </div>
+          </div>
+
+          <!-- SCImago SJR -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-sm sm:text-base font-bold">
+              <span class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-md bg-teal-600 inline-block shadow-sm"></span>
+                SCImago Journal Rank (SJR) <span class="text-emerald-700 text-xs sm:text-sm font-bold">[ABERTO / JÁ INTEGRADO NO CNPQ]</span>
+              </span>
+              <span class="font-mono text-teal-900 font-black text-base sm:text-lg">24 CAs (49,0%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden border border-slate-200">
+              <div class="bg-teal-600 h-4 rounded-full" style="width: 49.0%"></div>
+            </div>
+          </div>
+
+          <!-- SciVal -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-sm sm:text-base font-bold">
+              <span class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-md bg-purple-600 inline-block shadow-sm"></span>
+                SciVal Analytics (Elsevier) <span class="text-rose-600 text-xs sm:text-sm font-semibold">[PAGA]</span>
+              </span>
+              <span class="font-mono text-purple-900 font-black text-base sm:text-lg">19 CAs (38,8%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden border border-slate-200">
+              <div class="bg-purple-600 h-4 rounded-full" style="width: 38.8%"></div>
+            </div>
+          </div>
+
+          <!-- OpenAlex -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-sm sm:text-base font-bold">
+              <span class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-md bg-amber-500 inline-block shadow-sm"></span>
+                OpenAlex <span class="text-emerald-700 text-xs sm:text-sm font-bold">[INFRAESTRUTURA ABERTA / JÁ INTEGRADA NO CNPQ]</span>
+              </span>
+              <span class="font-mono text-amber-900 font-black text-base sm:text-lg">13 CAs (26,5%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden border border-slate-200">
+              <div class="bg-amber-500 h-4 rounded-full" style="width: 26.5%"></div>
+            </div>
+          </div>
+
+          <!-- SciELO -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-center text-sm sm:text-base font-bold">
+              <span class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-md bg-orange-600 inline-block shadow-sm"></span>
+                SciELO / Latindex / Redalyc / DOAJ <span class="text-emerald-700 text-xs sm:text-sm font-bold">[ABERTO / SUL GLOBAL]</span>
+              </span>
+              <span class="font-mono text-orange-900 font-black text-base sm:text-lg">8 CAs (16,3%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden border border-slate-200">
+              <div class="bg-orange-600 h-4 rounded-full" style="width: 16.3%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 2: O QUE OS CAS ESTÃO PEDINDO        -->
+    <!-- ========================================== -->
+    <div id="slide-2" class="slide space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">O que os 49 Comitês Estão Solicitando?</h2>
+        <p class="text-base sm:text-lg text-slate-600 font-medium">As 4 famílias de novas métricas e indicadores demandados</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- BLOCO 1 -->
+        <div class="bg-white p-7 rounded-2xl border-2 border-slate-200 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 text-blue-900 font-extrabold text-lg border-b border-slate-100 pb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-mono text-sm">01</span>
+            Métricas Proprietárias de Impacto & Citações
+          </div>
+          <ul class="text-sm sm:text-base text-slate-700 space-y-3 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="text-blue-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">FWCI (Field-Weighted Citation Impact)</strong> da Scopus/SciVal: Medida de impacto ponderada por área e ano.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-blue-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Percentis Top 10% e Top 25%</strong>: Contagem de artigos no topo mundial de citações.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-blue-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Quartis WoS e Scopus (Q1 a Q4)</strong>: Classificação editorial direta pelas multinacionais.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-blue-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Author Impact Beamplot Summary</strong>: Percentis de citação de carreira da Clarivate.</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- BLOCO 2 -->
+        <div class="bg-white p-7 rounded-2xl border-2 border-slate-200 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 text-indigo-900 font-extrabold text-lg border-b border-slate-100 pb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-mono text-sm">02</span>
+            Protagonismo Autoral & Ponderações
+          </div>
+          <ul class="text-sm sm:text-base text-slate-700 space-y-3 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="text-indigo-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Autor de Correspondência (Corresponding Author)</strong>: Exigido para comprovar liderança intelectual (ausente no formulário do Lattes).</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-indigo-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Fórmulas Somatórias de Fator de Impacto</strong>: Se 1º ou último autor = FI integral; se intermediário = FI dividido pelo nº de autores.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-indigo-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Somatório de 1º + Último Autor</strong>: Filtro para descartar participações secundárias em artigos com dezenas de coautores.</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- BLOCO 3 -->
+        <div class="bg-white p-7 rounded-2xl border-2 border-slate-200 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 text-teal-900 font-extrabold text-lg border-b border-slate-100 pb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 font-mono text-sm">03</span>
+            Propriedade Intelectual & Inovação
+          </div>
+          <ul class="text-sm sm:text-base text-slate-700 space-y-3 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Patentes Concedidas vs Depositadas</strong>: CAs recusam contar meros depósitos; exigem concessão/exame final pelo INPI.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Patentes Licenciadas</strong>: Indicador de transferência efetiva de tecnologia para empresas.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-teal-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Softwares e Cultivares com Registro</strong>: Diferenciação entre produto registrado e não-registrado.</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- BLOCO 4 -->
+        <div class="bg-white p-7 rounded-2xl border-2 border-slate-200 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 text-amber-900 font-extrabold text-lg border-b border-slate-100 pb-3">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-mono text-sm">04</span>
+            Bases Setoriais Específicas
+          </div>
+          <ul class="text-sm sm:text-base text-slate-700 space-y-3 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Matemática (CA-MA)</strong>: MCQ (Mathematical Citation Quotient) da MathSciNet/AMS.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Administração/Economia (CA-AE)</strong>: Lista AJG (ABS Reino Unido), SPELL (ANPAD) e RePEc.</div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-amber-600 font-black text-lg">•</span>
+              <div><strong class="text-slate-900">Humanas e Sociais Aplicadas</strong>: SciELO, Latindex, DOAJ, Redalyc, BRAPCI e CUIDEN.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 3: DORA NA PRÁTICA (CONFORMIDADE)    -->
+    <!-- ========================================== -->
+    <div id="slide-3" class="slide space-y-6">
+      <div class="bg-slate-900 text-white p-8 rounded-2xl border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="bg-blue-600/30 text-blue-300 border border-blue-400/50 text-xs sm:text-sm px-3 py-1 rounded-full font-mono uppercase font-bold tracking-wider">
+            Declaração de San Francisco (DORA) & CoARA
+          </span>
+          <span class="text-xs sm:text-sm text-slate-400 font-medium">Compromisso Institucional do CNPq</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+          Aderência à DORA: O que Cumpre, o que Viola e Por Quê?
+        </h2>
+        <div class="p-4 bg-slate-800/90 rounded-xl border border-slate-700 text-sm sm:text-base text-slate-200 leading-relaxed">
+          <strong class="text-amber-300 font-bold block mb-1">A Regra Geral Mandatória da DORA:</strong>
+          <em>"Não use métricas baseadas em periódicos, tais como o Fator de Impacto (JCR), como uma medida substituta da qualidade de artigos individuais, para avaliar as contribuições de um cientista ou em decisões de contratação, promoção ou financiamento."</em>
+        </div>
+      </div>
+
+      <!-- 3 COLUNAS GRANDES COM CORES DE DESTAQUE -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- VIOLAÇÃO (VERMELHO) -->
+        <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-6 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 text-rose-900 font-black text-lg border-b border-rose-200 pb-3">
+            <span class="w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center text-sm font-black">✕</span>
+            VIOLAM FRONTALMENTE A DORA
+          </div>
+          <p class="text-xs sm:text-sm text-rose-900 font-bold">
+            Métricas de contêiner e práticas expressamente vetadas pela DORA:
+          </p>
+
+          <div class="space-y-4 text-xs sm:text-sm text-slate-700">
+            <div class="bg-white p-4 rounded-xl border border-rose-200 space-y-1.5">
+              <strong class="text-rose-950 block font-bold text-sm sm:text-base">1. Fator de Impacto JCR e Fórmulas Somatórias</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Por que vai contra:</strong> Violação textual direta. O JCR mede a média da revista, não do artigo. Como a distribuição de citações é assimétrica (80% das citações vêm de 20% dos artigos), atribuir o FI da revista ao candidato é uma falácia ecológica.
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-rose-200 space-y-1.5">
+              <strong class="text-rose-950 block font-bold text-sm sm:text-base">2. Notas de Corte Eliminatórias por FI</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Por que vai contra:</strong> 33 CAs criaram regras eliminatórias (ex.: <em>"mínimo de 10 artigos com FI ≥ 2,0"</em>). A DORA veda o uso de métricas de periódicos como cláusula de barreira para bolsas de pesquisa.
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-rose-200 space-y-1.5">
+              <strong class="text-rose-950 block font-bold text-sm sm:text-base">3. Quartis de Revistas (Q1-Q4) e Qualis</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Por que vai contra:</strong> Julga o prestígio da embalagem e não o conteúdo do artigo. Premia artigos irrelevantes em revistas Q1 e penaliza pesquisas de ponta publicadas em revistas abertas ou regionais.
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-rose-200 space-y-1.5">
+              <strong class="text-rose-950 block font-bold text-sm sm:text-base">4. Exclusividade de Bases Sob Paywall</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Por que vai contra:</strong> Bases privadas sob paywall violam a transparência pública da LAI, excluem a produção em português e impedem o candidato de auditar livremente a pontuação recebida.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONFORMIDADE (VERDE) -->
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-6 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 text-emerald-900 font-black text-lg border-b border-emerald-200 pb-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">✓</span>
+            ATENDEM PLENAMENTE À DORA
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-900 font-bold">
+            Padrão-ouro preconizado para a avaliação responsável da pesquisa:
+          </p>
+
+          <div class="space-y-4 text-xs sm:text-sm text-slate-700">
+            <div class="bg-white p-4 rounded-xl border border-emerald-200 space-y-1.5">
+              <strong class="text-emerald-950 block font-bold text-sm sm:text-base">1. Avaliação Qualitativa dos Destaques (3A/3B/3C)</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Por que atende:</strong> Núcleo central da DORA. Julgar o mérito real e o impacto de 5 a 10 produtos selecionados e justificados pelo próprio candidato via <em>Súmula Curricular (Narrative CV)</em>, lidos pelos pares.
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-emerald-200 space-y-1.5">
+              <strong class="text-emerald-950 block font-bold text-sm sm:text-base">2. Pluralidade de Resultados Além do Artigo</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Por que atende:</strong> A DORA recomenda explicitamente valorizar repositórios de dados abertos, softwares, livros autorais, patentes aplicadas/licenciadas, cultivares e inovações sociais.
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-emerald-200 space-y-1.5">
+              <strong class="text-emerald-950 block font-bold text-sm sm:text-base">3. Formação de RH e Liderança no SNCTI</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Por que atende:</strong> Mede a contribuição do pesquisador na formação de novos mestres e doutores, liderança de grupos certificados no DGP e consolidação de redes de pesquisa.
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-emerald-200 space-y-1.5">
+              <strong class="text-emerald-950 block font-bold text-sm sm:text-base">4. Correção de Desigualdades e Parentalidade</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Por que atende:</strong> Reconhece interrupções legítimas de carreira (extensão de 2 anos por filho para maternidade/adoção), promovendo equidade de gênero e justiça avaliativa.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONDICIONAIS (AMARELO) -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 card-shadow space-y-4">
+          <div class="flex items-center gap-2.5 text-amber-900 font-black text-lg border-b border-amber-200 pb-3">
+            <span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center text-sm font-black">!</span>
+            ZONA DE TRANSIÇÃO / CONDICIONAIS
+          </div>
+          <p class="text-xs sm:text-sm text-amber-900 font-bold">
+            Métricas no nível do artigo que exigem cautela e jamais uso automático:
+          </p>
+
+          <div class="space-y-4 text-xs sm:text-sm text-slate-700">
+            <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-1.5">
+              <strong class="text-amber-950 block font-bold text-sm sm:text-base">1. Citações no Nível do Artigo (Article-Level)</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Condição DORA:</strong> A DORA permite citações no nível do artigo (ex.: OpenAlex/Crossref), pois medem a obra individual. Porém, artigos recentes levam anos para acumular citações; nunca usar como corte.
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-1.5">
+              <strong class="text-amber-950 block font-bold text-sm sm:text-base">2. FWCI Aberto (OPENALEX_FWCI)</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Condição DORA:</strong> Muito superior ao JCR porque normaliza o artigo por ano e subárea mundial. É aceito pelo CoARA como subsídio secundário, desde que aberto e auditável.
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-1.5">
+              <strong class="text-amber-950 block font-bold text-sm sm:text-base">3. Protagonismo Autoral (1º / Último / Corresp.)</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Condição DORA:</strong> Legítimo para combater hiperautoria honorária, mas deve respeitar áreas onde a autoria é estritamente alfabética (Matemática e Economia).
+              </p>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-1.5">
+              <strong class="text-amber-950 block font-bold text-sm sm:text-base">4. Índice H (H-index)</strong>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>Condição DORA:</strong> Desaconselhado por favorecer pesquisadores com mais tempo de carreira e penalizar mulheres com pausas por maternidade. Tolerado apenas em PQ-Sênior.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 4: VIABILIDADE TÉCNICA NO CNPQ       -->
+    <!-- ========================================== -->
+    <div id="slide-4" class="slide space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Capacidade Técnica Instalada vs Gargalos</h2>
+        <p class="text-base sm:text-lg text-slate-600 font-medium">Cruzamento com o projeto de julgamento e banco institucional do CNPq</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- O QUE O CNPQ JÁ FAZ -->
+        <div class="bg-emerald-50/70 border-2 border-emerald-300 p-7 rounded-2xl card-shadow space-y-5">
+          <div class="flex items-center gap-3 text-emerald-900 font-black text-xl border-b border-emerald-200 pb-3">
+            <svg class="w-6 h-6 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Disponível, Aberto e Já Operacional (Custo R$ 0)
+          </div>
+          <div class="space-y-4 text-sm sm:text-base text-slate-800">
+            <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
+              <strong class="text-emerald-950 block font-bold text-base">CV Lattes Congelado (e-Fomento) + XML</strong>
+              <p class="text-slate-600 text-sm">Extração auditável de 100% da produção declarada, livros, capítulos, orientações concluídas, pós-doutorados e projetos.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
+              <strong class="text-emerald-950 block font-bold text-base">OpenAlex Integrado: Substituto Aberto do SciVal e JCR</strong>
+              <p class="text-slate-600 text-sm">Gera o <span class="font-mono font-bold text-emerald-700">OPENALEX_FWCI</span> (impacto normalizado por subárea mundial) e o <span class="font-mono font-bold text-emerald-700">OPENALEX_2YR_CITEDNESS</span> (média bienal que substitui o JCR), sem pagar assinaturas privadas.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
+              <strong class="text-emerald-950 block font-bold text-base">SCImago SJR e Quartis Públicos Q1-Q4</strong>
+              <p class="text-slate-600 text-sm">Mapeamento automatizado por ISSN dos quartis internacionais do SCImago (dados abertos).</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
+              <strong class="text-emerald-950 block font-bold text-base">Protagonismo Autoral Básico</strong>
+              <p class="text-slate-600 text-sm">Cálculo exato de primeiro autor (SEQAUTORIA = 1) e último autor (SEQAUTORIA = total).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- O QUE É INVIÁVEL OU APRESENTA GARGALO -->
+        <div class="bg-rose-50/70 border-2 border-rose-300 p-7 rounded-2xl card-shadow space-y-5">
+          <div class="flex items-center gap-3 text-rose-900 font-black text-xl border-b border-rose-200 pb-3">
+            <svg class="w-6 h-6 text-rose-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+            Inviável sem Contrato Pago ou Limitação no Lattes
+          </div>
+          <div class="space-y-4 text-sm sm:text-base text-slate-800">
+            <div class="bg-white p-4 rounded-xl border border-rose-100 space-y-1">
+              <strong class="text-rose-950 block font-bold text-base">Web of Science, JCR Oficial e Scopus API</strong>
+              <p class="text-slate-600 text-sm">Inviável sem pagamento recorrente de licenças corporativas. O Lattes apenas imprime estaticamente um JCR pontual (presente em apenas ~39% dos artigos).</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-rose-100 space-y-1">
+              <strong class="text-rose-950 block font-bold text-base">Autor de Correspondência (Corresponding Author)</strong>
+              <p class="text-rose-700 font-bold text-xs uppercase mb-1">Gargalo Sistêmico no Lattes:</p>
+              <p class="text-slate-600 text-sm">O formulário do Lattes <strong>não possui</strong> esse campo estruturado. Impossível extrair de forma padronizada para os 20.000 candidatos sem que o CNPq altere o sistema Lattes.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-rose-100 space-y-1">
+              <strong class="text-rose-950 block font-bold text-base">Patentes Concedidas vs Apenas Depositadas</strong>
+              <p class="text-slate-600 text-sm">Taxa de erro e preenchimento inconsistente pelos pesquisadores no Lattes supera 60%. Sem integração em tempo real com o INPI, há alto risco de impugnações.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-rose-100 space-y-1">
+              <strong class="text-rose-950 block font-bold text-base">MathSciNet (MCQ) e AJG/ABS</strong>
+              <p class="text-slate-600 text-sm">Bases proprietárias exclusivas de entidades estrangeiras (AMS e CABS-UK).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 5: CENÁRIOS DE CUSTO & ACORDOS       -->
+    <!-- ========================================== -->
+    <div id="slide-5" class="slide space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Cenários de Decisão Orçamentária e Institucional</h2>
+        <p class="text-base sm:text-lg text-slate-600 font-medium">Modelos possíveis para atender ou reorientar a demanda dos Comitês</p>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border-2 border-slate-200 card-shadow bg-white">
+        <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+          <thead class="bg-slate-100 text-slate-800 font-bold uppercase tracking-wider text-left">
+            <tr>
+              <th class="py-4 px-4 sm:px-6">Cenário Proposto</th>
+              <th class="py-4 px-4 sm:px-6">Fonte / Mecanismo</th>
+              <th class="py-4 px-4 sm:px-6">Custo Estimado</th>
+              <th class="py-4 px-4 sm:px-6">Aderência DORA</th>
+              <th class="py-4 px-4 sm:px-6">Risco Jurídico / LAI</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700 leading-normal">
+            <tr class="hover:bg-slate-50 transition-all">
+              <td class="py-4 px-4 sm:px-6 font-bold text-slate-900">
+                1. Transição Soberana (Ciência Aberta)<br>
+                <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded border border-emerald-300 mt-1 inline-block">Recomendado pela DCTI</span>
+              </td>
+              <td class="py-4 px-4 sm:px-6 font-medium">OpenAlex + SCImago SJR + Lattes Congelado + Crossref</td>
+              <td class="py-4 px-4 sm:px-6 font-mono font-black text-emerald-700 text-base">R$ 0 em assinaturas</td>
+              <td class="py-4 px-4 sm:px-6 text-emerald-700 font-extrabold">100% Alinhado (Plena conformidade)</td>
+              <td class="py-4 px-4 sm:px-6 text-slate-600 font-medium">Zero risco. Dados abertos e auditáveis por qualquer cidadão.</td>
+            </tr>
+            <tr class="hover:bg-slate-50 transition-all">
+              <td class="py-4 px-4 sm:px-6 font-bold text-slate-900">
+                2. Parceria Interministerial CAPES<br>
+                <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded border border-blue-300 mt-1 inline-block">Alternativa Governamental</span>
+              </td>
+              <td class="py-4 px-4 sm:px-6 font-medium">Aditivo de inteligência/TDM no contrato do Portal de Periódicos (MEC/MCTI)</td>
+              <td class="py-4 px-4 sm:px-6 font-mono font-bold text-blue-900">R$ 0 a R$ 300 mil (negociação macro)</td>
+              <td class="py-4 px-4 sm:px-6 text-amber-600 font-bold">Baixa (Perpetua uso de JCR/FI)</td>
+              <td class="py-4 px-4 sm:px-6 text-slate-600">Médio. Depende de renovação e regras de licença do MEC.</td>
+            </tr>
+            <tr class="hover:bg-slate-50 transition-all">
+              <td class="py-4 px-4 sm:px-6 font-bold text-slate-900">
+                3. Contrato Direto Clarivate<br>
+                <span class="text-xs font-medium text-slate-500">Web of Science + InCites</span>
+              </td>
+              <td class="py-4 px-4 sm:px-6 font-medium">Web of Science Expanded API + InCites Analytics</td>
+              <td class="py-4 px-4 sm:px-6 font-mono text-rose-700 font-bold">US$ 80k - 250k/ano<br><span class="text-slate-500 text-xs font-normal">(~R$ 450k a 1,4 mi)</span></td>
+              <td class="py-4 px-4 sm:px-6 text-rose-700 font-bold">Violação Direta da DORA</td>
+              <td class="py-4 px-4 sm:px-6 text-rose-700 font-semibold">Alto. Dados fechados; proponente não pode auditar sob a LAI.</td>
+            </tr>
+            <tr class="hover:bg-slate-50 transition-all">
+              <td class="py-4 px-4 sm:px-6 font-bold text-slate-900">
+                4. Contrato Direto Elsevier<br>
+                <span class="text-xs font-medium text-slate-500">Scopus + SciVal</span>
+              </td>
+              <td class="py-4 px-4 sm:px-6 font-medium">Scopus Custom Data + SciVal Benchmarking API</td>
+              <td class="py-4 px-4 sm:px-6 font-mono text-rose-700 font-bold">US$ 100k - 300k/ano<br><span class="text-slate-500 text-xs font-normal">(~R$ 550k a 1,7 mi)</span></td>
+              <td class="py-4 px-4 sm:px-6 text-rose-700 font-bold">Violação Direta da DORA</td>
+              <td class="py-4 px-4 sm:px-6 text-rose-700 font-semibold">Alto. Dependência contratual de multinacional estrangeira.</td>
+            </tr>
+            <tr class="bg-rose-50/50 hover:bg-rose-50 transition-all">
+              <td class="py-4 px-4 sm:px-6 font-black text-rose-950 text-sm sm:text-base">
+                5. Pacote Comercial Privado Completo
+              </td>
+              <td class="py-4 px-4 sm:px-6 font-semibold">Clarivate + Elsevier + MathSciNet</td>
+              <td class="py-4 px-4 sm:px-6 font-mono font-black text-rose-800 text-base sm:text-lg">R$ 1,5 mi a R$ 3,5 mi/ano</td>
+              <td class="py-4 px-4 sm:px-6 text-rose-800 font-black">Retrocesso Institucional</td>
+              <td class="py-4 px-4 sm:px-6 text-rose-800 font-bold">Crítico. Despesa milionária e vulnerabilidade jurídica perante o TCU.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 6: DILEMAS PARA O PRESIDENTE         -->
+    <!-- ========================================== -->
+    <div id="slide-6" class="slide space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">6 Questões Estratégicas para o Presidente do CNPq</h2>
+        <p class="text-base sm:text-lg text-slate-600 font-medium">Decisões de governança, legalidade e política científica que a Presidência terá que arbitrar</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow space-y-3 flex flex-col justify-between hover:border-blue-400 transition-all">
+          <div class="space-y-2.5">
+            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold uppercase tracking-wider">Compromisso DORA</span>
+            <h3 class="text-base font-extrabold text-slate-900 leading-snug">Como justificar a violação da DORA se 77,5% dos CAs exigem o JCR?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              O CNPq aderiu formalmente à DORA, cujo texto proíbe usar Fator de Impacto para avaliar cientistas individuais. A Presidência cederá à pressão corporativa dos comitês ou sustentará a diretriz de avaliação responsável?
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs font-bold text-blue-700">Risco: Perda de credibilidade internacional na Ciência Aberta.</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow space-y-3 flex flex-col justify-between hover:border-amber-400 transition-all">
+          <div class="space-y-2.5">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider">Soberania & LAI</span>
+            <h3 class="text-base font-extrabold text-slate-900 leading-snug">Como defender o CNPq na Justiça se a métrica estiver sob paywall?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Decisões de concessão e rebaixamento de nível são atos públicos. Se um candidato recorrer exigindo auditar o cálculo do WoS/Scopus e a agência não puder franquear acesso por ser base paga, o ato será anulado no Judiciário?
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs font-bold text-amber-700">Risco: Enxurrada de mandados de segurança e TCU.</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow space-y-3 flex flex-col justify-between hover:border-indigo-400 transition-all">
+          <div class="space-y-2.5">
+            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold uppercase tracking-wider">Governança</span>
+            <h3 class="text-base font-extrabold text-slate-900 leading-snug">Os 49 CAs podem operar como 'feudos regulatórios'?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Enquanto CAs de Exatas criam filtros draconianos de JCR &gt; 2.0, Humanas e Sociais rejeitam qualquer métrica quantitativa. O CNPq deve fixar uma Resolução Normativa vinculante com teto para indicadores numéricos?
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs font-bold text-indigo-700">Risco: Fragmentação e arbitrariedade institucional.</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow space-y-3 flex flex-col justify-between hover:border-rose-400 transition-all">
+          <div class="space-y-2.5">
+            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold uppercase tracking-wider">Desigualdades Regionais</span>
+            <h3 class="text-base font-extrabold text-slate-900 leading-snug">Bases fechadas penalizam periódicos nacionais e o Sul Global?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Pesquisas em língua portuguesa, periódicos da SciELO e temas de relevância local (Norte/Nordeste) são historicamente excluídos do WoS/Scopus. Como conciliar essas métricas com as metas de desconcentração regional do CNPq?
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs font-bold text-rose-700">Risco: Aprofundamento do fosso regional e assimetrias.</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow space-y-3 flex flex-col justify-between hover:border-emerald-400 transition-all">
+          <div class="space-y-2.5">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">Transição Pedagógica</span>
+            <h3 class="text-base font-extrabold text-slate-900 leading-snug">Por que não treinar os CAs no uso dos indicadores abertos existentes?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              O CNPq já disponibilizou nas planilhas o OPENALEX_FWCI (que espelha o SciVal) e o OPENALEX_2YR_CITEDNESS (que espelha o JCR). A agência não deveria realizar oficinas formativas para os CAs em 2027 em vez de comprar bases pagas?
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs font-bold text-emerald-700">Oportunidade: Liderança nacional em avaliação responsável.</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-slate-200 card-shadow space-y-3 flex flex-col justify-between hover:border-purple-400 transition-all">
+          <div class="space-y-2.5">
+            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold uppercase tracking-wider">Evolução Tecnológica</span>
+            <h3 class="text-base font-extrabold text-slate-900 leading-snug">Quais reformas emergenciais a DTI precisa fazer no Lattes?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Demandas legítimas dos CAs não dependem de bases externas, mas de aperfeiçoamentos no formulário do Lattes: inclusão de marcação de 'Autor de Correspondência' e validação automática de concessão de patentes junto ao INPI.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs font-bold text-purple-700">Ação: Determinar ordem de serviço prioritária para a DTI.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 7: EXPLORADOR DOS 49 CAS             -->
+    <!-- ========================================== -->
+    <div id="slide-7" class="slide space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Explorador Individual dos 49 Comitês (58 Respostas)</h2>
+          <p class="text-base text-slate-600 font-medium">Consulte os posicionamentos, notas de corte e exigências específicas de cada CA</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <input id="searchCA" type="text" placeholder="Buscar por sigla ou nome..." oninput="filterTable()" class="bg-white border-2 border-slate-300 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none w-64 shadow-sm">
+          <select id="filterCG" onchange="filterTable()" class="bg-white border-2 border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm font-medium">
+            <option value="">Todas as Coordenações Gerais</option>
+            <option value="CGCAM">CGCAM (Agrárias, Recursos Naturais)</option>
+            <option value="CGCEX">CGCEX (Exatas, Química, Física)</option>
+            <option value="CGCHS">CGCHS (Humanas e Sociais)</option>
+            <option value="CGETE">CGETE (Engenharias, Tecnológicas)</option>
+            <option value="CGSAB">CGSAB (Saúde, Biológicas)</option>
+          </select>
+          <span id="filterCount" class="text-sm font-mono bg-blue-100 text-blue-900 px-3.5 py-1.5 rounded-xl font-bold border border-blue-200">58 registros</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border-2 border-slate-200 card-shadow overflow-hidden">
+        <div class="max-h-[580px] overflow-y-auto custom-scrollbar">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-100 text-slate-800 font-bold uppercase tracking-wider sticky top-0 z-10 shadow-sm text-xs sm:text-sm">
+              <tr>
+                <th class="py-3.5 px-4 text-left">CA / Sigla</th>
+                <th class="py-3.5 px-4 text-left">Coord. Geral</th>
+                <th class="py-3.5 px-4 text-left">Bases Demandadas</th>
+                <th class="py-3.5 px-4 text-center">Corte Prod. (1A)</th>
+                <th class="py-3.5 px-4 text-center">Corte RH (1B)</th>
+                <th class="py-3.5 px-4 text-left">Condições / Observações Registradas</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-slate-200 text-slate-700">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER EXECUTIVO -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs sm:text-sm font-medium text-slate-600">
+    Conselho Nacional de Desenvolvimento Científico e Tecnológico — CNPq • Diretoria Científica (DCTI) • Subsídio Técnico para Decisão da Presidência
+  </footer>
+
+  <!-- DADOS EMBUTIDOS E SCRIPTS -->
+  <script>
+    const caData = [{"id": 7, "cg": "CGCHS", "ca_sigla": "CA-LL", "ca_nome": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "fontes": ["NENHUM"], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "O Programa Básico de Linguística propõe um protocolo explícito e uniforme de avaliação equitativa, complementar à análise da trajetória no Critério 3C. (1) O formulário poderá receber, de modo facultativo e confidencial, informações sobre circunstâncias que afetem oportunidades de pesquisa, orientaç"}, {"id": 8, "cg": "CGCHS", "ca_sigla": "CA-AC", "ca_nome": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "fontes": ["Não usamos tais indicadores"], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Patamar desejável: 10 produtos nos últimos 5 anos para candidatos à bolsa nível C e 20 produtos nos últimos 10 anos para candidatos às bolsas B e A, numa média de 2 (dois) produtos científicos por ano. Caso não atenda, a(o) proponente deve apresentar uma justificativa, informando se, por exemplo, se", "cond_1b": true, "detalhe_cond_1b": "A(O) proponente deve demonstrar que contribui regularmente para a formação de novas(os) pesquisadoras(es) na área de Artes, atuando nos níveis de graduação (IC), de pós-graduação e na supervisão de pós-doutorandos e de pesquisadores/professores visitantes, em conformidade com a instituição de víncul", "ajustar_pesos_pq": true, "obs": "O Comitê Assessor de Artes hierarquiza as propostas pela atribuição de notas e estabelecimento de prioridades dentro de cada uma de suas subáreas. As prioridades são expressas por meio da combinação de letras e números que identificam a subárea (D = Artes Cênicas; V = Artes Visuais; U = Música) e a "}, {"id": 9, "cg": "CGCAM", "ca_sigla": "CA-BO", "ca_nome": "CA-BO - Comitê de Assessoramento de Botânica", "fontes": ["Scopus (Elsevier)", "SCImago Journal & Country Rank (SJR)", "ARTIGOS_COMPLETOS_PUBLICADOS (SJR_QUARTIL - Scimago Agriculture and Biological Science) (https://www.scimagojr.com/journalrank.php?area=1100&min=0&min_type=cd)"], "has_wos": false, "has_scopus": true, "has_scholar": false, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "O CA irá considerar a produção acadêmico-científica do último decênio para todos os níveis de bolsa. Reforçamos que o CA-BO entende que o parâmetro mais apropriado para a avaliação da produção científica é o que envolve os quartis calculados pelo Scimago (https://www.scimagojr.com/journalrank.php?ar"}, {"id": 11, "cg": "CGCAM", "ca_sigla": "CA-ZT", "ca_nome": "CA-ZT - Comitê de Assessoramento de Zootecnia", "fontes": ["Web of Science (Clarivate)"], "has_wos": true, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Cada nível (A, B, C ou Sr), o CA-ZT estabeleceu níveis mínimos de publicações e orientações para que o proponente seja considerado elegível. Isso pode ser consultado nas normas específicas do CA.", "cond_1b": true, "detalhe_cond_1b": "São exigidos valores mínimos de orientações (formação de RH) para cada nível de bolsa (A, B, C ou Sr).", "ajustar_pesos_pq": true, "obs": "Sugiro a consulta ao documento proposto pelo CA-ZT, uma vez que lá temos a oportunidade de explicar com clareza e objetividade os critérios estabelecidos com os seus respectivos pesos de avaliação."}, {"id": 12, "cg": "CGSAB", "ca_sigla": "CA-MP", "ca_nome": "CA-MP - Comitê de Assessoramento de Microbiologia e Parasitologia", "fontes": ["Web of Science (Clarivate)", "Google Scholar (Google Acadêmico)"], "has_wos": true, "has_scopus": false, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": ""}, {"id": 13, "cg": "CGCAM", "ca_sigla": "CA-AL", "ca_nome": "CA-AL - Comitê de Assessoramento de Ciência e Tecnologia de Alimentos", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": true, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "As respostas encaminhadas foram discutidas com o CA e refletem o entendimento do CA-AL sobre o que deve ser mais valorizado para a concessão de bolsa de produtividade em pesquisa."}, {"id": 14, "cg": "CGETE", "ca_sigla": "CA-EP", "ca_nome": "CA-EP - Comitê de Assessoramento de Engenharias de Produção e Transportes", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": true, "cond_1a": true, "detalhe_cond_1a": "Ter participado de pelo menos um Projeto de Pesquisa com financiamento de agência de fomento.", "cond_1b": true, "detalhe_cond_1b": "Ter formado pelo menos 1 (uma) pesquisa de doutorado ou 02 (duas) de mestrado, como orientador principal.", "ajustar_pesos_pq": true, "obs": "O CA-EP solicita a identificação de qual versão do Qualis estará sendo usada e disponibilizada na Planilha. Sugere-se que seja a versão 2021-2024."}, {"id": 15, "cg": "CGSAB", "ca_sigla": "CA-MF", "ca_nome": "CA-MF - Comitê de Assessoramento de Morfologia", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": true, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Para bolsas PQ\nCritérios para o nível C- para o período avaliado:\n1) ter publicado 10 (dez) ou mais trabalhos cientíﬁcos em periódicos com fator de impacto igual ou superior a 2,0, e desses ser o primeiro ou último autor em pelo menos 3 (três) deles;\n2) ou ter a somatória geral do fator de impacto, ", "cond_1b": true, "detalhe_cond_1b": "Requisitos mínimos para acesso ao Nível C no período avaliado- para bolsas PQ/DT:\n1) Ter concluído a orientação de pelo menos 3 (três) Mestres e/ou 1 (um) Doutor;\n2) Estar em atividade de pesquisa e de orientação de Mestrandos, Doutorandos e/ou Pós-Doutorandos;\n3) Ter concluído a orientação de pelo ", "ajustar_pesos_pq": false, "obs": "Os critérios relacionados aos períodos de licenças à maternidade, adoção, e paternidade serão adotados utilizando as indicações do CNPq. Também avaliaremos proposições de bonificação e/ou reserva de vagas para PPIs e/ou PCDs adotadas pelo CNPq."}, {"id": 16, "cg": "CGSAB", "ca_sigla": "CA-MD", "ca_nome": "CA-MD - Comitê de Assessoramento de Medicina", "fontes": ["Scopus (Elsevier)"], "has_wos": false, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "Considerando que o formulário só permite percentual mínimo de 10% para cada critério da avaliação, não conseguimos colocar percentual de 5% para os critérios 3B e 3C e nem aumentar o critério 2 (projeto) para 20%. Para adequar ao formulário, aumentamos os critérios 1A e 1B para 30% cada um (avaliaçã"}, {"id": 17, "cg": "CGCHS", "ca_sigla": "CA-PS", "ca_nome": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "APA"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": ""}, {"id": 18, "cg": "CGCAM", "ca_sigla": "CA-EA", "ca_nome": "CA-EA - Comitê de Assessoramento de Engenharia Agrícola", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Para concorrer a Pesquisador Nível A, o proponente tem que ser bolsista PQ-B (nível atual) ou PQ-1A, \n1B ou 1C (nível anterior); ter Índice h maior ou igual a 16, e ter no mínimo 1000 citações na Plataforma Scopus. \nPara concorrer a Pesquisador Nível B, o proponente tem que ser ou já ter sido bolsis", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": ""}, {"id": 19, "cg": "CGCAM", "ca_sigla": "CA-AQ", "ca_nome": "CA-AQ - Comitê de Assessoramento de Aquicultura e Recursos Pesqueiros", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "Google Scholar (Google Acadêmico)", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": "Acrescentar as sugestões efetuadas no PQ/DT para PQ-Sr. No preenchimento do formulario, não foi contemplado a descrição do PQ-Sr. O CA-AQ reforça a importância de clareza no formulário  de preenchimento da proposta (não somente no edital), em especial quanto a inclusão de anexos, a fim de evitar vié"}, {"id": 20, "cg": "CGCHS", "ca_sigla": "CA-FI", "ca_nome": "CA-FI - Comitê de Assessoramento de Filosofia e Teologia", "fontes": ["SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)"], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Para PQ cmC: 4 artigos R1 ou R2, ou 3 artigos R1 ou R2 mais 3 capítulos,  ou 2 artigos R1 ou R2 mais livro autoral.\nPara PQ B: 6 artigos R1ou2, 5 artigoa R1ou2 mais 3 capítulos, 4 artigos R1ou2 mais 1 livro autoral.\nPara PQ A: 7 artigos R1ou2, ou 6 artigos R1ou2 mais 3 capítulos, ou 5 artigos mais 1", "cond_1b": true, "detalhe_cond_1b": "Para C: 2 orientações de MS ou  DR concluídas. \nPara B: 3 orientações de MS ou DR concluidas nos últimos 10 anos.\nPara A: 4 orientações de MS ou DR concluídas nos últimos 10 anos.", "ajustar_pesos_pq": true, "obs": ""}, {"id": 21, "cg": "CGSAB", "ca_sigla": "CA-MS", "ca_nome": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "Google Scholar (Google Acadêmico)", "SciVal (Elsevier)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": true, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": true, "detalhe_cond_1b": "Para o nível C: Ter concluído a orientação de, pelo menos, 5 (cinco) mestres, OU 2 (dois) doutores, OU 1 (um) doutor e 3 (três) mestres, em programas credenciados pela CAPES, preferencialmente que são das subáreas correspondentes às do CA-MS. Estar em atividade de pesquisa e de orientação de mestran", "ajustar_pesos_pq": true, "obs": "Para a Educação Física, propomos que os candidatos identifiquem sua principal subárea de atuação, de modo a permitir a aplicação dos critérios de correção acordados pelo CA-MS.\n\nEspecificamente, propomos a aplicação de um fator de correção de 1,2 à pontuação obtida no Critério 1A (Indicadores de Pro"}, {"id": 23, "cg": "CGCHS", "ca_sigla": "CA-SA", "ca_nome": "CA-SA - Comitê de Assessoramento de Arquitetura e Urbanismo, Demografia, Geografia Humana e Regional, Geografia Física, Planejamento Urbano e Turismo", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)", "SELL"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": true, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": true, "detalhe_cond_1b": "para categoria A e B pelo menos 5 orientações de Mestrado ou 2 de doutorado (opção p programas sem doutorado)\n\nPara pesquisadores vinculados a instituições exclusivamente de pesquisa que não possuam cursos de pós-graduação stricto sensu, o requisito de formação de recursos humanos poderá ser substit", "ajustar_pesos_pq": true, "obs": "Para item 1A é necessário que seja feita uma melhor seleção da  produção, pois nas tabelas atuais ocorre duplicidade de alguns produtos, em especial artigos publicados em periódicos."}, {"id": 24, "cg": "CGETE", "ca_sigla": "CA-EE", "ca_nome": "CA-EE - Comitê de Assessoramento de Engenharias Elétrica e Biomédica", "fontes": ["SCImago Journal & Country Rank (SJR)"], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": "Consideramos importante que o CA possa trabalhar com uma planilha própria, que se adeque aos termos e condições do futuro Anexo I, cujos resultados serão ajustados, respeitando o ordenamento obtido, para serem inseridos na planilha geral, conforme o quadro apresentado no início deste for"}, {"id": 25, "cg": "CGETE", "ca_sigla": "CA-EQ", "ca_nome": "CA-EQ - Comitê de Assessoramento de Engenharia Química", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": "Sugestões de inclusão:\nQuestão 5: ART_ULTIMO_AUTOR - incluir PENULTIMO\nQuestão 5: PRODUCOES_EDUC_POP_CT\n\nQuestão 6: MEMBRO_EQUIPE_PROJ_DESENV, MEMBRO_EQUIPE_PROJ_EXTENSAO, MEMBRO_EQUIPE_PROJ_PESQ, PARTICIP_PROJETOS_PESQUISA"}, {"id": 26, "cg": "CGCEX", "ca_sigla": "CA-ME", "ca_nome": "CA-ME - Comitê de Assessoramento de Microeletrônica", "fontes": ["Web of Science (Clarivate)", "Google Scholar (Google Acadêmico)"], "has_wos": true, "has_scopus": false, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "No cálculo da produção técnica e intelectual total, considera-se: Conferência = peso 1, Periódico = peso 3, Capítulo de livro (stricto sensu) = peso 1, Livro (stricto sensu) = peso 4, Patente Depositada = peso 2, Patente Concedida = peso 4, Programa de Computador registrado = peso 4.\nOs critérios mí", "cond_1b": true, "detalhe_cond_1b": "No cálculo de Orientações concluídas, considera-se: Doutorado = peso 2, Mestrado = peso 1. Co-orientação de doutorado = peso 1, Co-orientação de mestrado = peso 0,5, Orientação de IC e deTCC = peso 0,1. Na contagem total de orientações, a pontuação na graduação é limitada a duas orientações de inici", "ajustar_pesos_pq": false, "obs": ""}, {"id": 27, "cg": "CGCAM", "ca_sigla": "CA-AG", "ca_nome": "CA-AG - Comitê de Assessoramento de Agronomia", "fontes": ["Web of Science (Clarivate)"], "has_wos": true, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Nível C: ter publicado pelo menos 10 artigos com JCR no quinquênio. Nível B: ter publicado pelo menos 30 artigos com JCR no decênio. Nível A: ter publicado pelo menos 40 artigos com JCR no decênio e ter coordenado pelo menos 4 projetos de pesquisa financiados durante sua carreira.", "cond_1b": true, "detalhe_cond_1b": "Nível C: Duas orientações de mestrado concluídas no quinquênio (1 orientação de doutorado = duas orientações de mestrado). Nível B: 10 orientações de mestrado concluídas na carreira (1 orientação de doutorado = 2 orientações de mestrado. Nível A: 18 orientações de mestrado concluídas na carreira (1 ", "ajustar_pesos_pq": false, "obs": "Para o critério 1A na parte de produção, solicitamos que a área técnica viabilize como distinguir patente depositada de patente concedida. Para o critério 1A na parte de projetos, solicitamos que a área técnica viabilize como extrair somente os projetos de pesquisa que receberam financiamento."}, {"id": 28, "cg": "CGCEX", "ca_sigla": "CA-MA", "ca_nome": "CA-MA - Comitê de Assessoramento de Matemática e Estatística", "fontes": ["Mathematical Citation Quotient (MCQ), do MathSciNet/AMS.", "SCImago Journal & Country Rank (SJR)", "Web of Science (Clarivate)", "Scopus (Elsevier)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "O CA-MA tem grande preocupação com a qualidade suboptimal dos pareceres ad-hoc. Hoje, os pareceres têm utilidade limitada para o CA-MA. Entendemos necessárias ações educativas para melhorar a qualidade dos pareceres, e talvez a reformulação do sistema de avaliação ad-hoc, para que isto possa subsidi"}, {"id": 29, "cg": "CGCEX", "ca_sigla": "CA-FA", "ca_nome": "CA-FA - Comitê de Assessoramento de Física e Astronomia", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": true, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": "Em votação realizada pelos membros do CA, o grupo se dividiu quanto ao estabelecimento do tempo mínimo de doutorado para a Chamada de Bolsas de Produtividade: 2 ou 5 anos. Contudo, houve unanimidade quanto ao fato de que ambos os prazos são extremos e que o período ideal seria de 3 anos, o que favor"}, {"id": 30, "cg": "CGCHS", "ca_sigla": "CA-LL", "ca_nome": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "fontes": ["Google Scholar (Google Acadêmico)"], "has_wos": false, "has_scopus": false, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Pesquisador PQ-C - requisitos:\nter publicado 5 (cinco) produtos bibliográficos nos últimos 5 anos (artigos em periódicos e/ou livros e/ou capítulos de livros que atendam aos critérios antes explicitados) e emitido pelo menos 3 pareceres;\n\nPesquisador PQ-B – requisitos:\nter publicado nos últimos 10 a", "cond_1b": true, "detalhe_cond_1b": "Pesquisador PQ-C - requisitos:\nO pesquisador deverá ter levado a termo a orientação de pelo menos 2 estudantes de Iniciação Científica.\n\nPesquisador PQ-B – requisitos:\nO pesquisador deverá ter pelo menos 4 orientações concluídas, de mestrado ou doutorado (1 orientação de doutorado equivale a 2 de me", "ajustar_pesos_pq": true, "obs": "Sem observações adicionais."}, {"id": 31, "cg": "CGCHS", "ca_sigla": "CA-PS", "ca_nome": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "fontes": ["Google Scholar (Google Acadêmico)"], "has_wos": false, "has_scopus": false, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "Não temos observações adicionais"}, {"id": 32, "cg": "CGCHS", "ca_sigla": "CA-AE", "ca_nome": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "fontes": ["SCImago Journal & Country Rank (SJR)", "quantidade de artigos científicos publicados pelos pesquisadores em periódicos classificados nas categorias *4, 4, 3, 2 e 1 do Academic Journal Guide (AJG)**, conhecido como lista ABS, elaborado pela Chartered Association of Business Schools (CABS)"], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "Em áreas com uma demanda de propostas siginificativas, consideramos  importante atribuir maior peso aos critérios quantitativos, uma vez que o grande volume de informações a serem analisadas aumenta o risco de equívocos e inconsistências nas avaliações de natureza qualitativa."}, {"id": 33, "cg": "CGSAB", "ca_sigla": "CA-GE", "ca_nome": "CA-GE - Comitê de Assessoramento de Genética", "fontes": ["SciVal (Elsevier)"], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": true, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Para A:\nTer publicado pelo menos 20 (vinte) artigos em periódicos científicos, como primeiro ou\núltimo autor, e com FI igual ou superior a 1,5. Caso possua número inferior a 20 artigos, como\nprimeiro ou último autor, a somatória dos FI deverá ser igual ou superior a 40 (quarenta) no decênio.\n\nPara B", "cond_1b": true, "detalhe_cond_1b": "Para A:\nTer concluído a orientação de pelo menos 2 (dois) Doutores no decênio anterior, como\norientador principal, e ser orientador principal de Mestrando(s) ou Doutorando(s) em\nandamento no Brasil. Excepcionalmente, em particular para pesquisadore(a)s vinculado(a)s a instituições sem cursos de grad", "ajustar_pesos_pq": true, "obs": ""}, {"id": 34, "cg": "CGCHS", "ca_sigla": "CA-AC", "ca_nome": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "fontes": ["OpenAlex", "Google Scholar (Google Acadêmico)", "Scopus (Elsevier)", "Web of Science (Clarivate)", "InCites (Clarivate)", "SciVal (Elsevier)", "SciELO e BRAPCI."], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": true, "has_incites": true, "has_openalex": true, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "O preenchimento do presente formulário seguiu decisões deliberadas anteriormente pelo CA-AC, contidas no documento intitulado Critérios de Julgamento: Artes, Ciência da Informação (e Museologia), Comunicação, datado de setembro de 2026."}, {"id": 36, "cg": "CGSAB", "ca_sigla": "CA-EF", "ca_nome": "CA-EF - Comitê de Assessoramento de Enfermagem", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "Google Scholar (Google Acadêmico)", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)", "Temos utilizado também: CUIDEN e SCIELO"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": ""}, {"id": 37, "cg": "CGETE", "ca_sigla": "CA-EM", "ca_nome": "CA-EM - Comitê de Assessoramento de Engenharias Mecânica, Naval e Oceânica e Aeroespacial", "fontes": ["Web of Science (Clarivate)", "Google Scholar (Google Acadêmico)", "SCImago Journal & Country Rank (SJR)", "Quartis Scimago das revistas"], "has_wos": true, "has_scopus": false, "has_scholar": true, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Manter os atuais", "cond_1b": true, "detalhe_cond_1b": "Manter condições mínimas atuais.", "ajustar_pesos_pq": false, "obs": "Na questão: Qual o entendimento do CA/Programa quanto ao tempo mínimo de Doutorado para a Chamada de Bolsas Produtividade? *\nO CA sugere 4 anos."}, {"id": 38, "cg": "CGSAB", "ca_sigla": "CA-OD", "ca_nome": "CA-OD - Comitê de Assessoramento de Odontologia", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex", "SCImago Journal & Country Rank (SJR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": true, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": true, "detalhe_cond_1b": "Avaliou-se ainda a trajetória acadêmica dos solicitantes e seu desempenho também foi avaliado de modo qualitativo por meio da consistência descritiva da súmula curricular e realizou-se a comparação entre os pares concorrentes da Chamada, no CA-OD. o anexo será revisado", "ajustar_pesos_pq": true, "obs": ""}, {"id": 39, "cg": "CGETE", "ca_sigla": "CA-DT", "ca_nome": "CA-DT - Desenvolvimento Tecnológico e Extensão Inovadora", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "Google Scholar (Google Acadêmico)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Condições mínimas por subárea tecnológica. As evidências devem constar no Currículo Lattes congelado.\nA1 – Produção tecnológica e de inovação\nBiotecnologia, Meio Ambiente e Sustentabilidade, Tecnologias de Produção Industrial e de Serviços e Tecnologias Agrárias. Produtos: (a) artigo em revista com ", "cond_1b": true, "detalhe_cond_1b": "Condições mínimas por subárea tecnológica. Co-orientações podem ser em outra ICT.\nBiotecnologia, Meio Ambiente e Sustentabilidade e Tecnologias de Produção Industrial e de Serviços. Atividades: (a) orientação de mestrado concluída; (b) orientação de doutorado concluída; (c) orientação de mestrado ou", "ajustar_pesos_pq": false, "obs": ""}, {"id": 40, "cg": "CGSAB", "ca_sigla": "CA-SN", "ca_nome": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": true, "cond_1a": true, "detalhe_cond_1a": "Para o nível C ter pelo menos 10 publicações científicas nos últimos cinco anos, com pelo menos oito em periódicos com JCR (SCOPUS OU SCIELO)  maior que zero e protagonismo estrito em pelo menos 2 publicações \nPara os níveis  A e B ter pelo menos 30 publicações científicas nos últimos dez anos, com ", "cond_1b": true, "detalhe_cond_1b": "Nível C - Ter concluído pelo menos uma orientação de pós-graduação (mestrado ou doutorado) como orientador principal em programa stricto sensu recomendado pela CAPES nos últimos 5 anos. \nNIveis A e B - Ter concluído pelo menos 10 orientações de pós-graduação stricto sensu em programa recomendado pel", "ajustar_pesos_pq": true, "obs": ""}, {"id": 41, "cg": "CGCHS", "ca_sigla": "CA-AC", "ca_nome": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "Google Scholar (Google Acadêmico)", "Scielo"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Serão consideradas na composição da nota:\n\n- Até 25 (vinte e cinco) produções com a melhor pontuação, entre artigos em periódicos, livros autorais, organização de livros e capítulos de livros, computados aquelas publicadas no período, desprezadas as demais;\n- Ao menos 10 dessas produções deverão ser", "cond_1b": true, "detalhe_cond_1b": "-Ter concluído ao menos 02 (duas) orientações de Mestrado\n-Ter concluído ao menos 01 (um) projeto de pesquisa como coordenador nesse período.", "ajustar_pesos_pq": true, "obs": "O presente formulário não contempla os critérios acordados pelo Ca-Comunicação com a área conforme instruções recebidas em abril de 2026. Particularmente, não há espaço para critérios como inserção internacional, atividade editorial e Contribuição institucional para a ciência e nem para os pesos aco"}, {"id": 42, "cg": "CGCAM", "ca_sigla": "CA-VT", "ca_nome": "CA-VT - Comitê de Assessoramento de Medicina Veterinária", "fontes": ["Scopus (Elsevier)"], "has_wos": false, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Para Bolsa Pq Nível C\nQuantidade de artigos científicos em periódicos com FI\t> 5 artigos\nPontuação total\t> 50 pontos\n\nPara Bolsa Pq Nivel B\nQuantidade de artigos científicos em periódicos\t> 20 artigos com FI\nPontuação total\t> 100 pontos\n% de artigos como último autor\t=> 20%\n\nPara Bolsa Pq Nivel A\nQu", "cond_1b": true, "detalhe_cond_1b": "Para Bolsa Pq Nivel C\nOrientação concluída\t=> um mestre ou um doutor\nOrientação em andamento\t=> duas orientações em PPG Stricto sensu\nPontuação total\t> 50 pontos\n\nPara Bolsa Pq Nivel B\nOrientação concluída\t=> oito mestre ou um doutor\nOrientação em andamento\t=> duas orientações em PPG Stricto sensu\nP", "ajustar_pesos_pq": false, "obs": "O CA-VT manifesta preocupação com a assimetria regional na distribuição das Bolsas de Produtividade e propõe que o CNPq avalie a instituição de uma reserva de 30% das bolsas concedidas em cada modalidade (PQ, PQ-Sr e DT) para pesquisadores vinculados a instituições sediadas nas regiões Norte, Nordes"}, {"id": 43, "cg": "CGCHS", "ca_sigla": "CA-AE", "ca_nome": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "fontes": ["SCImago Journal & Country Rank (SJR)", "Quantidade de artigos científicos publicados pelos pesquisadores em periódicos classificados nos Quartis Q1, Q2, Q3 e Q4 do Scimago Journal Rank (SJR). Quantidade de artigos científicos publicados pelos pesquisadores em periódicos classificados nos quartis 1, 2, 3 e 4 do Scientific Periodicals Electronic Library (Spell). Quantidade de artigos científicos publicados pelos pesquisadores em periódicos classificados nas categorias *4, 4, 3, 2 e 1 do Academic Journal Guide (AJG), elaborado pela Chartered Association of Business Schools (ABS)."], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": true, "detalhe_cond_1b": "Limite mínimo de 4 (quatro) orientações de mestrado concluídas, ou equivalência na composição com orientações de doutorado.", "ajustar_pesos_pq": true, "obs": "Quanto aos pesos atribuídos aos fatores considerados na avaliação, o Programa Básico de Contabilidade sugere que os critérios 3A, 3B e 3C, tenham pesos de 3%, 3% e 4%, respectivamente, e não 10% conforme foi possível colocar, já que não foi permitido colocar um percentual menor que 10%. Isso vale pa"}, {"id": 44, "cg": "CGCAM", "ca_sigla": "CA-CA", "ca_nome": "CA-CA - Comitê de Assessoramento de Engenharia e Ciências Ambientais", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "OpenAlex"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": true, "has_incites": false, "has_openalex": true, "cond_1a": true, "detalhe_cond_1a": "Índice H  ≥ 10, somatório JCR ≥ 30 e média anual de, no mínimo, dois artigos científicos publicados em periódicos com JCR.", "cond_1b": true, "detalhe_cond_1b": "Pelo menos duas orientações concluídas de nível mestrado ou doutorado, nos últimos cinco anos, em Ciências Ambientais.", "ajustar_pesos_pq": true, "obs": ""}, {"id": 45, "cg": "CGSAB", "ca_sigla": "CA-FR", "ca_nome": "CA-FR - Comitê de Assessoramento de Farmácia", "fontes": ["InCites (Clarivate)", "SciVal (Elsevier)"], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": true, "has_incites": true, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": "O CA-FR manifesta sua discordância em relação ao modelo adotado pelo CNPq, por considerar que a excessiva padronização dos instrumentos de avaliação restringiu a autonomia técnico-científica do Comitê, limitando sua capacidade de realizar análises qualitativas e contemplar as especificidades das dif"}, {"id": 46, "cg": "CGSAB", "ca_sigla": "CA-MS", "ca_nome": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": true, "has_incites": true, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "PQ 1-\nAlta Produção científica na carreira, tendo publicado pelo menos 40\n(quarenta) trabalhos em periódicos WOS com fator de impacto JCR em um total de\n50 (cinquenta) trabalhos em periódicos científicos com indexação mínima\nSciELO/Scopus, sendo que em pelo menos 25 (vinte e cinco) dos trabalhos, o(", "cond_1b": true, "detalhe_cond_1b": "PQ- 1A- \n-Contingente, mínimo, de recursos humanos formados em nível de Pós graduação: ter concluído, após seu doutorado, a orientação de pelo menos 30 (trinta) mestres ou doutores sendo pelo menos 10 (dez) doutores, em programas credenciados pela CAPES, preferencialmente que sejam das áreas de Fisi", "ajustar_pesos_pq": true, "obs": "A análise de todos os critérios levará em consideração a priorização de proponentes que tenham formação e atuação especificas nas áreas de Fisioterapia ou Terapia Ocupacional."}, {"id": 47, "cg": "CGCAM", "ca_sigla": "CA-OC", "ca_nome": "CA-OC - Comitê de Assessoramento de Oceanografia", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "O somatório do Fator de Impacto com base no JCR (Journal Citation Reports) dos trabalhos publicados deve ser igual ou superior a 30;\no fator H (com base no Web of Science) deve ser igual ou superior a 6", "cond_1b": true, "detalhe_cond_1b": "Sustentar atividades de pesquisa e de orientação de alunos de graduação e/ou pós-graduação stricto sensu em áreas relacionadas às Ciências do Mar;\n\nTer concluído a orientação de pelo menos 2 (dois) pós-graduandos stricto sensu\nem áreas relacionadas às Ciências do Mar", "ajustar_pesos_pq": true, "obs": ""}, {"id": 48, "cg": "CGETE", "ca_sigla": "CA-EC", "ca_nome": "CA-EC - Comitê de Assessoramento de Engenharia Civil", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex", "SCImago Journal & Country Rank (SJR)", "SCImago Institutions Rankings (SIR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": true, "cond_1a": true, "detalhe_cond_1a": "PQ A, decênio\n•\tFator H (WoS) igual ou superior a 18;\n•\t20 artigos qualificados, dos quais 15 nos estratos Q1/Q2 da WoS e/ou da Scopus.\n\nPQ B, decênio\n•\tFator H (WoS) igual ou superior a 12;\n•\t13 artigos qualificados, dos quais 9 nos estratos Q1/Q2 da WoS e/ou da Scopus.\n\nPQ C, quinquênio\n•\tFator H ", "cond_1b": true, "detalhe_cond_1b": "PQ A, decênio\n•\t20 orientações ou coorientações concluídas de mestrado na vida acadêmica, das quais 6 no decênio;\n•\t8 orientações ou coorientações concluídas de doutorado na vida acadêmica, das quais 3 no decênio.\n\nPQ B, decênio\n•\t12 orientações ou coorientações concluídas de mestrado na vida acadêm", "ajustar_pesos_pq": true, "obs": "O CA-EC solicita que seja dado tempo para que os critérios mínimos e de bonificação sejam reavaliados antes da divulgação do novo Anexo I."}, {"id": 49, "cg": "CGCHS", "ca_sigla": "CA-AE", "ca_nome": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "fontes": ["Web of Science (Clarivate)", "Google Scholar (Google Acadêmico)", "Scopus (Elsevier)", "REPEC , IDEAS, ECONLINT , SCIELO", "OpenAlex"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": true, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": "O CA-Economia entende que seria importante uma orientação adicional/roteiro para o pesquisador elaborar a sua súmula, de forma que seja possível realizar a análise qualitativa a partir dos parâmetros que o DORA acredita serem relevantes."}, {"id": 50, "cg": "CGETE", "ca_sigla": "CA-DI", "ca_nome": "CA-DI - Comitê de Assessoramento de Design", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex", "SCImago Journal & Country Rank (SJR)", "Scielo, Latindex, DOAJ, Redalyc, Diadorim, MIAR"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": false, "has_openalex": true, "cond_1a": true, "detalhe_cond_1a": "Condição mínima (n = quantidade mínima) para os Indicadores de Produção e Projetos do CA-DI para cada nível de Bolsa (C,B,A):\n---- NIVEL C - Publicação em periódicos indexados nas bases citadas    n=4 ; Publicação em eventos nacionais da área do design n=6; Publicação em eventos internacionais da ár", "cond_1b": true, "detalhe_cond_1b": "Quantidade mínima (n) de orientações de doutorado defendidas ou de coorientações de doutorado defendidas em Programa de Pós-Graduação em Design para que a proposta possa concorrer ao sistema de avaliação de Bolsa: Nível C (n= 02); Nível B (n = 04); Nível A (n = 08).", "ajustar_pesos_pq": true, "obs": ""}, {"id": 51, "cg": "CGETE", "ca_sigla": "CA-EN", "ca_nome": "CA-EN - Comitê de Assessoramento de Engenharia Nuclear, Energia Renovável e Planejamento Energético", "fontes": ["SciVal (Elsevier)", "Scopus (Elsevier)", "Web of Science (Clarivate)", "SCImago Journal & Country Rank (SJR)", "A importância dos dados analisados pelo SCOPUS e SciVal refere-se à comparação entre pares dos seguintes dados: H, FWCI, Documents in top citation percentiles, Documents in top 25% journals, International collaboration, Academic-Corporate collaboration."], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": true, "has_scival": true, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Os critérios mínimos assim como os de saturação, estarão descritos e especificados no nosso ANEXO I, que será discutido no primeiro trimestre de 2027.", "cond_1b": true, "detalhe_cond_1b": "Os critérios mínimos assim como os de saturação, estarão descritos e especificados no nosso ANEXO I, que será discutido no primeiro trimestre de 2027.", "ajustar_pesos_pq": false, "obs": "Faremos uma discussão e simulações considerando o universo de pesquisadore do nosso CA-EN, para avaliar o impacto de modificações no nosso atual ANEXO I, de forma a introduzir novos índices nas avaliações quantitativas e qualitativas, de forma gradual e responsável, sem prejudicar temáticas tecnológ"}, {"id": 52, "cg": "CGCHS", "ca_sigla": "CA-DC", "ca_nome": "CA-DC - Comitê de Assessoramento de Divulgação Científica", "fontes": ["Do mesmo modo que os indicadores agregados, a escolha de outras bases e fontes para compor a Planilha de Produção na avaliação do Critério 1A, se necessária, precisará ser embasada por uma discussão mais profunda da comunidade da DC. Ressalta-se, no entanto, seu conflito com a DORA e a ausência da Scielo, uma base importante para a área de DC, de acesso aberto e mantida com recursos públicos."], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": "Ressalta-se a necessidade de uma discussão mais ampla no âmbito da comunidade de divulgação científica sobre os critérios a serem adotados antes de sua implementação. \nUma questão especialmente relevante no caso do CA-DC é como a aba de popularização da C&T do Currículo Lattes têm sido usada pela co"}, {"id": 53, "cg": "CGSAB", "ca_sigla": "CA-SN", "ca_nome": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "fontes": ["Scopus (Elsevier)", "Google Scholar (Google Acadêmico)", "Web of Science (Clarivate)", "SciELO"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Propõe-se a manutenção de condições mínimas de enquadramento, com pequenos ajustes.\nPara todos os níveis, exige-se no mínimo dois anos de doutorado na data de implementação da bolsa. O proponente deve demonstrar atuação central na área de Saúde Coletiva, aferida pela produção veiculada em periódicos", "cond_1b": true, "detalhe_cond_1b": "Propõe-se a manutenção de condições mínimas de enquadramento, com pequenos ajustes.\nPara todos os níveis, exige-se no mínimo dois anos de doutorado na data de implementação da bolsa. O proponente deve demonstrar atuação central na área de Saúde Coletiva, aferida pela produção veiculada em periódicos", "ajustar_pesos_pq": false, "obs": "1. Campo de indexação na Planilha de Produção. É a solicitação prioritária do Comitê. Não existe, na versão atual, campo que identifique se o artigo está indexado em JCR, Scopus ou SciELO. Sem esse campo, a condição mínima proposta no Item 3 não é computável e a verificação depende de conferência ma"}, {"id": 54, "cg": "CGCAM", "ca_sigla": "CA-EL", "ca_nome": "CA-EL - Comitê de Assessoramento de Ecologia e Limnologia", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "O documento do CA-EL prevê índice h sensu Web of Science e a edição mais recente do JCR disponível na data-limite da chamada."], "has_wos": true, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": true, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Estabelecer as seguintes condições mínimas para a concessão de bolsas PQ:\nNível C: mínimo de 15 artigos publicados em periódicos listados no JCR e índice h calculado pela Web of Science igual ou superior a 10, considerando o período de avaliação de cinco anos.\nNível B: mínimo de 30 artigos publicado", "cond_1b": true, "detalhe_cond_1b": "Estabelecer as seguintes condições mínimas para concorrer à bolsas PQ, considerando as orientações realizadas na condição de orientador(a) principal.\nNível C: pelo menos duas orientações, como orientador(a) principal, de mestrado e/ou doutorado, concluídas ou em andamento, na janela de cinco anos. N", "ajustar_pesos_pq": true, "obs": "O CA-EL avalia exclusivamente Bolsas de Produtividade em Pesquisa – PQ, não sendo aplicáveis à área as questões específicas de bolsas DT. Solicita-se que a plataforma permita indicar ‘não se aplica’ nesses campos. Solicita-se também a inclusão das opções de peso 5% e 45%, necessárias para registrar "}, {"id": 55, "cg": "CGCHS", "ca_sigla": "CA-ED", "ca_nome": "CA-ED - Comitê de Assessoramento de Educação", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "Google Scholar (Google Acadêmico)", "OpenAlex"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": true, "cond_1a": true, "detalhe_cond_1a": "Pelo menos 1 participação como coordenador ou membro de equipe de projeto de pesquisa financiado por agência de fomento. Ser líder de grupo de pesquisa do DGP/CNPq e participação em redes de pesquisa.", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": true, "obs": ""}, {"id": 56, "cg": "CGSAB", "ca_sigla": "CA-IM", "ca_nome": "CA-IM - Comitê de Assessoramento de Imunologia", "fontes": ["Web of Science (Clarivate)", "Google Scholar (Google Acadêmico)", "SCImago Journal & Country Rank (SJR)"], "has_wos": true, "has_scopus": false, "has_scholar": true, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Publicação de 5 artigos como primeiro ou último autor no quinquênio\nCoordenação de auxilio à pesquisa, de preferência em rede\nContribuições institucionais", "cond_1b": true, "detalhe_cond_1b": "Publicação de 5 artigos originais com autoria principal no quinquênio\nOrientação de mestrado ou doutorado concluída.\nCoordenação de auxilio à pesquisa em andamento", "ajustar_pesos_pq": true, "obs": ""}, {"id": 57, "cg": "CGSAB", "ca_sigla": "CA-BF", "ca_nome": "CA-BF - Comitê de Assessoramento de Biofísica, Bioquímica, Farmacologia, Fisiologia e Neurociências", "fontes": ["Web of Science (Clarivate)", "Google Scholar (Google Acadêmico)"], "has_wos": true, "has_scopus": false, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": true, "detalhe_cond_1b": "A exemplo dos critérios adotados para o triênio 2024-2026, o CA-BF entende importante ter um mínimo de orientações na área, para facilitar o processo avaliatório, evitando pesquisadores que ainda não tenham demonstrado, de acordo com a categoria de bolsas:\nC =  orientação (1 Mestrado ou Doutorado – ", "ajustar_pesos_pq": false, "obs": "Sugerimos que a SC tenha 3 campos, um para cada critério (3A, 3B e 3C) propostos.\nSugerimos critérios mínimos quantitativos (de produção, formação de recursos humanos e consolidação na área), a exemplo dos critérios CA-BF adotados para o triênio 2024-2026, para evitar solicitações de pesquisadores a"}, {"id": 58, "cg": "CGCHS", "ca_sigla": "CA-HI", "ca_nome": "CA-HI - Comitê de Assessoramento de História", "fontes": ["Google Scholar (Google Acadêmico)"], "has_wos": false, "has_scopus": false, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Por favor verificar Normas Específicas do CA para Julgamento do Edital Pq 2026.", "cond_1b": true, "detalhe_cond_1b": "Por favor verificar Normas Específicas do CA para Julgamento do Edital Pq 2026.", "ajustar_pesos_pq": false, "obs": "De acordo com a ordem acima."}, {"id": 59, "cg": "CGCAM", "ca_sigla": "CA-ZO", "ca_nome": "CA-ZO - Comitê de Assessoramento de Zoologia", "fontes": ["Scopus (Elsevier)", "Web of Science (Clarivate)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Número mínimo de artigos publicados no decênio", "cond_1b": true, "detalhe_cond_1b": "Números mínimos de recursos humanos formados no decênio", "ajustar_pesos_pq": false, "obs": "Sem observações adicionais."}, {"id": 60, "cg": "CGETE", "ca_sigla": "CA-MM", "ca_nome": "CA-MM - Comitê de Assessoramento de Engenharias de Minas, Metalurgia e Materiais", "fontes": ["Web of Science (Clarivate)", "SciVal (Elsevier)", "SCImago Journal & Country Rank (SJR)"], "has_wos": true, "has_scopus": false, "has_scholar": false, "has_scimago": true, "has_scival": true, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "mínimo de 5 artigos publicados dentro dos estratos considerados pelo CA MM (JCR maior que 0,5)", "cond_1b": true, "detalhe_cond_1b": "O CA MM irá estabelecer um número mínimo de orientação por categoria de bolsa, incluindo PQ C", "ajustar_pesos_pq": true, "obs": "O CA MM entende que vários itens incluídos nos critérios 1A, 1B e 3A, deveriam estar no critério 3C, pois são referentes à trajetória do pesquisador, tais como coordenação de projetos, em especial projetos em rede, projetos de cooperação internacional e projetos estruturantes; participação em comitê"}, {"id": 61, "cg": "CGCHS", "ca_sigla": "CA-CS", "ca_nome": "CA-CS - Comitê de Assessoramento de Antropologia, Arqueologia, Ciência Política, Direito, Relações Internacionais e Sociologia", "fontes": ["Lattes, Sucupira/CAPES e repositórios públicos ou institucionais, como fontes de verificação e contexto", "sem classificação automática por plataforma ou periódico."], "has_wos": false, "has_scopus": false, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": true, "detalhe_cond_1b": "Em até dez anos, como orientador principal, com orientações concluídas ou em andamento: PQ-C, uma tese ou quatro dissertações se o programa não tiver doutorado ou se este tiver menos de quatro anos. Três orientações concluídas na graduação são desejáveis. PQ-B/A: duas teses ou seis dissertações se o", "ajustar_pesos_pq": true, "obs": "O CA-CS em razão da diversidade de sua  composição reivindica a prerrogativa de estabelecer critérios específicos, segundo cada Programa Básico, conforme sua  trajetória de construção de seus indicadores e pesos, orientados pelos critérios gerais, mas captando especificidades, viabilizando uma melho"}, {"id": 62, "cg": "CGCAM", "ca_sigla": "CA-RF", "ca_nome": "CA-RF - Comitê de Assessoramento de Recursos Florestais", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "Ter publicado artigos científicos em periódicos com corpo editorial e fator de impacto JCR > 0,6 ou, na ausência deste, SJR > 0,6.", "cond_1b": true, "detalhe_cond_1b": "Ter concluído orientações de Doutorado e, ou de Mestrado;\nEstar em atividade de pesquisa e de orientação de Mestrandos ou Doutorandos.", "ajustar_pesos_pq": false, "obs": ""}, {"id": 63, "cg": "CGCEX", "ca_sigla": "CA-CC", "ca_nome": "CA-CC - Comitê de Assessoramento de Ciência da Computação", "fontes": ["Web of Science (Clarivate)", "InCites (Clarivate)", "Scopus (Elsevier)", "SciVal (Elsevier)", "Google Scholar (Google Acadêmico)", "SCImago Journal & Country Rank (SJR)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": true, "has_scival": true, "has_incites": true, "has_openalex": false, "cond_1a": false, "detalhe_cond_1a": "", "cond_1b": false, "detalhe_cond_1b": "", "ajustar_pesos_pq": false, "obs": ""}, {"id": 64, "cg": "CGSAB", "ca_sigla": "CA-MS", "ca_nome": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "SCImago Institutions Rankings (SIR)", "SCImago Journal & Country Rank (SJR)", "OpenAlex", "SciVal (Elsevier)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": true, "has_scival": true, "has_incites": false, "has_openalex": true, "cond_1a": true, "detalhe_cond_1a": "O CA de Fonoaudiologia estabelece condições mínimas de produção científica para o enquadramento nos níveis de Bolsas de Produtividade em Pesquisa, considerando a regularidade da produção, a indexação dos periódicos e a participação intelectual do pesquisador.\n\nNível C: Ter publicado, pelo menos, 20 ", "cond_1b": true, "detalhe_cond_1b": "O CA de Fonoaudiologia estabelece condições mínimas de formação de recursos humanos, considerando os diferentes níveis de consolidação da carreira científica.\n\nNível C: C-2 Ter concluído a orientação de, pelo menos, 5 (cinco) mestres, OU 2 (dois) doutores, OU 1(um) doutor e 3 (três) mestres, em prog", "ajustar_pesos_pq": false, "obs": "Sem observações."}, {"id": 65, "cg": "CGCEX", "ca_sigla": "CA-QU", "ca_nome": "CA-QU - Comitê de Assessoramento de Química", "fontes": ["Scopus (Elsevier)", "Web of Science (Clarivate)", "SCImago Journal & Country Rank (SJR)", "SciVal (Elsevier)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": true, "has_scival": true, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "PQ C (5anos): JCR > 20; indice H > 13; PQ B (10anos): JCR > 50; indice H > 20 ; PQ A (10anos): JCR > 70; indice H > 30", "cond_1b": true, "detalhe_cond_1b": "indice de orientacao (IO) PQ C : IO > 3; PQ A/B: IO > 9", "ajustar_pesos_pq": true, "obs": "O CA-QU sugere a inclusao de campo para declaracao de genero (opcional) no CV Lattes."}, {"id": 66, "cg": "CGETE", "ca_sigla": "CA-BI", "ca_nome": "CA-BI - Comitê de Assessoramento de Biotecnologia", "fontes": ["Web of Science (Clarivate)", "Scopus (Elsevier)", "Google Scholar (Google Acadêmico)"], "has_wos": true, "has_scopus": true, "has_scholar": true, "has_scimago": false, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "O CA estabelece que o candidato deve apresentar, no mínimo, o seguinte conjunto de indicadores, de acordo com o nível da bolsa:\n•\tNível A: ter publicado pelo menos 35 artigos em periódicos científicos relacionados à Biotecnologia com fator de impacto igual ou superior a 1,0; apresentar índice H igua", "cond_1b": true, "detalhe_cond_1b": "O CA-BI estabelece que o proponente deve apresentar o quantitativo mínimo de indicadores por nível, conforme descrito a seguir:\nNível A: Ter orientado pelo menos 08 pós-graduandos, sendo pelo menos 05 doutores como orientador(a) principal em Programa de Pós-graduação stricto sensu.\nNível B: Ter orie", "ajustar_pesos_pq": true, "obs": "Sem comentários adicionais."}, {"id": 67, "cg": "CGCEX", "ca_sigla": "CA-GC", "ca_nome": "CA-GC - Comitê de Assessoramento de Geociências", "fontes": ["Scopus (Elsevier)", "Web of Science (Clarivate)", "SCImago Journal & Country Rank (SJR)"], "has_wos": true, "has_scopus": true, "has_scholar": false, "has_scimago": true, "has_scival": false, "has_incites": false, "has_openalex": false, "cond_1a": true, "detalhe_cond_1a": "O CA-GC considera que o tempo mínimo de doutorado para permitir que o pesquisador se candidate a bolsa de produtividade é de 5 anos e não 2anos como atualmente.", "cond_1b": true, "detalhe_cond_1b": "Independência científica, a qual será aferida pela existência no currículo de, pelo menos, uma produção bibliográfica como primeiro autor ou como segundo autor desde que o primeiro autor tenha sido seu orientando de mestrado ou doutorado.", "ajustar_pesos_pq": false, "obs": "O CA-GC considera que a proposta de critérios é muito  coerente com as discussões apresentadas anteriormente. Concordamos particularmente com a retirada de peso anteriormente atribuído ao Projeto de Pesquisa, valorizando, antes, a produção do período.\nComo coordenadora do CA, manifesto minha preocup"}];
+    let currentSlide = 1;
+    const totalSlides = 7;
+    let currentMode = 'slides';
+
+    function changeFontSize(size) {
+      const body = document.getElementById('mainBody');
+      const bNormal = document.getElementById('btnFontNormal');
+      const bLarge = document.getElementById('btnFontLarge');
+      const bXLarge = document.getElementById('btnFontXLarge');
+
+      body.classList.remove('scale-normal', 'scale-large', 'scale-xlarge');
+      bNormal.className = 'px-2.5 py-1.5 font-bold rounded-lg transition-all text-slate-300 hover:text-white';
+      bLarge.className = 'px-2.5 py-1.5 font-bold rounded-lg transition-all text-slate-300 hover:text-white';
+      bXLarge.className = 'px-2.5 py-1.5 font-bold rounded-lg transition-all text-slate-300 hover:text-white';
+
+      if (size === 'normal') {
+        body.classList.add('scale-normal');
+        bNormal.className = 'px-2.5 py-1.5 font-bold rounded-lg transition-all bg-blue-600 text-white';
+      } else if (size === 'large') {
+        body.classList.add('scale-large');
+        bLarge.className = 'px-2.5 py-1.5 font-bold rounded-lg transition-all bg-blue-600 text-white';
+      } else if (size === 'xlarge') {
+        body.classList.add('scale-xlarge');
+        bXLarge.className = 'px-2.5 py-1.5 font-bold rounded-lg transition-all bg-blue-600 text-white';
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const btnSlides = document.getElementById('btnModeSlides');
+      const btnDoc = document.getElementById('btnModeDoc');
+      const navControls = document.getElementById('slideNavControls');
+      const tabs = document.getElementById('slideTabs');
+
+      if (mode === 'doc') {
+        btnDoc.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+        btnDoc.classList.remove('text-slate-300');
+        btnSlides.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+        btnSlides.classList.add('text-slate-300');
+        navControls.style.display = 'none';
+        tabs.style.display = 'none';
+
+        document.querySelectorAll('.slide').forEach(s => {
+          s.style.display = 'block';
+          s.classList.remove('active');
+        });
+      } else {
+        btnSlides.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+        btnSlides.classList.remove('text-slate-300');
+        btnDoc.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+        btnDoc.classList.add('text-slate-300');
+        navControls.style.display = 'flex';
+        tabs.style.display = 'flex';
+
+        document.querySelectorAll('.slide').forEach(s => {
+          s.style.display = 'none';
+        });
+        goToSlide(currentSlide);
+      }
+    }
+
+    function goToSlide(n) {
+      if (currentMode === 'doc') setMode('slides');
+      currentSlide = n;
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        if (idx + 1 === n) {
+          s.classList.add('active');
+          s.style.display = 'block';
+        } else {
+          s.classList.remove('active');
+          s.style.display = 'none';
+        }
+      });
+
+      document.getElementById('slideCounter').innerText = `Slide ${n} / ${totalSlides}`;
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach((b, idx) => {
+        if (idx + 1 === n) {
+          b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-blue-200 whitespace-nowrap active-tab font-bold bg-blue-900/70 border border-blue-500/40';
+        } else {
+          b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white whitespace-nowrap font-medium hover:bg-slate-800';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) goToSlide(currentSlide - 1);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (currentMode === 'slides') {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          prevSlide();
+        }
+      }
+    });
+
+    function renderTable(data) {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      data.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-blue-50/40 transition-all border-b border-slate-200';
+
+        const basesBadges = [];
+        if (item.has_wos) basesBadges.push('<span class="bg-blue-100 text-blue-900 px-2 py-0.5 rounded text-xs font-bold border border-blue-200">WoS</span>');
+        if (item.has_scopus) basesBadges.push('<span class="bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded text-xs font-bold border border-indigo-200">Scopus</span>');
+        if (item.has_scholar) basesBadges.push('<span class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded text-xs font-bold border border-emerald-200">Scholar</span>');
+        if (item.has_scimago) basesBadges.push('<span class="bg-teal-100 text-teal-900 px-2 py-0.5 rounded text-xs font-bold border border-teal-200">SJR</span>');
+        if (item.has_scival) basesBadges.push('<span class="bg-purple-100 text-purple-900 px-2 py-0.5 rounded text-xs font-bold border border-purple-200">SciVal</span>');
+        if (item.has_openalex) basesBadges.push('<span class="bg-amber-100 text-amber-900 px-2 py-0.5 rounded text-xs font-bold border border-amber-200">OpenAlex</span>');
+        if (basesBadges.length === 0) basesBadges.push('<span class="text-slate-400 italic text-xs">Nenhuma</span>');
+
+        const corte1a = item.cond_1a ? '<span class="text-amber-800 font-extrabold bg-amber-100 px-2 py-0.5 rounded border border-amber-300">Sim</span>' : '<span class="text-slate-400 font-medium">Não</span>';
+        const corte1b = item.cond_1b ? '<span class="text-amber-800 font-extrabold bg-amber-100 px-2 py-0.5 rounded border border-amber-300">Sim</span>' : '<span class="text-slate-400 font-medium">Não</span>';
+
+        const detalhes = [];
+        if (item.detalhe_cond_1a) detalhes.push(`<strong class="text-slate-900">Corte 1A:</strong> ${item.detalhe_cond_1a}`);
+        if (item.detalhe_cond_1b) detalhes.push(`<strong class="text-slate-900">Corte 1B:</strong> ${item.detalhe_cond_1b}`);
+        if (item.obs) detalhes.push(`<strong class="text-slate-900">Obs:</strong> ${item.obs}`);
+        const textoDetalhes = detalhes.join('<br>') || '<span class="text-slate-400 italic">Sem condições cadastradas</span>';
+
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap text-sm sm:text-base">
+            ${item.ca_sigla}
+            <div class="text-xs text-slate-500 font-normal max-w-xs truncate" title="${item.ca_nome}">${item.ca_nome}</div>
+          </td>
+          <td class="py-3 px-4 font-mono text-xs sm:text-sm text-slate-700 font-bold">${item.cg}</td>
+          <td class="py-3 px-4"><div class="flex flex-wrap gap-1.5 max-w-xs">${basesBadges.join('')}</div></td>
+          <td class="py-3 px-4 text-center text-sm">${corte1a}</td>
+          <td class="py-3 px-4 text-center text-sm">${corte1b}</td>
+          <td class="py-3 px-4 text-xs sm:text-sm text-slate-700 max-w-lg leading-relaxed">${textoDetalhes}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('filterCount').innerText = `${data.length} registros`;
+    }
+
+    function filterTable() {
+      const search = document.getElementById('searchCA').value.toLowerCase();
+      const cg = document.getElementById('filterCG').value;
+
+      const filtered = caData.filter(item => {
+        const matchSearch = item.ca_sigla.toLowerCase().includes(search) || item.ca_nome.toLowerCase().includes(search);
+        const matchCG = !cg || item.cg === cg;
+        return matchSearch && matchCG;
+      });
+      renderTable(filtered);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTable(caData);
+    });
+  </script>
+</body>
+</html>
