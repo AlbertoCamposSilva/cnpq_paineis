@@ -234,6 +234,30 @@
       </div>
     </section>
 
+    <!-- SEÇÃO 1.B: DISPERSÃO INTERNA POR GRUPO (BOX-PLOT + LINHAS INDIVIDUAIS) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="bg-indigo-600 text-white font-black text-xs px-2.5 py-0.5 rounded uppercase">Dispersão Interna</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              1.B Análise de Dispersão por Grupo: Box-Plot + Linhas dos PBs
+            </h2>
+          </div>
+          <p class="text-slate-600 text-sm mt-1">
+            Para cada grupo, exibe em <strong>cor forte</strong> o centroide (linha) e o <strong>Box-Plot</strong> (mínimo, Q1, mediana, Q3 e máximo) e, em <strong>cor suave (α = 0,45)</strong>, as linhas individuais de cada Programa Básico.
+          </p>
+        </div>
+        <div class="text-xs text-slate-500 font-semibold bg-slate-100 px-3 py-1.5 rounded-lg self-start md:self-auto">
+          Centroide + Box-Plot (Forte) | PBs Individuais (Suave)
+        </div>
+      </div>
+
+      <div id="cluster-boxplots-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- preenchido dinamicamente via JS -->
+      </div>
+    </section>
+
     <!-- SEÇÃO 2: DESVIOS E DISPERSÃO DE PESOS (MACRO) -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- Dispersão de Pesos Propostos por Critério -->
@@ -498,6 +522,7 @@
     let chartClustersInstance = null;
     let chartDispersionInstance = null;
     let chartDeltaMeanInstance = null;
+    let clusterBoxplotInstances = [];
 
     const CRIT_META = {
       '1A': {
@@ -593,6 +618,7 @@
       // Seção 1: Clusters K-Means
       renderChartClusters();
       renderClusterCards(modData.clusters);
+      renderClusterBoxplots(modData);
       
       // Seção 2: Dispersão e Desvios Macro
       renderChartDispersion();
@@ -864,6 +890,208 @@
           </div>
         `;
         container.appendChild(card);
+      });
+    }
+
+    // SEÇÃO 1.B: BOX-PLOT + LINHAS INDIVIDUAIS POR GRUPO
+    function calcQuantile(sortedArr, q) {
+      if (!sortedArr.length) return 0;
+      const pos = (sortedArr.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      if (sortedArr[base + 1] !== undefined) {
+        return sortedArr[base] + rest * (sortedArr[base + 1] - sortedArr[base]);
+      }
+      return sortedArr[base];
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function renderClusterBoxplots(modData) {
+      clusterBoxplotInstances.forEach(inst => inst.destroy());
+      clusterBoxplotInstances = [];
+
+      const container = document.getElementById('cluster-boxplots-grid');
+      container.innerHTML = '';
+      container.className = modData.clusters.length === 1
+        ? 'grid grid-cols-1 max-w-4xl mx-auto gap-6'
+        : 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+
+      modData.clusters.forEach((c, idx) => {
+        const cColor = c.color || CLUSTER_COLORS[idx % CLUSTER_COLORS.length];
+        const softColor = hexToRgba(cColor, 0.45);
+        const boxFillColor = hexToRgba(cColor, 0.18);
+
+        const groupRecords = modData.records.filter(r => (r.cluster_mapped + 1) === c.display_id);
+
+        // Estatísticas de Box-Plot por critério
+        const boxStats = CRIT_KEYS.map(k => {
+          const vals = groupRecords.map(r => r['w_' + k]).sort((a, b) => a - b);
+          return {
+            min: vals[0] ?? 0,
+            q1: calcQuantile(vals, 0.25),
+            median: calcQuantile(vals, 0.5),
+            q3: calcQuantile(vals, 0.75),
+            max: vals[vals.length - 1] ?? 0
+          };
+        });
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'bg-slate-50/60 rounded-2xl border border-slate-200 p-4 space-y-3';
+        wrapper.innerHTML = `
+          <div class="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full inline-block" style="background:${cColor}"></span>
+                <span class="text-xs font-black uppercase tracking-wider text-slate-500">Grupo ${c.display_id}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-black text-slate-900 leading-tight">${c.label}</h3>
+            </div>
+            <div class="text-right text-xs font-bold text-slate-600">
+              <div>${c.ca_count} ${c.ca_count === 1 ? 'CA' : 'CAs'} • ${c.pb_count} ${modData.unit_short}</div>
+              <div class="text-[11px] font-medium text-slate-500">${c.pct}% do universo</div>
+            </div>
+          </div>
+          <div class="h-72 w-full bg-white rounded-xl p-2 border border-slate-100">
+            <canvas id="chart-boxplot-${c.display_id}"></canvas>
+          </div>
+        `;
+        container.appendChild(wrapper);
+
+        const datasets = groupRecords.map(r => ({
+          label: `${r.ca_code} - ${r.pb}`,
+          data: CRIT_KEYS.map(k => r['w_' + k]),
+          borderColor: softColor,
+          backgroundColor: 'transparent',
+          borderWidth: 1.5,
+          pointRadius: 2,
+          pointHoverRadius: 4,
+          pointBackgroundColor: softColor,
+          tension: 0.2,
+          order: 2
+        }));
+
+        // Linha do Centroide (Média) em cor forte
+        datasets.push({
+          label: `Centroide (Média) — Grupo ${c.display_id}`,
+          data: CRIT_KEYS.map(k => c.centroid[k]),
+          borderColor: cColor,
+          backgroundColor: cColor,
+          borderWidth: 3.5,
+          pointRadius: 5.5,
+          pointHoverRadius: 8,
+          pointBackgroundColor: cColor,
+          pointBorderColor: '#ffffff',
+          pointBorderWidth: 1.5,
+          tension: 0.2,
+          order: 1
+        });
+
+        const boxplotPlugin = {
+          id: 'boxplotOverlay_' + c.display_id,
+          afterDatasetsDraw(chart) {
+            const { ctx, scales: { x, y } } = chart;
+            if (!x || !y) return;
+            ctx.save();
+            const boxWidth = 22;
+            const whiskerWidth = 12;
+
+            boxStats.forEach((st, i) => {
+              const cx = x.getPixelForValue(i);
+              const yMin = y.getPixelForValue(st.min);
+              const yQ1 = y.getPixelForValue(st.q1);
+              const yMed = y.getPixelForValue(st.median);
+              const yQ3 = y.getPixelForValue(st.q3);
+              const yMax = y.getPixelForValue(st.max);
+
+              // Bigode vertical (min -> max)
+              ctx.strokeStyle = cColor;
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(cx, yMin);
+              ctx.lineTo(cx, yMax);
+              ctx.stroke();
+
+              // Ticks de min e max
+              ctx.beginPath();
+              ctx.moveTo(cx - whiskerWidth / 2, yMin);
+              ctx.lineTo(cx + whiskerWidth / 2, yMin);
+              ctx.moveTo(cx - whiskerWidth / 2, yMax);
+              ctx.lineTo(cx + whiskerWidth / 2, yMax);
+              ctx.stroke();
+
+              // Caixa Q1-Q3
+              const topY = Math.min(yQ1, yQ3);
+              const height = Math.max(Math.abs(yQ1 - yQ3), 2);
+              ctx.fillStyle = boxFillColor;
+              ctx.fillRect(cx - boxWidth / 2, topY, boxWidth, height);
+              ctx.strokeStyle = cColor;
+              ctx.lineWidth = 2.2;
+              ctx.strokeRect(cx - boxWidth / 2, topY, boxWidth, height);
+
+              // Mediana em cor forte
+              ctx.strokeStyle = cColor;
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.moveTo(cx - boxWidth / 2, yMed);
+              ctx.lineTo(cx + boxWidth / 2, yMed);
+              ctx.stroke();
+            });
+            ctx.restore();
+          }
+        };
+
+        const ctx = document.getElementById(`chart-boxplot-${c.display_id}`).getContext('2d');
+        const inst = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: CRIT_LABELS,
+            datasets: datasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) {
+                    return `${ctx.dataset.label}: ${ctx.raw}%`;
+                  },
+                  afterBody: function(items) {
+                    if (!items.length) return '';
+                    const idx = items[0].dataIndex;
+                    const st = boxStats[idx];
+                    return [
+                      `Box-Plot (${CRIT_LABELS[idx]}):`,
+                      `  Máx: ${st.max}% | Q3: ${st.q3.toFixed(1)}% | Mediana: ${st.median.toFixed(1)}%`,
+                      `  Q1: ${st.q1.toFixed(1)}% | Mín: ${st.min}%`
+                    ];
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 0,
+                max: 50,
+                ticks: { callback: v => v + '%' },
+                title: { display: true, text: 'Peso (%)', font: { weight: 'bold', size: 11 } }
+              },
+              x: {
+                ticks: { font: { weight: 'bold', size: 11 } }
+              }
+            }
+          },
+          plugins: [boxplotPlugin]
+        });
+        clusterBoxplotInstances.push(inst);
       });
     }
 
