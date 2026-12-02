@@ -607,60 +607,69 @@
     <!-- ========================================== -->
     <div id="slide-4" class="slide space-y-6">
       <div class="border-b border-slate-200 pb-4">
-        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Capacidade Técnica Instalada vs Gargalos</h2>
-        <p class="text-base sm:text-lg text-slate-600 font-medium">Cruzamento com o projeto de julgamento e banco institucional do CNPq</p>
+        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Indicadores Oficiais (TI CNPq) vs. Lacunas Solicitadas</h2>
+        <p class="text-base sm:text-lg text-slate-600 font-medium">Cruzamento oficial com o Dicionário de Dados da Planilha de Produção (CGETI/DGTI v1.0 — 15/09/2026)</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- O QUE O CNPQ JÁ FAZ -->
+        <!-- O QUE O CNPQ JÁ TEM -->
         <div class="bg-emerald-50/70 border-2 border-emerald-300 p-7 rounded-2xl card-shadow space-y-5">
           <div class="flex items-center gap-3 text-emerald-900 font-black text-xl border-b border-emerald-200 pb-3">
             <svg class="w-6 h-6 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            Disponível, Aberto e Já Operacional (Custo R$ 0)
+            76 Indicadores Já Disponíveis na Planilha Oficial (TI CNPq)
           </div>
-          <div class="space-y-4 text-sm sm:text-base text-slate-800">
+          <div class="space-y-3 text-sm text-slate-800">
             <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
-              <strong class="text-emerald-950 block font-bold text-base">CV Lattes Congelado (e-Fomento) + XML</strong>
-              <p class="text-slate-600 text-sm">Extração auditável de 100% da produção declarada, livros, capítulos, orientações concluídas, pós-doutorados e projetos.</p>
+              <strong class="text-emerald-950 block font-bold">Produção Bibliográfica &amp; Autoria (Lattes Congelado)</strong>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                <span class="font-mono">ARTIGOS_TOTAL</span>, <span class="font-mono">ART_PRIMEIRO_AUTOR</span>, <span class="font-mono">ART_ULTIMO_AUTOR</span>, faixas de coautoria (<span class="font-mono">ART_MENOR_IGUAL_10_AUTORES</span>, <span class="font-mono">11_19</span>, <span class="font-mono">MAIOR_IGUAL_20</span>), <span class="font-mono">LIVROS</span>, <span class="font-mono">CAPITULOS_LIVROS</span>, <span class="font-mono">ORGANIZACAO_OBRA</span>, <span class="font-mono">TRAB_PUBLICADOS_EVENTOS</span>.
+              </p>
             </div>
             <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
-              <strong class="text-emerald-950 block font-bold text-base">OpenAlex Integrado: Substituto Aberto do SciVal e JCR</strong>
-              <p class="text-slate-600 text-sm">Gera o <span class="font-mono font-bold text-emerald-700">OPENALEX_FWCI</span> (impacto normalizado por subárea mundial) e o <span class="font-mono font-bold text-emerald-700">OPENALEX_2YR_CITEDNESS</span> (média bienal que substitui o JCR), sem pagar assinaturas privadas.</p>
+              <strong class="text-emerald-950 block font-bold">Produção Tecnológica, Inovação &amp; Projetos Ativos</strong>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                <span class="font-mono">PATENTES</span>, <span class="font-mono">PATENTES_TOTAL</span>, <span class="font-mono">PROGRAMA_COMPUTADOR</span>, <span class="font-mono">PROG_COMPUT_SREGISTRO</span>, <span class="font-mono">CULTIVAR_REGISTRADAS</span>, <span class="font-mono">CULTIVAR_PROTEG</span>, <span class="font-mono">DESENHO_INDUST</span>, <span class="font-mono">QTD_LICENCAS</span>, <span class="font-mono">INOVACOES_PROJETOS_EMPRESAS</span>, <span class="font-mono">COORD_PROJETO_PESQUISA</span>, <span class="font-mono">COORD_PROJETO_DESENV</span>, <span class="font-mono">COORD_PROJETO_EXTENSAO</span>.
+              </p>
             </div>
             <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
-              <strong class="text-emerald-950 block font-bold text-base">SCImago SJR e Quartis Públicos Q1-Q4</strong>
-              <p class="text-slate-600 text-sm">Mapeamento automatizado por ISSN dos quartis internacionais do SCImago (dados abertos).</p>
-            </div>
-            <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
-              <strong class="text-emerald-950 block font-bold text-base">Protagonismo Autoral Básico</strong>
-              <p class="text-slate-600 text-sm">Cálculo exato de primeiro autor (SEQAUTORIA = 1) e último autor (SEQAUTORIA = total).</p>
+              <strong class="text-emerald-950 block font-bold">Métricas Agregadas &amp; Regras de Carreira</strong>
+              <p class="text-slate-600 text-xs leading-relaxed">
+                <span class="font-mono">INDICE_H_ISI_CALCULADO/INFORMADO</span>, <span class="font-mono">INDICE_H_SCOPUS_CALCULADO/INFORMADO</span>, <span class="font-mono">CITACOES_ISI_*</span>, <span class="font-mono">CITACOES_SCOPUS_*</span>, <span class="font-mono">CITACOES_GOOGLE</span>, <span class="font-mono">MEDIA_GERAL_JCR</span>, faixas <span class="font-mono">ART_JCR_*</span>, <span class="font-mono">LIDER_GRUPO_PESQUISA</span>, <span class="font-mono">POSSUI_PDE_PREVIO</span> e janela estendida (+2 anos por licença maternidade/adoção).
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- O QUE É INVIÁVEL OU APRESENTA GARGALO -->
-        <div class="bg-rose-50/70 border-2 border-rose-300 p-7 rounded-2xl card-shadow space-y-5">
+        <!-- O QUE O CNPQ AINDA NÃO TEM (35 INDICADORES UM A UM) -->
+        <div class="bg-rose-50/70 border-2 border-rose-300 p-7 rounded-2xl card-shadow space-y-4">
           <div class="flex items-center gap-3 text-rose-900 font-black text-xl border-b border-rose-200 pb-3">
             <svg class="w-6 h-6 text-rose-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
-            Inviável sem Contrato Pago ou Limitação no Lattes
+            35 Indicadores que o CNPq AINDA NÃO TEM na Planilha (Um a Um)
           </div>
-          <div class="space-y-4 text-sm sm:text-base text-slate-800">
-            <div class="bg-white p-4 rounded-xl border border-rose-100 space-y-1">
-              <strong class="text-rose-950 block font-bold text-base">Web of Science, JCR Oficial e Scopus API</strong>
-              <p class="text-slate-600 text-sm">Inviável sem pagamento recorrente de licenças corporativas. O Lattes apenas imprime estaticamente um JCR pontual (presente em apenas ~39% dos artigos).</p>
+          <div class="space-y-2.5 text-xs text-slate-800 max-h-[430px] overflow-y-auto pr-1 custom-scrollbar">
+            <div class="bg-white p-3 rounded-xl border border-rose-100">
+              <strong class="text-rose-950 block font-bold mb-1">1. Produção Bibliográfica &amp; Editorial (7):</strong>
+              <span class="font-mono text-rose-800">ARTIGOS_ACEITOS, EDITORACAO, PREFACIO, POSFACIO, TRADUCAO, RELATORIO_PESQUISA, MATERIAL_DIDATICO</span>
             </div>
-            <div class="bg-white p-4 rounded-xl border border-rose-100 space-y-1">
-              <strong class="text-rose-950 block font-bold text-base">Autor de Correspondência (Corresponding Author)</strong>
-              <p class="text-rose-700 font-bold text-xs uppercase mb-1">Gargalo Sistêmico no Lattes:</p>
-              <p class="text-slate-600 text-sm">O formulário do Lattes <strong>não possui</strong> esse campo estruturado. Impossível extrair de forma padronizada para os 20.000 candidatos sem que o CNPq altere o sistema Lattes.</p>
+            <div class="bg-white p-3 rounded-xl border border-rose-100">
+              <strong class="text-rose-950 block font-bold mb-1">2. Produção Técnica, Tecnológica &amp; Inovação (7):</strong>
+              <span class="font-mono text-rose-800">PATENTES_INVENCAO, PATENTES_MOD_UTILIDADE, PRODUTOS_TECNICOS, TRABALHOS_TECNICOS, CONSULTORIA, CONSELHO_CIENTIFICO, PARTICIP_SOCIETARIA</span>
             </div>
-            <div class="bg-white p-4 rounded-xl border border-rose-100 space-y-1">
-              <strong class="text-rose-950 block font-bold text-base">Patentes Concedidas vs Apenas Depositadas</strong>
-              <p class="text-slate-600 text-sm">Taxa de erro e preenchimento inconsistente pelos pesquisadores no Lattes supera 60%. Sem integração em tempo real com o INPI, há alto risco de impugnações.</p>
+            <div class="bg-white p-3 rounded-xl border border-rose-100">
+              <strong class="text-rose-950 block font-bold mb-1">3. Projetos Concluídos &amp; Ensino (7):</strong>
+              <span class="font-mono text-rose-800">COORD_PROJ_PESQUISA_CONCL, MEMBRO_PROJ_PESQUISA_CONCL, COORD_PROJ_DESENV_CONCL, MEMBRO_PROJ_DESENV_CONCL, COORD_PROJ_EXTENSAO_CONCL, MEMBRO_PROJ_EXTENSAO_CONCL, COORD_PROJETO_ENSINO</span>
             </div>
-            <div class="bg-white p-4 rounded-xl border border-rose-100 space-y-1">
-              <strong class="text-rose-950 block font-bold text-base">MathSciNet (MCQ) e AJG/ABS</strong>
-              <p class="text-slate-600 text-sm">Bases proprietárias exclusivas de entidades estrangeiras (AMS e CABS-UK).</p>
+            <div class="bg-white p-3 rounded-xl border border-rose-100">
+              <strong class="text-rose-950 block font-bold mb-1">4. Produção Artística &amp; Cultural (5):</strong>
+              <span class="font-mono text-rose-800">PROD_ARTIST_ARTES_CENICAS, PROD_ARTIST_MUSICA, PARTITURA_MUSICAL, MANUT_OBRA_ARTISTICA, MAQUETE</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-rose-100">
+              <strong class="text-rose-950 block font-bold mb-1">5. Eventos, Divulgação &amp; Formação Curta (6):</strong>
+              <span class="font-mono text-rose-800">APRES_PALESTRA, APRES_TRABALHO, APRESENTACAO_OBRA, CURSO_CURTA_DURACAO, ENTREVISTAS_MIDIA, REDES_SOCIAIS_WEB</span>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-rose-100">
+              <strong class="text-rose-950 block font-bold mb-1">6. Métricas Agregadas &amp; Bases Externas (3):</strong>
+              <span class="font-mono text-rose-800">SCIELO, ART_JCR_MAIOR_IGUAL_1_E_MEIO, ART_JCR_MAIOR_IGUAL_7_E_MEIO</span>
             </div>
           </div>
         </div>
