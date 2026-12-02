@@ -702,74 +702,80 @@
     <!-- SLIDE 4: VIABILIDADE TÉCNICA NO CNPQ       -->
     <!-- ========================================== -->
     <div id="slide-4" class="slide space-y-6">
-      <div class="border-b border-slate-200 pb-4">
-        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Indicadores Oficiais (TI CNPq) vs. Lacunas Solicitadas</h2>
-        <p class="text-base sm:text-lg text-slate-600 font-medium">Cruzamento oficial com o Dicionário de Dados da Planilha de Produção (CGETI/DGTI v1.0 — 15/09/2026)</p>
+      <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">35 Indicadores Solicitados que o CNPq Ainda Não Tem na Planilha</h2>
+          <p class="text-base sm:text-lg text-slate-600 font-medium">Detalhamento um a um (excluídos os 76 já disponíveis no Dicionário de Dados CGETI/DGTI v1.0)</p>
+        </div>
+        <span class="text-xs font-bold px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl border border-slate-200">
+          32 pedidos pelo CA-DT • 2 pelo CA-FA • 1 pelo CA-ED
+        </span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- O QUE O CNPQ JÁ TEM -->
-        <div class="bg-emerald-50/70 border-2 border-emerald-300 p-7 rounded-2xl card-shadow space-y-5">
-          <div class="flex items-center gap-3 text-emerald-900 font-black text-xl border-b border-emerald-200 pb-3">
-            <svg class="w-6 h-6 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            76 Indicadores Já Disponíveis na Planilha Oficial (TI CNPq)
-          </div>
-          <div class="space-y-3 text-sm text-slate-800">
-            <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
-              <strong class="text-emerald-950 block font-bold">Produção Bibliográfica &amp; Autoria (Lattes Congelado)</strong>
-              <p class="text-slate-600 text-xs leading-relaxed">
-                <span class="font-mono">ARTIGOS_TOTAL</span>, <span class="font-mono">ART_PRIMEIRO_AUTOR</span>, <span class="font-mono">ART_ULTIMO_AUTOR</span>, faixas de coautoria (<span class="font-mono">ART_MENOR_IGUAL_10_AUTORES</span>, <span class="font-mono">11_19</span>, <span class="font-mono">MAIOR_IGUAL_20</span>), <span class="font-mono">LIVROS</span>, <span class="font-mono">CAPITULOS_LIVROS</span>, <span class="font-mono">ORGANIZACAO_OBRA</span>, <span class="font-mono">TRAB_PUBLICADOS_EVENTOS</span>.
-              </p>
-            </div>
-            <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
-              <strong class="text-emerald-950 block font-bold">Produção Tecnológica, Inovação &amp; Projetos Ativos</strong>
-              <p class="text-slate-600 text-xs leading-relaxed">
-                <span class="font-mono">PATENTES</span>, <span class="font-mono">PATENTES_TOTAL</span>, <span class="font-mono">PROGRAMA_COMPUTADOR</span>, <span class="font-mono">PROG_COMPUT_SREGISTRO</span>, <span class="font-mono">CULTIVAR_REGISTRADAS</span>, <span class="font-mono">CULTIVAR_PROTEG</span>, <span class="font-mono">DESENHO_INDUST</span>, <span class="font-mono">QTD_LICENCAS</span>, <span class="font-mono">INOVACOES_PROJETOS_EMPRESAS</span>, <span class="font-mono">COORD_PROJETO_PESQUISA</span>, <span class="font-mono">COORD_PROJETO_DESENV</span>, <span class="font-mono">COORD_PROJETO_EXTENSAO</span>.
-              </p>
-            </div>
-            <div class="bg-white p-4 rounded-xl border border-emerald-100 space-y-1">
-              <strong class="text-emerald-950 block font-bold">Métricas Agregadas &amp; Regras de Carreira</strong>
-              <p class="text-slate-600 text-xs leading-relaxed">
-                <span class="font-mono">INDICE_H_ISI_CALCULADO/INFORMADO</span>, <span class="font-mono">INDICE_H_SCOPUS_CALCULADO/INFORMADO</span>, <span class="font-mono">CITACOES_ISI_*</span>, <span class="font-mono">CITACOES_SCOPUS_*</span>, <span class="font-mono">CITACOES_GOOGLE</span>, <span class="font-mono">MEDIA_GERAL_JCR</span>, faixas <span class="font-mono">ART_JCR_*</span>, <span class="font-mono">LIDER_GRUPO_PESQUISA</span>, <span class="font-mono">POSSUI_PDE_PREVIO</span> e janela estendida (+2 anos por licença maternidade/adoção).
-              </p>
-            </div>
-          </div>
-        </div>
+      <div class="bg-white rounded-2xl border border-slate-200 card-shadow overflow-hidden">
+        <div class="overflow-x-auto max-h-[560px] overflow-y-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-900 text-white sticky top-0 z-10 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="py-3 px-4">Categoria</th>
+                <th class="py-3 px-4">Descrição do Indicador</th>
+                <th class="py-3 px-3 text-center">CA Solicitante</th>
+                <th class="py-3 px-4">Viabilidade de Obtenção</th>
+                <th class="py-3 px-4">Custo Aproximado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <!-- 1. Produção Bibliográfica & Editorial (7) -->
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-rose-700">Bibliográfica</td><td class="py-2.5 px-4"><strong>Artigos aceitos para publicação</strong> <span class="text-[11px] text-slate-400 font-mono">(ARTIGOS_ACEITOS)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-rose-700">Bibliográfica</td><td class="py-2.5 px-4"><strong>Editoração de livros, periódicos ou anais</strong> <span class="text-[11px] text-slate-400 font-mono">(EDITORACAO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-rose-700">Bibliográfica</td><td class="py-2.5 px-4"><strong>Prefácio de obra científica ou técnica</strong> <span class="text-[11px] text-slate-400 font-mono">(PREFACIO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-rose-700">Bibliográfica</td><td class="py-2.5 px-4"><strong>Posfácio de obra científica ou técnica</strong> <span class="text-[11px] text-slate-400 font-mono">(POSFACIO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-rose-700">Bibliográfica</td><td class="py-2.5 px-4"><strong>Tradução publicada de livro ou artigo</strong> <span class="text-[11px] text-slate-400 font-mono">(TRADUCAO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-rose-700">Bibliográfica</td><td class="py-2.5 px-4"><strong>Relatório técnico de pesquisa</strong> <span class="text-[11px] text-slate-400 font-mono">(RELATORIO_PESQUISA)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-rose-700">Bibliográfica</td><td class="py-2.5 px-4"><strong>Desenvolvimento de material didático ou instrucional</strong> <span class="text-[11px] text-slate-400 font-mono">(MATERIAL_DIDATICO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
 
-        <!-- O QUE O CNPQ AINDA NÃO TEM (35 INDICADORES UM A UM) -->
-        <div class="bg-rose-50/70 border-2 border-rose-300 p-7 rounded-2xl card-shadow space-y-4">
-          <div class="flex items-center gap-3 text-rose-900 font-black text-xl border-b border-rose-200 pb-3">
-            <svg class="w-6 h-6 text-rose-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
-            35 Indicadores que o CNPq AINDA NÃO TEM na Planilha (Um a Um)
-          </div>
-          <div class="space-y-2.5 text-xs text-slate-800 max-h-[430px] overflow-y-auto pr-1 custom-scrollbar">
-            <div class="bg-white p-3 rounded-xl border border-rose-100">
-              <strong class="text-rose-950 block font-bold mb-1">1. Produção Bibliográfica &amp; Editorial (7):</strong>
-              <span class="font-mono text-rose-800">ARTIGOS_ACEITOS, EDITORACAO, PREFACIO, POSFACIO, TRADUCAO, RELATORIO_PESQUISA, MATERIAL_DIDATICO</span>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-rose-100">
-              <strong class="text-rose-950 block font-bold mb-1">2. Produção Técnica, Tecnológica &amp; Inovação (7):</strong>
-              <span class="font-mono text-rose-800">PATENTES_INVENCAO, PATENTES_MOD_UTILIDADE, PRODUTOS_TECNICOS, TRABALHOS_TECNICOS, CONSULTORIA, CONSELHO_CIENTIFICO, PARTICIP_SOCIETARIA</span>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-rose-100">
-              <strong class="text-rose-950 block font-bold mb-1">3. Projetos Concluídos &amp; Ensino (7):</strong>
-              <span class="font-mono text-rose-800">COORD_PROJ_PESQUISA_CONCL, MEMBRO_PROJ_PESQUISA_CONCL, COORD_PROJ_DESENV_CONCL, MEMBRO_PROJ_DESENV_CONCL, COORD_PROJ_EXTENSAO_CONCL, MEMBRO_PROJ_EXTENSAO_CONCL, COORD_PROJETO_ENSINO</span>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-rose-100">
-              <strong class="text-rose-950 block font-bold mb-1">4. Produção Artística &amp; Cultural (5):</strong>
-              <span class="font-mono text-rose-800">PROD_ARTIST_ARTES_CENICAS, PROD_ARTIST_MUSICA, PARTITURA_MUSICAL, MANUT_OBRA_ARTISTICA, MAQUETE</span>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-rose-100">
-              <strong class="text-rose-950 block font-bold mb-1">5. Eventos, Divulgação &amp; Formação Curta (6):</strong>
-              <span class="font-mono text-rose-800">APRES_PALESTRA, APRES_TRABALHO, APRESENTACAO_OBRA, CURSO_CURTA_DURACAO, ENTREVISTAS_MIDIA, REDES_SOCIAIS_WEB</span>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-rose-100">
-              <strong class="text-rose-950 block font-bold mb-1">6. Métricas Agregadas &amp; Bases Externas (3):</strong>
-              <span class="font-mono text-rose-800">SCIELO, ART_JCR_MAIOR_IGUAL_1_E_MEIO, ART_JCR_MAIOR_IGUAL_7_E_MEIO</span>
-            </div>
-          </div>
+              <!-- 2. Produção Técnica, Tecnológica & Inovação (7) -->
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-indigo-700">Técnica/Inovação</td><td class="py-2.5 px-4"><strong>Patentes de invenção (separadas das demais)</strong> <span class="text-[11px] text-slate-400 font-mono">(PATENTES_INVENCAO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-amber-700 font-semibold">Média — Depende de filtro por tipo no XML/INPI</td><td class="py-2.5 px-4">R$ 0 (TI/Lattes) ou Acordo INPI</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-indigo-700">Técnica/Inovação</td><td class="py-2.5 px-4"><strong>Patentes de modelo de utilidade</strong> <span class="text-[11px] text-slate-400 font-mono">(PATENTES_MOD_UTILIDADE)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-amber-700 font-semibold">Média — Depende de filtro por tipo no XML/INPI</td><td class="py-2.5 px-4">R$ 0 (TI/Lattes) ou Acordo INPI</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-indigo-700">Técnica/Inovação</td><td class="py-2.5 px-4"><strong>Produtos técnicos e tecnológicos diversos</strong> <span class="text-[11px] text-slate-400 font-mono">(PRODUTOS_TECNICOS)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-indigo-700">Técnica/Inovação</td><td class="py-2.5 px-4"><strong>Trabalhos técnicos especializados</strong> <span class="text-[11px] text-slate-400 font-mono">(TRABALHOS_TECNICOS)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-indigo-700">Técnica/Inovação</td><td class="py-2.5 px-4"><strong>Serviços de consultoria prestados</strong> <span class="text-[11px] text-slate-400 font-mono">(CONSULTORIA)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-indigo-700">Técnica/Inovação</td><td class="py-2.5 px-4"><strong>Participação em conselho científico / consultivo</strong> <span class="text-[11px] text-slate-400 font-mono">(CONSELHO_CIENTIFICO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-amber-700 font-semibold">Média — Campo pouco padronizado no Lattes</td><td class="py-2.5 px-4">R$ 0 (Ajuste de parser TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-indigo-700">Técnica/Inovação</td><td class="py-2.5 px-4"><strong>Participação societária em empresa / startup</strong> <span class="text-[11px] text-slate-400 font-mono">(PARTICIP_SOCIETARIA)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-rose-700 font-semibold">Baixa — Não há campo estruturado no Lattes</td><td class="py-2.5 px-4">Requer novo campo no Lattes / Receita</td></tr>
+
+              <!-- 3. Projetos Concluídos & Ensino (7) -->
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-blue-700">Projetos</td><td class="py-2.5 px-4"><strong>Coordenação de projeto de pesquisa concluído</strong> <span class="text-[11px] text-slate-400 font-mono">(COORD_PROJ_PESQUISA_CONCL)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (filtro situação)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-blue-700">Projetos</td><td class="py-2.5 px-4"><strong>Participação como membro em projeto de pesquisa concluído</strong> <span class="text-[11px] text-slate-400 font-mono">(MEMBRO_PROJ_PESQUISA_CONCL)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (filtro situação)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-blue-700">Projetos</td><td class="py-2.5 px-4"><strong>Coordenação de projeto de desenvolvimento concluído</strong> <span class="text-[11px] text-slate-400 font-mono">(COORD_PROJ_DESENV_CONCL)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (filtro situação)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-blue-700">Projetos</td><td class="py-2.5 px-4"><strong>Participação como membro em projeto de desenvolvimento concluído</strong> <span class="text-[11px] text-slate-400 font-mono">(MEMBRO_PROJ_DESENV_CONCL)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (filtro situação)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-blue-700">Projetos</td><td class="py-2.5 px-4"><strong>Coordenação de projeto de extensão concluído</strong> <span class="text-[11px] text-slate-400 font-mono">(COORD_PROJ_EXTENSAO_CONCL)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (filtro situação)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-blue-700">Projetos</td><td class="py-2.5 px-4"><strong>Participação como membro em projeto de extensão concluído</strong> <span class="text-[11px] text-slate-400 font-mono">(MEMBRO_PROJ_EXTENSAO_CONCL)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (filtro situação)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-blue-700">Projetos</td><td class="py-2.5 px-4"><strong>Coordenação de projeto de ensino</strong> <span class="text-[11px] text-slate-400 font-mono">(COORD_PROJETO_ENSINO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+
+              <!-- 4. Produção Artística & Cultural (5) -->
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-purple-700">Artística</td><td class="py-2.5 px-4"><strong>Produção artística em artes cênicas</strong> <span class="text-[11px] text-slate-400 font-mono">(PROD_ARTIST_ARTES_CENICAS)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-purple-700">Artística</td><td class="py-2.5 px-4"><strong>Produção artística em música</strong> <span class="text-[11px] text-slate-400 font-mono">(PROD_ARTIST_MUSICA)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-purple-700">Artística</td><td class="py-2.5 px-4"><strong>Partitura musical publicada</strong> <span class="text-[11px] text-slate-400 font-mono">(PARTITURA_MUSICAL)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-purple-700">Artística</td><td class="py-2.5 px-4"><strong>Manutenção de obra artística</strong> <span class="text-[11px] text-slate-400 font-mono">(MANUT_OBRA_ARTISTICA)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-purple-700">Artística</td><td class="py-2.5 px-4"><strong>Maquete ou modelo arquitetônico/técnico</strong> <span class="text-[11px] text-slate-400 font-mono">(MAQUETE)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+
+              <!-- 5. Eventos, Divulgação & Formação Curta (6) -->
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-amber-700">Eventos/Mídia</td><td class="py-2.5 px-4"><strong>Apresentação de palestra ou conferência</strong> <span class="text-[11px] text-slate-400 font-mono">(APRES_PALESTRA)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-amber-700">Eventos/Mídia</td><td class="py-2.5 px-4"><strong>Apresentação de trabalho em evento científico</strong> <span class="text-[11px] text-slate-400 font-mono">(APRES_TRABALHO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-amber-700">Eventos/Mídia</td><td class="py-2.5 px-4"><strong>Apresentação de obra artística/cultural</strong> <span class="text-[11px] text-slate-400 font-mono">(APRESENTACAO_OBRA)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-amber-700">Eventos/Mídia</td><td class="py-2.5 px-4"><strong>Curso de curta duração ministrado</strong> <span class="text-[11px] text-slate-400 font-mono">(CURSO_CURTA_DURACAO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-amber-700">Eventos/Mídia</td><td class="py-2.5 px-4"><strong>Entrevistas, mesas redondas e programas na mídia</strong> <span class="text-[11px] text-slate-400 font-mono">(ENTREVISTAS_MIDIA)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-amber-700">Eventos/Mídia</td><td class="py-2.5 px-4"><strong>Divulgação científica em redes sociais e web</strong> <span class="text-[11px] text-slate-400 font-mono">(REDES_SOCIAIS_WEB)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-DT</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — Já existe no XML do Lattes (extração TI)</td><td class="py-2.5 px-4">R$ 0 (Desenvolvimento interno TI)</td></tr>
+
+              <!-- 6. Métricas Agregadas & Bases Externas (3) -->
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-teal-700">Bases/Métricas</td><td class="py-2.5 px-4"><strong>Indexação e citações na base SciELO</strong> <span class="text-[11px] text-slate-400 font-mono">(SCIELO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-ED</td><td class="py-2.5 px-4 text-emerald-700 font-semibold">Alta — API pública gratuita (SciELO / OpenAlex)</td><td class="py-2.5 px-4">R$ 0 (Integração API aberta)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-teal-700">Bases/Métricas</td><td class="py-2.5 px-4"><strong>Artigos em periódicos com JCR ≥ 1,5</strong> <span class="text-[11px] text-slate-400 font-mono">(ART_JCR_MAIOR_IGUAL_1_E_MEIO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-FA</td><td class="py-2.5 px-4 text-amber-700 font-semibold">Média — TI já tem faixas JCR; falta esse corte exato</td><td class="py-2.5 px-4">R$ 0 (TI) ou Licença Clarivate/JCR</td></tr>
+              <tr class="hover:bg-slate-50"><td class="py-2.5 px-4 font-bold text-teal-700">Bases/Métricas</td><td class="py-2.5 px-4"><strong>Artigos em periódicos com JCR ≥ 7,5</strong> <span class="text-[11px] text-slate-400 font-mono">(ART_JCR_MAIOR_IGUAL_7_E_MEIO)</span></td><td class="py-2.5 px-3 text-center font-bold">CA-FA</td><td class="py-2.5 px-4 text-amber-700 font-semibold">Média — TI já tem faixas JCR; falta esse corte exato</td><td class="py-2.5 px-4">R$ 0 (TI) ou Licença Clarivate/JCR</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
+    </div>
     </div>
 
     <!-- ========================================== -->
