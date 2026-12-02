@@ -545,13 +545,13 @@
       <div class="bg-white rounded-2xl border border-slate-200 card-shadow overflow-hidden">
         <div class="overflow-x-auto max-h-[580px] overflow-y-auto custom-scrollbar">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead class="bg-slate-900 text-white sticky top-0 z-10 text-xs uppercase tracking-wider">
+            <thead class="bg-slate-900 text-white sticky top-0 z-10 text-xs uppercase tracking-wider select-none">
               <tr>
-                <th class="py-3 px-4">Família / Critério</th>
-                <th class="py-3 px-4">Descrição do Indicador</th>
-                <th class="py-3 px-3">CAs Solicitantes</th>
-                <th class="py-3 px-4">Viabilidade Técnica</th>
-                <th class="py-3 px-4">Custo Aproximado</th>
+                <th onclick="sortMissing('fam')" class="py-3 px-4 cursor-pointer hover:bg-slate-800 transition-colors">Família / Critério <span id="sort-fam" class="ml-1 text-slate-400">⇅</span></th>
+                <th onclick="sortMissing('desc')" class="py-3 px-4 cursor-pointer hover:bg-slate-800 transition-colors">Descrição do Indicador <span id="sort-desc" class="ml-1 text-slate-400">⇅</span></th>
+                <th onclick="sortMissing('cas')" class="py-3 px-3 cursor-pointer hover:bg-slate-800 transition-colors">CAs Solicitantes <span id="sort-cas" class="ml-1 text-slate-400">⇅</span></th>
+                <th onclick="sortMissing('viab')" class="py-3 px-4 cursor-pointer hover:bg-slate-800 transition-colors">Viabilidade Técnica <span id="sort-viab" class="ml-1 text-blue-300">▲</span></th>
+                <th onclick="sortMissing('custo')" class="py-3 px-4 cursor-pointer hover:bg-slate-800 transition-colors">Custo Aproximado <span id="sort-custo" class="ml-1 text-slate-400">⇅</span></th>
               </tr>
             </thead>
             <tbody id="missingTableBody" class="divide-y divide-slate-100"></tbody>
@@ -806,6 +806,39 @@
       });
     }
 
+    let missingSortCol = 'viab';
+    let missingSortAsc = true;
+
+    function viabRank(v) {
+      if (v.startsWith('Inviável')) return 1;
+      if (v.startsWith('Baixa')) return 2;
+      if (v.startsWith('Comercial')) return 3;
+      if (v.startsWith('Média')) return 4;
+      if (v.startsWith('Alta')) return 5;
+      return 9;
+    }
+
+    function sortMissing(col) {
+      if (missingSortCol === col) {
+        missingSortAsc = !missingSortAsc;
+      } else {
+        missingSortCol = col;
+        missingSortAsc = true;
+      }
+      ['fam', 'desc', 'cas', 'viab', 'custo'].forEach(c => {
+        const el = document.getElementById('sort-' + c);
+        if (!el) return;
+        if (c === missingSortCol) {
+          el.innerText = missingSortAsc ? '▲' : '▼';
+          el.className = 'ml-1 text-blue-300';
+        } else {
+          el.innerText = '⇅';
+          el.className = 'ml-1 text-slate-400';
+        }
+      });
+      filterMissingTable();
+    }
+
     function filterMissingTable() {
       const q = (document.getElementById('searchMissing').value || '').toLowerCase();
       const fam = document.getElementById('filterMissingFam').value;
@@ -815,6 +848,16 @@
         const matchQ = !q || x.desc.toLowerCase().includes(q) || x.cas.toLowerCase().includes(q) || x.code.toLowerCase().includes(q);
         const matchFam = !fam || x.fam === fam;
         return matchQ && matchFam;
+      });
+      filtered.sort((a, b) => {
+        let cmp = 0;
+        if (missingSortCol === 'viab') {
+          cmp = viabRank(a.viab) - viabRank(b.viab);
+          if (cmp === 0) cmp = a.desc.localeCompare(b.desc, 'pt-BR');
+        } else {
+          cmp = (a[missingSortCol] || '').localeCompare(b[missingSortCol] || '', 'pt-BR');
+        }
+        return missingSortAsc ? cmp : -cmp;
       });
       document.getElementById('missingCount').innerText = `${filtered.length} itens`;
       filtered.forEach(x => {
