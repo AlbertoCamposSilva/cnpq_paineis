@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel RRA CNPq: Fatores de Correção das Desigualdades (Q114 & Q115)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { font-size: 18px; }
+    body { font-family: 'Inter', sans-serif; }
+    .tab-active {
+      border-bottom: 3px solid #ec4899;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-fuchsia-950 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-pink-500/30 text-pink-200 border border-pink-400/30 uppercase tracking-wide">
+              CNPq • Consulta RRA 2027–2029
+            </span>
+            <span class="text-xs text-slate-300">• Perguntas Q114 & Q115 (58 CAs/Programas)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Fatores de Correção das Desigualdades (Q114 & Q115)
+          </h1>
+          <p class="text-sm text-slate-300 mt-1 max-w-3xl">
+            Mapeamento de como os Comitês de Assessoramento (CAs) pretendem prosseguir quanto a bônus, ampliação de janela temporal, cotas e ações afirmativas além do Critério 3C.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="window.print()" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium border border-white/20 transition-all shadow-sm">
+            Imprimir / PDF
+          </button>
+          <button onclick="setTab('propostas')" class="inline-flex items-center px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold shadow-md transition-all">
+            Ver 28 Propostas (Q115)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex space-x-8 mt-5 border-t border-slate-700/60 pt-3 overflow-x-auto">
+        <button id="tabBtn-visao" onclick="setTab('visao')" class="tab-active py-2 px-1 text-sm whitespace-nowrap transition-all">
+          Visão Geral & Síntese
+        </button>
+        <button id="tabBtn-propostas" onclick="setTab('propostas')" class="py-2 px-1 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all">
+          Propostas Detalhadas — Q115 (28 CAs)
+        </button>
+        <button id="tabBtn-tabela" onclick="setTab('tabela')" class="py-2 px-1 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all">
+          Quadro Completo — Q114 & Q115 (58 CAs)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-600"></div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Consultados</span>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">58</span>
+          <span class="text-sm font-semibold text-slate-500">CAs / Programas</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">100% das respostas válidas na Q114 (Coluna 135).</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-pink-600"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Adotam Fatores (Sim)</span>
+          <span class="px-2 py-0.5 rounded bg-pink-50 text-pink-700 text-xs font-bold border border-pink-200">48,3%</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">28</span>
+          <span class="text-sm font-semibold text-slate-500">CAs / Programas</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">Propõem bônus, ampliação de janela, cotas ou critérios próprios na Q115.</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Não Adotam Além do 3C</span>
+          <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">51,7%</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">30</span>
+          <span class="text-sm font-semibold text-slate-500">CAs / Programas</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">Mantêm a avaliação de singularidades exclusivamente no Critério 3C.</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Maior Adesão (CG)</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">68,8%</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">CGCHS</span>
+          <span class="text-sm font-semibold text-slate-500">11 de 16</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">Seguida por CGCAM (66,7% • 8/12) e CGETE (50% • 5/10).</p>
+      </div>
+    </section>
+
+    <!-- TAB 1: VISÃO GERAL -->
+    <div id="view-visao" class="space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Chart 1: Donut Q114 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 mb-1">Distribuição Global (Q114)</h2>
+            <p class="text-xs text-slate-500 mb-4">Estabelecerá Fatores de Correção além do Critério 3C?</p>
+            <div class="relative h-56">
+              <canvas id="chartQ114"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-center text-xs">
+            <div class="p-2 bg-pink-50 rounded-lg">
+              <span class="block font-bold text-pink-800 text-lg">28</span>
+              <span class="text-pink-700">Sim (48,3%)</span>
+            </div>
+            <div class="p-2 bg-blue-50 rounded-lg">
+              <span class="block font-bold text-blue-800 text-lg">30</span>
+              <span class="text-blue-700">Não (51,7%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2: Q114 por CG -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 mb-1">Adesão por Coordenação Geral</h2>
+            <p class="text-xs text-slate-500 mb-4">Comparativo Sim vs. Não nas 5 Coordenações.</p>
+            <div class="relative h-56">
+              <canvas id="chartCG"></canvas>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+            <div>• <strong>CGSAB:</strong> menor adesão (2 Sim / 12 Não)</div>
+            <div>• <strong>CGCHS & CGCAM:</strong> maioria favorável a fatores</div>
+          </div>
+        </div>
+
+        <!-- Chart 3: Mecanismos Q115 -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 mb-1">Mecanismos & Eixos na Q115</h2>
+            <p class="text-xs text-slate-500 mb-4">Frequência de temas nas 28 propostas abertas.</p>
+            <div class="relative h-64">
+              <canvas id="chartTags"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Síntese Executiva -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 border-b border-slate-200 px-6 py-4">
+          <h2 class="text-lg font-bold text-slate-900">Como os CAs querem prosseguir sobre as desigualdades</h2>
+        </div>
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs text-slate-600 leading-relaxed">
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">1. Principais Sugestões dos CAs (Q115)</h3>
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 block mb-1">Ampliação da Janela Temporal</strong>
+              Extensão do período de avaliação (ex.: +2 anos por parto/adoção, análise de 12 ou 14 anos, licenças de saúde, deveres de cuidado e calamidades públicas).
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 block mb-1">Bônus e Fatores de Correção na Pontuação</strong>
+              Aplicação de percentuais adicionais ou multiplicadores para mulheres, pessoas negras/pardas/indígenas, trans/travestis, PCD e instituições nas regiões N, NE e CO.
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900 block mb-1">Reserva de Bolsas e Desempate</strong>
+              Percentuais mínimos para grupos sub-representados ou regiões menos contempladas (ex.: 20% a 30%) e prioridade para mulheres em caso de empate.
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">2. Preocupações e Ressalvas Levantadas</h3>
+            <div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200">
+              <strong class="text-amber-900 block mb-1">Isonomia Institucional pelo CNPq</strong>
+              CAs como <strong>CA-AL, CA-PS, CA-AQ e CA-QU</strong> destacam que fatores de correção, ações afirmativas e percentuais devem ser definidos institucionalmente pelo CNPq, de forma isonômica entre os CAs/Programas.
+            </div>
+            <div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200">
+              <strong class="text-amber-900 block mb-1">Evitar Dupla Contagem com o Critério 3C</strong>
+              Comitês como <strong>CA-VT</strong> e <strong>CA-CS</strong> alertam para não duplicar a pontuação de um mesmo fator de desigualdade quando ele já estiver contemplado na avaliação da trajetória (Critério 3C).
+            </div>
+            <div class="p-3.5 rounded-lg bg-blue-50/70 border border-blue-200">
+              <strong class="text-blue-900 block mb-1">Observação sobre Preenchimento</strong>
+              Alguns CAs que marcaram "Sim" na Q114 usaram a Q115 para registrar que não aplicarão bônus numérico próprio, mas sim extensões de janela ou critérios de desempate, ou para remeter a documentos externos/pesos.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PROPOSTAS DETALHADAS Q115 -->
+    <div id="view-propostas" class="space-y-6 hidden">
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col lg:flex-row gap-4 justify-between items-center">
+        <input type="text" id="searchQ115" oninput="renderQ115Cards()" placeholder="Buscar nas 28 propostas da Q115 (ex: maternidade, 10%, empate, Norte)..." class="w-full lg:w-96 px-4 py-2 border border-slate-300 rounded-lg text-xs outline-none focus:ring-2 focus:ring-pink-500">
+        <div class="flex flex-wrap gap-3 w-full lg:w-auto">
+          <select id="filterCG115" onchange="renderQ115Cards()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Todas as CGs</option>
+            <option value="CGCHS">CGCHS</option>
+            <option value="CGCAM">CGCAM</option>
+            <option value="CGETE">CGETE</option>
+            <option value="CGCEX">CGCEX</option>
+            <option value="CGSAB">CGSAB</option>
+          </select>
+          <select id="filterTag115" onchange="renderQ115Cards()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Todos os Mecanismos / Eixos</option>
+            <option value="Janela Temporal">Janela Temporal</option><option value="Bônus / Percentual">Bônus / Percentual</option><option value="Reserva / Cotas">Reserva / Cotas</option><option value="Desempate">Desempate</option><option value="Política Institucional CNPq">Política Institucional CNPq</option><option value="Gênero / Parentalidade">Gênero / Parentalidade</option><option value="Regionalidade (N/NE/CO)">Regionalidade (N/NE/CO)</option><option value="Raça / Etnia">Raça / Etnia</option><option value="PCD">PCD</option>
+          </select>
+        </div>
+      </div>
+      <div id="cardsQ115" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+
+    <!-- TAB 3: QUADRO COMPLETO (58 CAs) -->
+    <div id="view-tabela" class="space-y-6 hidden">
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col lg:flex-row gap-4 justify-between items-center">
+        <input type="text" id="searchAll" oninput="renderTable()" placeholder="Buscar por CA, Programa, Responsável ou texto..." class="w-full lg:w-80 px-4 py-2 border border-slate-300 rounded-lg text-xs outline-none focus:ring-2 focus:ring-indigo-500">
+        <div class="flex flex-wrap gap-3">
+          <select id="filterCGAll" onchange="renderTable()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Todas as CGs</option>
+            <option value="CGCHS">CGCHS</option>
+            <option value="CGCAM">CGCAM</option>
+            <option value="CGETE">CGETE</option>
+            <option value="CGCEX">CGCEX</option>
+            <option value="CGSAB">CGSAB</option>
+          </select>
+          <select id="filterQ114All" onchange="renderTable()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Q114: Todas (58)</option>
+            <option value="Sim">Sim (28)</option>
+            <option value="Não">Não (30)</option>
+          </select>
+          <select id="filterTagAll" onchange="renderTable()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Todos os Mecanismos</option>
+            <option value="Janela Temporal">Janela Temporal</option><option value="Bônus / Percentual">Bônus / Percentual</option><option value="Reserva / Cotas">Reserva / Cotas</option><option value="Desempate">Desempate</option><option value="Política Institucional CNPq">Política Institucional CNPq</option><option value="Gênero / Parentalidade">Gênero / Parentalidade</option><option value="Regionalidade (N/NE/CO)">Regionalidade (N/NE/CO)</option><option value="Raça / Etnia">Raça / Etnia</option><option value="PCD">PCD</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-xs text-slate-500 flex justify-between">
+          <span>Exibindo <strong id="tableCount">58</strong> de <strong>58</strong> registros</span>
+          <span>Clique em qualquer linha para ver a íntegra</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-[11px]">
+                <th class="py-3 px-4 w-12 text-center">ID</th>
+                <th class="py-3 px-4 w-20">CG</th>
+                <th class="py-3 px-4 w-56">CA</th>
+                <th class="py-3 px-4">Programas</th>
+                <th class="py-3 px-4 w-24 text-center">Q114</th>
+                <th class="py-3 px-4 w-64">Mecanismos (Q115)</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden" onclick="if(event.target.id==='detailModal') closeModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="mCG" class="px-2 py-0.5 rounded text-[10px] font-bold bg-pink-500/30 text-pink-200 uppercase"></span>
+          <h3 id="mTitle" class="text-lg font-extrabold mt-1"></h3>
+          <p id="mProgs" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
+        <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <span class="font-bold text-slate-900">Resposta Q114:</span>
+          <span id="mQ114" class="px-2.5 py-0.5 rounded-full font-bold"></span>
+          <div id="mTags" class="flex flex-wrap gap-1 ml-auto"></div>
+        </div>
+        <div class="bg-pink-50/40 p-4 rounded-xl border border-pink-200">
+          <h4 class="font-bold text-pink-950 uppercase text-[11px] mb-2">Proposta / Explicação (Q115)</h4>
+          <p id="mQ115" class="whitespace-pre-line leading-relaxed text-slate-800"></p>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <h4 class="font-bold text-slate-900 uppercase text-[11px] mb-2">Observações Adicionais (Coluna 138)</h4>
+          <p id="mObs" class="whitespace-pre-line leading-relaxed text-slate-600"></p>
+        </div>
+        <div class="text-[11px] text-slate-400 flex justify-between pt-2 border-t border-slate-200">
+          <span>Responsável: <strong id="mResp" class="text-slate-600"></strong></span>
+          <span>Linha: <span id="mRow"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10 text-center text-xs text-slate-500">
+    CNPq • Quadro de Avaliação Responsável da Pesquisa (RRA) - Bolsas Produtividade 2027–2029 (58 submissões).
+  </footer>
+
+  <script>
+    const records = [{"row": 2, "id": 7, "cg": "CGCHS", "ca": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "ca_code": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "ca_name_only": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "programas": "PROGRAMA BASICO DE LINGUISTICA", "responsavel": "Mariangela Rios de Oliveira", "q114": "Sim", "q115": "O Programa Básico de Linguística propõe um protocolo explícito e uniforme de avaliação equitativa, complementar à análise da trajetória no Critério 3C. (1) O formulário poderá receber, de modo facultativo e confidencial, informações sobre circunstâncias que afetem oportunidades de pesquisa, orientação, mobilidade, tempo disponível e acesso à infraestrutura, tais como maternidade, adoção, responsabilidades de cuidado, deficiência, afastamentos, condições de vínculo e desigualdades regionais ou institucionais. A comprovação será solicitada apenas quando necessária e nos limites da regulamentação aplicável. (2) Ao avaliar os critérios 2, 3A e 3B, os pareceristas deverão usar uma rubrica qualitativa comum e interpretar cada contribuição segundo a qualidade demonstrada e as oportunidades efetivamente disponíveis, sem presumir produção, internacionalização, financiamento ou volume de orientações equivalentes em contextos desiguais. (3) Cada parecer deverá registrar, de modo sucinto e sem divulgar dados sensíveis, como o contexto relevante foi considerado; avaliações divergentes deverão ser discutidas colegiadamente. (4) Após a avaliação do mérito, os critérios de ações afirmativas e eventual preferência em situações de empate serão aplicados exatamente como previstos nas normas e regras públicas da chamada e da área. O PB não propõe bônus numérico automático adicional nem dupla consideração da mesma circunstância. Recomenda-se revisar periodicamente os resultados distributivos dessa sistemática, respeitando a proteção de dados pessoais.", "obs": "O Programa Básico de Linguística propõe um protocolo explícito e uniforme de avaliação equitativa, complementar à análise da trajetória no Critério 3C. (1) O formulário poderá receber, de modo facultativo e confidencial, informações sobre circunstâncias que afetem oportunidades de pesquisa, orientação, mobilidade, tempo disponível e acesso à infraestrutura, tais como maternidade, adoção, responsabilidades de cuidado, deficiência, afastamentos, condições de vínculo e desigualdades regionais ou institucionais. A comprovação será solicitada apenas quando necessária e nos limites da regulamentação aplicável. (2) Ao avaliar os critérios 2, 3A e 3B, os pareceristas deverão usar uma rubrica qualitativa comum e interpretar cada contribuição segundo a qualidade demonstrada e as oportunidades efetivamente disponíveis, sem presumir produção, internacionalização, financiamento ou volume de orientações equivalentes em contextos desiguais. (3) Cada parecer deverá registrar, de modo sucinto e sem divulgar dados sensíveis, como o contexto relevante foi considerado; avaliações divergentes deverão ser discutidas colegiadamente. (4) Após a avaliação do mérito, os critérios de ações afirmativas e eventual preferência em situações de empate serão aplicados exatamente como previstos nas normas e regras públicas da chamada e da área. O PB não propõe bônus numérico automático adicional nem dupla consideração da mesma circunstância. Recomenda-se revisar periodicamente os resultados distributivos dessa sistemática, respeitando a proteção de dados pessoais.", "tags": ["Janela Temporal", "Bônus / Percentual", "Desempate", "Gênero / Parentalidade", "Raça / Etnia", "PCD"]}, {"row": 3, "id": 8, "cg": "CGCHS", "ca": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_code": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_name_only": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "programas": "PROGRAMA BASICO DE ARTES", "responsavel": "VERA BEATRIZ CORDEIRO SIQUEIRA", "q114": "Sim", "q115": "AÇÕES AFIRMATIVAS: 1. AMpliação do período de análise da produção intelectual e atuação da(o) proponente nos casos de maternidade ou adoção, devere de cuidado e agravo de saúde; 2. As propostas recomendadas receberão bonificação na nota final de 5% por regionalidade (projetos desenvolvidos em instituições das regiões Norte, Nordeste e Centro-Oeste) e 10% por opção de cotas para pessoas negras ou pardas, pessoas indígenas, pessoas trans ou pessoas com deficiências. Essas duas bonificações (regionalidade e cotas) podem ser acumuladas, chegando a 15%.", "obs": "O Comitê Assessor de Artes hierarquiza as propostas pela atribuição de notas e estabelecimento de prioridades dentro de cada uma de suas subáreas. As prioridades são expressas por meio da combinação de letras e números que identificam a subárea (D = Artes Cênicas; V = Artes Visuais; U = Música) e a posição da proposta no conjunto recebido por esta subárea.", "tags": ["Janela Temporal", "Bônus / Percentual", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)", "Raça / Etnia", "PCD"]}, {"row": 4, "id": 9, "cg": "CGCAM", "ca": "CA-BO - Comitê de Assessoramento de Botânica", "ca_code": "CA-BO - Comitê de Assessoramento de Botânica", "ca_name_only": "CA-BO - Comitê de Assessoramento de Botânica", "programas": "PROGRAMA BASICO DE BOTANICA", "responsavel": "Luis Fernando Pascholati Gusmão", "q114": "Sim", "q115": "Calamidade pública oficialmente declarada, decorrente de desastre natural ou humano que atinja a região de residência ou da instituição do proponente.", "obs": "O CA irá considerar a produção acadêmico-científica do último decênio para todos os níveis de bolsa. Reforçamos que o CA-BO entende que o parâmetro mais apropriado para a avaliação da produção científica é o que envolve os quartis calculados pelo Scimago (https://www.scimagojr.com/journalrank.php?area=1100&min=0&min_type=cd)", "tags": ["Janela Temporal"]}, {"row": 5, "id": 11, "cg": "CGCAM", "ca": "CA-ZT - Comitê de Assessoramento de Zootecnia", "ca_code": "CA-ZT - Comitê de Assessoramento de Zootecnia", "ca_name_only": "CA-ZT - Comitê de Assessoramento de Zootecnia", "programas": "PROGRAMA BASICO DE ZOOTECNIA", "responsavel": "Juliana Silva de Oliveira e Edenio Detmann", "q114": "Não", "q115": "", "obs": "Sugiro a consulta ao documento proposto pelo CA-ZT, uma vez que lá temos a oportunidade de explicar com clareza e objetividade os critérios estabelecidos com os seus respectivos pesos de avaliação.", "tags": []}, {"row": 6, "id": 12, "cg": "CGSAB", "ca": "CA-MP - Comitê de Assessoramento de Microbiologia e Parasitologia", "ca_code": "CA-MP - Comitê de Assessoramento de Microbiologia e Parasitologia", "ca_name_only": "CA-MP - Comitê de Assessoramento de Microbiologia e Parasitologia", "programas": "PROGRAMA BASICO DE MICROBIOLOGIA; PROGRAMA BASICO DE PARASITOLOGIA", "responsavel": "Antonio Carlos Rosário Vallinoto", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 7, "id": 13, "cg": "CGCAM", "ca": "CA-AL - Comitê de Assessoramento de Ciência e Tecnologia de Alimentos", "ca_code": "CA-AL - Comitê de Assessoramento de Ciência e Tecnologia de Alimentos", "ca_name_only": "CA-AL - Comitê de Assessoramento de Ciência e Tecnologia de Alimentos", "programas": "PROGRAMA BASICO DE CIENCIA E TECNOLOGIA DE ALIMENTOS", "responsavel": "Sueli Rodrigues", "q114": "Sim", "q115": "O CA-AL entende que o CNPq deve definir fatores de correção de desigualdades de forma isonômica entre os CAs com base em estudos internos considerando as assimetrias regionais para cada elemento de avaliação.", "obs": "As respostas encaminhadas foram discutidas com o CA e refletem o entendimento do CA-AL sobre o que deve ser mais valorizado para a concessão de bolsa de produtividade em pesquisa.", "tags": ["Política Institucional CNPq"]}, {"row": 8, "id": 14, "cg": "CGETE", "ca": "CA-EP - Comitê de Assessoramento de Engenharias de Produção e Transportes", "ca_code": "CA-EP - Comitê de Assessoramento de Engenharias de Produção e Transportes", "ca_name_only": "CA-EP - Comitê de Assessoramento de Engenharias de Produção e Transportes", "programas": "PROGRAMA BASICO DE ENGENHARIA DE PRODUCAO; PROGRAMA BASICO DE ENGENHARIA DE TRANSPORTES", "responsavel": "Lucila Maria de Souza Campos", "q114": "Não", "q115": "", "obs": "O CA-EP solicita a identificação de qual versão do Qualis estará sendo usada e disponibilizada na Planilha. Sugere-se que seja a versão 2021-2024.", "tags": []}, {"row": 9, "id": 15, "cg": "CGSAB", "ca": "CA-MF - Comitê de Assessoramento de Morfologia", "ca_code": "CA-MF - Comitê de Assessoramento de Morfologia", "ca_name_only": "CA-MF - Comitê de Assessoramento de Morfologia", "programas": "PROGRAMA BASICO DE MORFOLOGIA", "responsavel": "Patricia Gama", "q114": "Não", "q115": "", "obs": "Os critérios relacionados aos períodos de licenças à maternidade, adoção, e paternidade serão adotados utilizando as indicações do CNPq. Também avaliaremos proposições de bonificação e/ou reserva de vagas para PPIs e/ou PCDs adotadas pelo CNPq.", "tags": []}, {"row": 10, "id": 16, "cg": "CGSAB", "ca": "CA-MD - Comitê de Assessoramento de Medicina", "ca_code": "CA-MD - Comitê de Assessoramento de Medicina", "ca_name_only": "CA-MD - Comitê de Assessoramento de Medicina", "programas": "PROGRAMA BASICO DE MEDICINA", "responsavel": "Ana Cristina Simões e Silva", "q114": "Não", "q115": "", "obs": "Considerando que o formulário só permite percentual mínimo de 10% para cada critério da avaliação, não conseguimos colocar percentual de 5% para os critérios 3B e 3C e nem aumentar o critério 2 (projeto) para 20%. Para adequar ao formulário, aumentamos os critérios 1A e 1B para 30% cada um (avaliação quantitativa correspondendo a 60% da avaliação), mantivemos o critério 2 em 10%, reduzimos o critério 3A para 10% e mantivemos os critérios 3B e 3C como 10% cada um (avaliação qualitativa correspondendo a 40%). A proposta que o CA-MD discutiu e considerou mais adequada para o formulário seria a seguinte: 1A - 30%, IB - 30%, 2 - 20%, 3A - 10%, 3B - 5%, 3C -5%. \n\nPreenchemos os dados referentes à avaliação de Bolsas DT para avançar no preenchimento do formulário. No entanto, como o CA-MD não avalia as Bolsas DT não propusemos nenhuma mudança nos percentuais dos critérios.", "tags": []}, {"row": 11, "id": 17, "cg": "CGCHS", "ca": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "ca_code": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "ca_name_only": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "programas": "PROGRAMA BASICO DE PSICOLOGIA", "responsavel": "Marco Aurélio Máximo Prado", "q114": "Sim", "q115": "queremos propor mas achamos importante que seja uma política institucional de açao afirmativa assumida pela agência.", "obs": "", "tags": ["Política Institucional CNPq"]}, {"row": 12, "id": 18, "cg": "CGCAM", "ca": "CA-EA - Comitê de Assessoramento de Engenharia Agrícola", "ca_code": "CA-EA - Comitê de Assessoramento de Engenharia Agrícola", "ca_name_only": "CA-EA - Comitê de Assessoramento de Engenharia Agrícola", "programas": "PROGRAMA BASICO DE ENGENHARIA AGRICOLA", "responsavel": "Rouverson Pereira da Silva", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 13, "id": 19, "cg": "CGCAM", "ca": "CA-AQ - Comitê de Assessoramento de Aquicultura e Recursos Pesqueiros", "ca_code": "CA-AQ - Comitê de Assessoramento de Aquicultura e Recursos Pesqueiros", "ca_name_only": "CA-AQ - Comitê de Assessoramento de Aquicultura e Recursos Pesqueiros", "programas": "PROGRAMA BASICO DE AQUICULTURA", "responsavel": "Rodrigo Yudi Fujimoto", "q114": "Sim", "q115": "O CA-Aq entende a importancia de se implementar um fator de correção de desigualdades, mas é necessária uma discussão mais aprofundada sobre os valores, percentuais, a serem implementados nesse item.", "obs": "Acrescentar as sugestões efetuadas no PQ/DT para PQ-Sr. No preenchimento do formulario, não foi contemplado a descrição do PQ-Sr. O CA-AQ reforça a importância de clareza no formulário  de preenchimento da proposta (não somente no edital), em especial quanto a inclusão de anexos, a fim de evitar viéses na avaliação.", "tags": ["Bônus / Percentual", "Política Institucional CNPq"]}, {"row": 14, "id": 20, "cg": "CGCHS", "ca": "CA-FI - Comitê de Assessoramento de Filosofia e Teologia", "ca_code": "CA-FI - Comitê de Assessoramento de Filosofia e Teologia", "ca_name_only": "CA-FI - Comitê de Assessoramento de Filosofia e Teologia", "programas": "PROGRAMA BASICO DE FILOSOFIA; PROGRAMA BASICO DE TEOLOGIA", "responsavel": "Guido Imaguire", "q114": "Sim", "q115": "Percentual adicional: mulheres 3%, licença maternidade ou adoção 4%, etnia parda negra ou indígena 4%, PCD 4%, região NE, NO, CO 3%.", "obs": "", "tags": ["Janela Temporal", "Bônus / Percentual", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)", "Raça / Etnia", "PCD"]}, {"row": 15, "id": 21, "cg": "CGSAB", "ca": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_code": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_name_only": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "programas": "PROGRAMA BASICO DE EDUCACAO FISICA", "responsavel": "Herbert Gustavo Simoes", "q114": "Sim", "q115": "Para os candidatos das subáreas sociocultural e pedagógica da Educação Física, o CA deverá aplicar um fator de correção de 1,2 à pontuação obtida no Critério 1A (Indicadores de Produção e Projetos), visando contemplar as particularidades da produção científica dessas subáreas.  Adicionalmente, reservar 5% do total de bolsas PQ disponíveis no nível C para candidatos das subáreas sociocultural e pedagógica da Educação Física, respeitados os requisitos mínimos de elegibilidade e os critérios de classificação estabelecidos pelo CA-MS.", "obs": "Para a Educação Física, propomos que os candidatos identifiquem sua principal subárea de atuação, de modo a permitir a aplicação dos critérios de correção acordados pelo CA-MS.\n\nEspecificamente, propomos a aplicação de um fator de correção de 1,2 à pontuação obtida no Critério 1A (Indicadores de Produção e Projetos) pelos candidatos das subáreas Sociocultural e/ou Pedagógica da Educação Física, visando contemplar as particularidades da produção científica dessas subáreas.\n\nAdicionalmente, propomos reservar 5% do total de bolsas PQ disponíveis no nível C para candidatos dessas subáreas, respeitados os requisitos mínimos de elegibilidade e os critérios de classificação estabelecidos pelo CA-MS.\n\nPara viabilizar essas medidas, sugerimos incluir na súmula curricular uma breve autodeclaração sobre a principal área de atuação do candidato. Idealmente, no momento da submissão da proposta, o próprio sistema permitiria assinalar uma das duas opções: (1) \"Sociocultural e/ou Pedagógica (Ciências Humanas e Sociais)\" ou (2) \"Biodinâmica, Saúde e Desempenho (Ciências Biológicas e da Saúde)\".\n\nEssa identificação facilitaria o trabalho do CA-MS, daria maior transparência ao processo e reduziria possíveis questionamentos posteriores sobre o enquadramento dos candidatos.", "tags": ["Bônus / Percentual", "Reserva / Cotas"]}, {"row": 16, "id": 23, "cg": "CGCHS", "ca": "CA-SA - Comitê de Assessoramento de Arquitetura e Urbanismo, Demografia, Geografia Humana e Regional, Geografia Física, Planejamento Urbano e Turismo", "ca_code": "CA-SA - Comitê de Assessoramento de Arquitetura e Urbanismo, Demografia, Geografia Humana e Regional, Geografia Física, Planejamento Urbano e Turismo", "ca_name_only": "CA-SA - Comitê de Assessoramento de Arquitetura e Urbanismo, Demografia, Geografia Humana e Regional, Geografia Física, Planejamento Urbano e Turismo", "programas": "PROGRAMA BASICO DE ARQUITETURA E URBANISMO; PROGRAMA BASICO DE DEMOGRAFIA; PROGRAMA BASICO DE GEOGRAFIA FÍSICA; PROGRAMA BASICO DE GEOGRAFIA HUMANA E REGIONAL; PROGRAMA BASICO DE PLANEJAMENTO URBANO E REGIONAL; PROGRAMA BASICO DE TURISMO", "responsavel": "SILVIO CARLOS RODRIGUES", "q114": "Sim", "q115": "O CA-SA adotará medidas de correção de desigualdades regionais, de gênero e étnico-raciais. Serão reservados 30% das vagas para pesquisadores que atuem em instituições de ensino superior situadas nas regiões Norte, Nordeste ou Centro-Oeste e/ou que se autodeclarem pessoas pretas, pardas ou indígenas (PPI), desde que atendam aos requisitos da chamada. Também será observada a equidade de gênero na concessão das bolsas. As vagas reservadas não preenchidas serão redistribuídas entre os demais candidatos, observada a ordem de mérito. Para promover a equidade de gênero, o período de avaliação da produção e dos demais quesitos será ampliado em 2 (dois) anos por nascimento ou adoção de filho que tenha ocorrido no período avaliado, mediante solicitação da pesquisadora e indicação das respectivas datas na súmula curricular.", "obs": "Para item 1A é necessário que seja feita uma melhor seleção da  produção, pois nas tabelas atuais ocorre duplicidade de alguns produtos, em especial artigos publicados em periódicos.", "tags": ["Janela Temporal", "Reserva / Cotas", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)", "Raça / Etnia"]}, {"row": 17, "id": 24, "cg": "CGETE", "ca": "CA-EE - Comitê de Assessoramento de Engenharias Elétrica e Biomédica", "ca_code": "CA-EE - Comitê de Assessoramento de Engenharias Elétrica e Biomédica", "ca_name_only": "CA-EE - Comitê de Assessoramento de Engenharias Elétrica e Biomédica", "programas": "PROGRAMA BASICO DE ENGENHARIA BIOMEDICA; PROGRAMA BASICO DE ENGENHARIA ELETRICA", "responsavel": "JOSE ANTENOR POMILIO", "q114": "Sim", "q115": "Aquelas pesquisadoras e aqueles pesquisadores que forem enquadrados nas análises de 12 ou 14 anos terão um bônus de 10% nas pontuações dos quesitos quantitativos", "obs": "Consideramos importante que o CA possa trabalhar com uma planilha própria, que se adeque aos termos e condições do futuro Anexo I, cujos resultados serão ajustados, respeitando o ordenamento obtido, para serem inseridos na planilha geral, conforme o quadro apresentado no início deste for", "tags": ["Janela Temporal", "Bônus / Percentual"]}, {"row": 18, "id": 25, "cg": "CGETE", "ca": "CA-EQ - Comitê de Assessoramento de Engenharia Química", "ca_code": "CA-EQ - Comitê de Assessoramento de Engenharia Química", "ca_name_only": "CA-EQ - Comitê de Assessoramento de Engenharia Química", "programas": "PROGRAMA BASICO DE ENGENHARIA QUIMICA", "responsavel": "Débora de Oliveira", "q114": "Não", "q115": "", "obs": "Sugestões de inclusão:\nQuestão 5: ART_ULTIMO_AUTOR - incluir PENULTIMO\nQuestão 5: PRODUCOES_EDUC_POP_CT\n\nQuestão 6: MEMBRO_EQUIPE_PROJ_DESENV, MEMBRO_EQUIPE_PROJ_EXTENSAO, MEMBRO_EQUIPE_PROJ_PESQ, PARTICIP_PROJETOS_PESQUISA", "tags": []}, {"row": 19, "id": 26, "cg": "CGCEX", "ca": "CA-ME - Comitê de Assessoramento de Microeletrônica", "ca_code": "CA-ME - Comitê de Assessoramento de Microeletrônica", "ca_name_only": "CA-ME - Comitê de Assessoramento de Microeletrônica", "programas": "PROGRAMA BÁSICO DE MICROELETRÔNICA", "responsavel": "Raimundo Carlos Silvério Freire", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 20, "id": 27, "cg": "CGCAM", "ca": "CA-AG - Comitê de Assessoramento de Agronomia", "ca_code": "CA-AG - Comitê de Assessoramento de Agronomia", "ca_name_only": "CA-AG - Comitê de Assessoramento de Agronomia", "programas": "PROGRAMA BASICO DE AGRONOMIA", "responsavel": "Mirian Cristina Gomes Costa", "q114": "Sim", "q115": "Com o objetivo de promover a equidade na ciência e tecnologia, será adotado critério especial para proponentes que durante os cinco (5) ou dez (10) anos do período de avaliação passarem por nascimento e/ou adoção de filhos de acordo com a legislação brasileira, cinco (5) anos para bolsistas nível C e dez (10) anos para os níveis A e B. Nesses casos, a janela temporal de avaliação será ampliada em dois (2) anos para cada nascimento ou adoção no período para proponentes com licença maternidade ou para licença paternidade com situação monoparental comprovada. Ou seja, para essas situações serão consideradas as publicações, orientações e demais produções intelectuais em dois (2) anos adicionais, anteriores ao período de avaliação. Essa medida terá reflexo principalmente nos indicadores de avaliação e visa compensar o impacto da maternidade e, ou paternidade com situação monoparental comprovada, na produtividade científica das pesquisadoras/pesquisadores. Os (as) proponentes que optarem por este critério especial deverão, necessariamente, informar no início da proposta as datas de nascimento ou adoção do(s) filho(s). Adicionalmente, em situação de empate na pontuação entre dois (2) candidatos, sendo um do sexo feminino e outro do sexo masculino, a preferência será para a concorrente do sexo feminino.", "obs": "Para o critério 1A na parte de produção, solicitamos que a área técnica viabilize como distinguir patente depositada de patente concedida. Para o critério 1A na parte de projetos, solicitamos que a área técnica viabilize como extrair somente os projetos de pesquisa que receberam financiamento.", "tags": ["Janela Temporal", "Desempate", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)"]}, {"row": 21, "id": 28, "cg": "CGCEX", "ca": "CA-MA - Comitê de Assessoramento de Matemática e Estatística", "ca_code": "CA-MA - Comitê de Assessoramento de Matemática e Estatística", "ca_name_only": "CA-MA - Comitê de Assessoramento de Matemática e Estatística", "programas": "PROGRAMA BASICO DE MATEMATICA; PROGRAMA BASICO DE PROBABILIDADE E ESTATISTICA", "responsavel": "Jorge Vitório Bacellar dos Santos Pereira", "q114": "Sim", "q115": "Percentual adicional para mulheres e candidatos com vínculo com instituições sediadas nas regiões Norte, Nordeste ou Centro-Oeste (exceto DF).", "obs": "O CA-MA tem grande preocupação com a qualidade suboptimal dos pareceres ad-hoc. Hoje, os pareceres têm utilidade limitada para o CA-MA. Entendemos necessárias ações educativas para melhorar a qualidade dos pareceres, e talvez a reformulação do sistema de avaliação ad-hoc, para que isto possa subsidiar de fato as decisões do CA-MA. O CA-MA frente ao problema, aventou algumas possíveis soluções sem chegar a um veredito final. De qualquer forma, compartilhamos aqui duas delas.\n\n A primeira é convidar um conjunto de pesquisadores, a ser determinado pelos CAs, para contribuir com a elaboração de vários pareceres para a chamada corrente. Sugerimos não manter a escala de 2 ou 3 processos por pesquisador, mas sim aumentar de forma considerável o número de processos para esses pesquisadores selecionados, que funcionariam como uma espécie de parecerista convidado para a chamada e receberiam remuneração condizente com a importância e dificuldade da atividade. As propostas seriam divididas em subáreas de conhecimento e avaliadas por um ou dois especialistas dessas áreas, incluídos os membros do CA-MA e os pareceristas convidados. \n\nOutra preocupação é o uso indiscriminado de IA. Temos cada vez mais pareceres que parecem gerados por IA e acreditamos que trata-se de um fenômeno irreversível. Uma possibilidade para aumentar a participação dos pareceristas ad-hoc, minimizando o uso das IAs, seria fazer que uma parte substancial do parecer seja feita através de questões de múltipla escolha. Teria ainda a vantagem de tornar pareceres distintos facilmente comparáveis. É claro, que trata-se de tarefa não trivial a elaboração de tais questionários. Estes deveriam ser específicos de cada CA. O CA-MA desde já coloca-se à disposição para fazer tal tarefa.", "tags": ["Bônus / Percentual", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)"]}, {"row": 22, "id": 29, "cg": "CGCEX", "ca": "CA-FA - Comitê de Assessoramento de Física e Astronomia", "ca_code": "CA-FA - Comitê de Assessoramento de Física e Astronomia", "ca_name_only": "CA-FA - Comitê de Assessoramento de Física e Astronomia", "programas": "PROGRAMA BASICO DE ASTRONOMIA; PROGRAMA BASICO DE FISICA", "responsavel": "Solange Binotto Fagan", "q114": "Não", "q115": "", "obs": "Em votação realizada pelos membros do CA, o grupo se dividiu quanto ao estabelecimento do tempo mínimo de doutorado para a Chamada de Bolsas de Produtividade: 2 ou 5 anos. Contudo, houve unanimidade quanto ao fato de que ambos os prazos são extremos e que o período ideal seria de 3 anos, o que favoreceria a maturidade e a independência acadêmica do pesquisador.", "tags": []}, {"row": 23, "id": 30, "cg": "CGCHS", "ca": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "ca_code": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "ca_name_only": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "programas": "PROGRAMA BASICO DE LETRAS", "responsavel": "José Luís Jobim de Salles Fonseca", "q114": "Não", "q115": "", "obs": "Sem observações adicionais.", "tags": []}, {"row": 24, "id": 31, "cg": "CGCHS", "ca": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "ca_code": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "ca_name_only": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "programas": "PROGRAMA BASICO DE SERVICO SOCIAL", "responsavel": "Reginaldo Ghiraldelli", "q114": "Não", "q115": "", "obs": "Não temos observações adicionais", "tags": []}, {"row": 25, "id": 32, "cg": "CGCHS", "ca": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_code": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_name_only": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "programas": "PROGRAMA BASICO DE ADMINISTRACAO", "responsavel": "Rosilene Marcon", "q114": "Sim", "q115": "Adoção de um percentual adicional na avaliação, com o objetivo de estimular a ampliação do número de bolsas de Produtividade em Pesquisa (PQ) nas regiões Norte, Nordeste e Centro-Oeste, contribuindo para a redução das assimetrias regionais. Esse percentual deverá ser definido e revisado periodicamente, com base na distribuição regional das bolsas PQ em cada ano, de modo a considerar a evolução dos indicadores de equidade. Assim, à medida que as assimetrias forem reduzidas e os objetivos de equidade regional forem alcançados, o percentual adicional poderá ser progressivamente reduzido ou eliminado, evitando a manutenção de um benefício que já não se justifique.", "obs": "Em áreas com uma demanda de propostas siginificativas, consideramos  importante atribuir maior peso aos critérios quantitativos, uma vez que o grande volume de informações a serem analisadas aumenta o risco de equívocos e inconsistências nas avaliações de natureza qualitativa.", "tags": ["Janela Temporal", "Bônus / Percentual", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)"]}, {"row": 26, "id": 33, "cg": "CGSAB", "ca": "CA-GE - Comitê de Assessoramento de Genética", "ca_code": "CA-GE - Comitê de Assessoramento de Genética", "ca_name_only": "CA-GE - Comitê de Assessoramento de Genética", "programas": "PROGRAMA BASICO DE GENETICA", "responsavel": "Andrea Pedrosa Harand", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 27, "id": 34, "cg": "CGCHS", "ca": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_code": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_name_only": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "programas": "PROGRAMA BASICO DE CIENCIA DA INFORMACAO; PROGRAMA BASICO DE MUSEOLOGIA", "responsavel": "Icleia Thiesen (UNIRIO) e Maria Claudia Cabrini Grácio (UNESP)", "q114": "Sim", "q115": "Ações Afirmativas   1. Bônus de 5% a propostas cuja instituição executora esteja sediada nas regiões Norte, Nordeste e Centro-Oeste, que poderá ser aplicado cumulativamente à bonificação indicada abaixo.  2. Bônus, não cumulativo, de 10% no caso de pessoas autodeclaradas negras (pretas e pardas), indígenas, trans (travestis ou transexuais) e com deficiência, nestes casos conforme comprovação especificada adiante.  3. Ampliação em 2 (dois) anos da janela temporal de avaliação da produção e atuação da/o proponente será ampliada no período definido para análise em cada edital específico. Proponente: a. com gozo de licença médica ininterrupta igual ou superior a seis meses ou em acompanhamento de agravo de saúde (condição grave que representa alto risco de mortalidade e/ou que impacta negativamente a função diária ou a qualidade de vida da pessoa) nos últimos cinco anos;  b. em situação de maternidade e/ou adoção nos anos analisados em cada chamada;  c. com dever de cuidado de pessoas idosas, doentes, vulneráveis ou incapacitadas nos anos analisados em cada chamada.", "obs": "O preenchimento do presente formulário seguiu decisões deliberadas anteriormente pelo CA-AC, contidas no documento intitulado Critérios de Julgamento: Artes, Ciência da Informação (e Museologia), Comunicação, datado de setembro de 2026.", "tags": ["Janela Temporal", "Bônus / Percentual", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)", "Raça / Etnia", "PCD"]}, {"row": 28, "id": 36, "cg": "CGSAB", "ca": "CA-EF - Comitê de Assessoramento de Enfermagem", "ca_code": "CA-EF - Comitê de Assessoramento de Enfermagem", "ca_name_only": "CA-EF - Comitê de Assessoramento de Enfermagem", "programas": "PROGRAMA BASICO DE ENFERMAGEM", "responsavel": "Mônica Oliveira Batista Oriá", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 29, "id": 37, "cg": "CGETE", "ca": "CA-EM - Comitê de Assessoramento de Engenharias Mecânica, Naval e Oceânica e Aeroespacial", "ca_code": "CA-EM - Comitê de Assessoramento de Engenharias Mecânica, Naval e Oceânica e Aeroespacial", "ca_name_only": "CA-EM - Comitê de Assessoramento de Engenharias Mecânica, Naval e Oceânica e Aeroespacial", "programas": "PROGRAMA BASICO DE ENGENHARIA AEROESPACIAL; PROGRAMA BASICO DE ENGENHARIA MECANICA; PROGRAMA BASICO DE ENGENHARIA NAVAL E OCEANICA", "responsavel": "Álisson Rocha Machado", "q114": "Não", "q115": "", "obs": "Na questão: Qual o entendimento do CA/Programa quanto ao tempo mínimo de Doutorado para a Chamada de Bolsas Produtividade? *\nO CA sugere 4 anos.", "tags": []}, {"row": 30, "id": 38, "cg": "CGSAB", "ca": "CA-OD - Comitê de Assessoramento de Odontologia", "ca_code": "CA-OD - Comitê de Assessoramento de Odontologia", "ca_name_only": "CA-OD - Comitê de Assessoramento de Odontologia", "programas": "PROGRAMA BASICO DE ODONTOLOGIA", "responsavel": "Altair Antoninha Del Bel Cury", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 31, "id": 39, "cg": "CGETE", "ca": "CA-DT - Desenvolvimento Tecnológico e Extensão Inovadora", "ca_code": "CA-DT - Desenvolvimento Tecnológico e Extensão Inovadora", "ca_name_only": "CA-DT - Desenvolvimento Tecnológico e Extensão Inovadora", "programas": "PROGRAMA TECNOLÓGICO DA SAÚDE; PROGRAMA TECNOLÓGICO DE ENERGIA; PROGRAMA TECNOLÓGICO DE MATERIAIS; PROGRAMA TECNOLÓGICO DE MEIO AMBIENTE; PROGRAMA TECNOLÓGICO DE BIOTECNOLOGIA; PROGRAMA TECNOLÓGICO DIGITAL; PROGRAMA TECNOLÓGICO SOCIAL E EDUCACIONAL; PROGRAMA TECNOLÓGICO DAS AGRÁRIAS; PROGRAMA TECNOLÓGICO DE PRODUÇÃO INDUSTRIAL E SERVIÇOS", "responsavel": "HERVE LOUIS GHISLAIN ROGEZ", "q114": "Sim", "q115": "Critério do formulário Critério no documento do CA-DT Peso a marcar Padrão do formulário Critério 1A – Produção e Projetos de CT&I (quantitativo) A1 15% + A2 15% + A3 10% 40% 40% (sem alteração) Critério 1B – Formação/Capacitação de RH e Consolidação da Área (quantitativo) B 10% 10% (sem alteração) Critério 2 – Avaliação da Proposta de Projeto de Pesquisa (qualitativo) C 10% 10% (sem alteração) Critério 3A – Produção e Projetos de CT&I (qualitativo) D1 10% + D2 10% 20% 15% no padrão Critério 3B – Formação/Capacitação de RH e Consolidação da Área (qualitativo) E 10% 15% no padrão Critério 3C – Trajetória em CT&I (qualitativo) F 10% 10% (sem alteração)  Soma: 40 + 10 + 10 + 20 + 10 + 10 = 100%. Alterações em relação ao padrão: 3A passa de 15% para 20% e 3B passa de 15% para 10%.", "obs": "", "tags": ["Bônus / Percentual", "Reserva / Cotas"]}, {"row": 32, "id": 40, "cg": "CGSAB", "ca": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "ca_code": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "ca_name_only": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "programas": "PROGRAMA BASICO DE NUTRICAO", "responsavel": "Dirce Maria Lobo Marchioni", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 33, "id": 41, "cg": "CGCHS", "ca": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_code": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_name_only": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "programas": "PROGRAMA BASICO DE COMUNICACAO", "responsavel": "Raquel Recuero", "q114": "Sim", "q115": "Consulte o Anexo 1 do edital PQ 2025 ou o material já enviado pelo Ca-AC onde constam todas as bonificações acordadas para as ações afirmativas. Não há espaço para incluí-las aqui.", "obs": "O presente formulário não contempla os critérios acordados pelo Ca-Comunicação com a área conforme instruções recebidas em abril de 2026. Particularmente, não há espaço para critérios como inserção internacional, atividade editorial e Contribuição institucional para a ciência e nem para os pesos acordados. Solicita-se ao CNPq que consulte o documento ja enviado pelo CA em e-mail dirigido ao COCHS e ao SEAOC em setembro de 2026.", "tags": []}, {"row": 34, "id": 42, "cg": "CGCAM", "ca": "CA-VT - Comitê de Assessoramento de Medicina Veterinária", "ca_code": "CA-VT - Comitê de Assessoramento de Medicina Veterinária", "ca_name_only": "CA-VT - Comitê de Assessoramento de Medicina Veterinária", "programas": "PROGRAMA BASICO DE MEDICINA VETERINARIA", "responsavel": "Livio Martins Costa Junior", "q114": "Sim", "q115": "O CA-VT não propõe fatores adicionais de correção de desigualdades incidentes sobre a nota, além dos já previstos no Critério 3C. Esse critério incorpora, no fator \"Singularidades e contexto da trajetória\", a análise de interrupções de atividade, maternidade, adoção, licenças de saúde, atuação interdisciplinar e descentralização regional, expressamente sem penalização automática, evitando que limitações estruturais sejam convertidas em desvantagem avaliativa. Entendemos que a adoção de bónus paralelos configuraria dupla contagem do mesmo fator e reduziria a transparência e a previsibilidade do processo. Registra-se que a dimensão regional da desigualdade no objeto de proposições específica deste Comitê, apresentada no campo de observações adicionais, a seguir.", "obs": "O CA-VT manifesta preocupação com a assimetria regional na distribuição das Bolsas de Produtividade e propõe que o CNPq avalie a instituição de uma reserva de 30% das bolsas concedidas em cada modalidade (PQ, PQ-Sr e DT) para pesquisadores vinculados a instituições sediadas nas regiões Norte, Nordeste e Centro-Oeste.\n\nA medida visa reduzir as desigualdades estruturais relacionadas ao acesso à infraestrutura de pesquisa, às redes de colaboração e à visibilidade científica, que afetam de maneira desproporcional os pesquisadores dessas regiões.\n\nSugere-se que a elegibilidade seja definida com base no vínculo institucional do proponente com uma instituição sediada em uma das regiões contempladas. As bolsas eventualmente não preenchidas por insuficiência de candidatos elegíveis deverão ser revertidas à ampla concorrência, de modo a assegurar o aproveitamento integral das bolsas disponíveis.", "tags": ["Janela Temporal", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)"]}, {"row": 35, "id": 43, "cg": "CGCHS", "ca": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_code": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_name_only": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "programas": "PROGRAMA BASICO DE CIENCIAS CONTABEIS", "responsavel": "Jacqueline Veneroso Alves da Cunha", "q114": "Não", "q115": "", "obs": "Quanto aos pesos atribuídos aos fatores considerados na avaliação, o Programa Básico de Contabilidade sugere que os critérios 3A, 3B e 3C, tenham pesos de 3%, 3% e 4%, respectivamente, e não 10% conforme foi possível colocar, já que não foi permitido colocar um percentual menor que 10%. Isso vale para PQ e DT. Para PQ-Sr, os pesos seria de 5% para 3A, 3B e 3C.\nQuanto aos pesos atribuídos aos fatores considerados na avaliação (1A, 1B e 2), a sugestão do Programa Básico de Contabilidade é critério 1A, 35% para PQ-Sr, PQ e DT; critério 1B, 40% para PQ-Sr, PQ e DT; critério 2, 10% para PQ-Sr e 15% para PQ e DT.\n\nOutra observação: nos projetos de pesquisa financiados, considerar apenas coordenação de projetos de pesquisa financiados por agências de fomento.", "tags": []}, {"row": 36, "id": 44, "cg": "CGCAM", "ca": "CA-CA - Comitê de Assessoramento de Engenharia e Ciências Ambientais", "ca_code": "CA-CA - Comitê de Assessoramento de Engenharia e Ciências Ambientais", "ca_name_only": "CA-CA - Comitê de Assessoramento de Engenharia e Ciências Ambientais", "programas": "PROGRAMA BASICO DE CIÊNCIAS AMBIENTAIS", "responsavel": "Adilson Pinheiro", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 37, "id": 45, "cg": "CGSAB", "ca": "CA-FR - Comitê de Assessoramento de Farmácia", "ca_code": "CA-FR - Comitê de Assessoramento de Farmácia", "ca_name_only": "CA-FR - Comitê de Assessoramento de Farmácia", "programas": "PROGRAMA BASICO DE FARMACIA", "responsavel": "LUCINDO JOSE QUINTANS JUNIOR", "q114": "Sim", "q115": "Fatores de Correção de Desigualdades (ex: percentual adicional, bônus de pontuação etc.) para Bolsas PQ/DT.", "obs": "O CA-FR manifesta sua discordância em relação ao modelo adotado pelo CNPq, por considerar que a excessiva padronização dos instrumentos de avaliação restringiu a autonomia técnico-científica do Comitê, limitando sua capacidade de realizar análises qualitativas e contemplar as especificidades das diferentes subáreas das Ciências Farmacêuticas. O Comitê considera inadequada a implementação de mudanças dessa natureza sem sua efetiva participação e recomenda que futuras reformulações sejam construídas de forma colegiada, transparente e participativa, valorizando a experiência e as atribuições institucionais dos Comitês de Assessoramento.", "tags": ["Bônus / Percentual"]}, {"row": 38, "id": 46, "cg": "CGSAB", "ca": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_code": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_name_only": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "programas": "PROGRAMA BASICO DE FISIOTERAPIA E TERAPIA OCUPACIONAL", "responsavel": "ARMELE DE FATIMA DORNELAS DE ANDRADE", "q114": "Não", "q115": "", "obs": "A análise de todos os critérios levará em consideração a priorização de proponentes que tenham formação e atuação especificas nas áreas de Fisioterapia ou Terapia Ocupacional.", "tags": []}, {"row": 39, "id": 47, "cg": "CGCAM", "ca": "CA-OC - Comitê de Assessoramento de Oceanografia", "ca_code": "CA-OC - Comitê de Assessoramento de Oceanografia", "ca_name_only": "CA-OC - Comitê de Assessoramento de Oceanografia", "programas": "PROGRAMA BASICO DE OCEANOGRAFIA, RECURSOS PESQUEIROS MARINHOS E ENGENHARIA DE PESCA", "responsavel": "Joel Christopher Creed", "q114": "Sim", "q115": "Para cada parto ou adoção que ocorrer dentro do prazo estipulado na chamada, o período de avaliação da produtividade científica do(a) proponente será estendido por dois anos; garantia de um percentual mínimo de 35% das bolsas para proponentes do gênero feminino; tendo disponibilidade financeira, garantia de pelo menos uma bolsa para cada uma das quatro sub-áreas em cada nível, sendo as demais propostas posteriormente atendidas por proporção de demanda por sub-area.", "obs": "", "tags": ["Janela Temporal", "Bônus / Percentual", "Reserva / Cotas", "Gênero / Parentalidade"]}, {"row": 40, "id": 48, "cg": "CGETE", "ca": "CA-EC - Comitê de Assessoramento de Engenharia Civil", "ca_code": "CA-EC - Comitê de Assessoramento de Engenharia Civil", "ca_name_only": "CA-EC - Comitê de Assessoramento de Engenharia Civil", "programas": "PROGRAMA BASICO DE ENGENHARIA CIVIL", "responsavel": "Alexandre Abrahão Cury", "q114": "Sim", "q115": "O CA-EC aplicará fatores de bonificação às notas finais das propostas de pesquisadoras de modo que a quantidade de candidatas aprovadas por nível seja proporcional ao número de propostas enquadradas por gênero.  O fator será fixado antes da análise das propostas, divulgado em ata e reavaliado a cada edição com base nos resultados obtidos.  O CA-EC também aplicará fatores de bonificação às notas finais de propostas oriundas das regiões Norte, Nordeste e Centro-Oeste, considerando a proporcionalidade da demanda qualificada de cada região, atentando a eventuais assimetrias existentes entre as diferentes unidades federativas que compõem essas regiões.", "obs": "O CA-EC solicita que seja dado tempo para que os critérios mínimos e de bonificação sejam reavaliados antes da divulgação do novo Anexo I.", "tags": ["Bônus / Percentual", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)"]}, {"row": 41, "id": 49, "cg": "CGCHS", "ca": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_code": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_name_only": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "programas": "PROGRAMA BASICO DE ECONOMIA; PROGRAMA BASICO DE ECONOMIA DOMESTICA", "responsavel": "Flávia Lúcia Chein Feres", "q114": "Não", "q115": "", "obs": "O CA-Economia entende que seria importante uma orientação adicional/roteiro para o pesquisador elaborar a sua súmula, de forma que seja possível realizar a análise qualitativa a partir dos parâmetros que o DORA acredita serem relevantes.", "tags": []}, {"row": 42, "id": 50, "cg": "CGETE", "ca": "CA-DI - Comitê de Assessoramento de Design", "ca_code": "CA-DI - Comitê de Assessoramento de Design", "ca_name_only": "CA-DI - Comitê de Assessoramento de Design", "programas": "PROGRAMA BASICO DE DESIGN", "responsavel": "Maria Lúcia Leite Ribeiro Okimoto", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 43, "id": 51, "cg": "CGETE", "ca": "CA-EN - Comitê de Assessoramento de Engenharia Nuclear, Energia Renovável e Planejamento Energético", "ca_code": "CA-EN - Comitê de Assessoramento de Engenharia Nuclear, Energia Renovável e Planejamento Energético", "ca_name_only": "CA-EN - Comitê de Assessoramento de Engenharia Nuclear, Energia Renovável e Planejamento Energético", "programas": "PROGRAMA BASICO DE ENGENHARIA NUCLEAR; PROGRAMA BASICO DE ENGENHARIA DE ENERGIA", "responsavel": "CLAUBIA PEREIRA BEZERRA LIMA", "q114": "Não", "q115": "", "obs": "Faremos uma discussão e simulações considerando o universo de pesquisadore do nosso CA-EN, para avaliar o impacto de modificações no nosso atual ANEXO I, de forma a introduzir novos índices nas avaliações quantitativas e qualitativas, de forma gradual e responsável, sem prejudicar temáticas tecnológicas, de fronteira ou aplicadas.", "tags": []}, {"row": 44, "id": 52, "cg": "CGCHS", "ca": "CA-DC - Comitê de Assessoramento de Divulgação Científica", "ca_code": "CA-DC - Comitê de Assessoramento de Divulgação Científica", "ca_name_only": "CA-DC - Comitê de Assessoramento de Divulgação Científica", "programas": "PROGRAMA TEMATICO DE DIVULGACAO CIENTIFICA", "responsavel": "Carla da Silva Almeida", "q114": "Sim", "q115": ". Parcela mínima de 20% (vinte por cento) das bolsas atribuídas pelo Comitê será reservada a ações afirmativas e de inclusão, contemplando proponentes a) P.P.I. (pretos, pardos e indígenas) e quilombolas; b) PCD (pessoas com deficiência) c) pessoas trans e travestis. As bolsas serão distribuídas, nessa ordem, para um pertencente de cada grupo (a, b e c) até completar a cota. . Parcela mínima de 30% (trinta por cento) das bolsas atribuídas pelo Comitê será destinada a candidatos estabelecidos nas regiões Norte, Nordeste ou Centro-Oeste do país.", "obs": "Ressalta-se a necessidade de uma discussão mais ampla no âmbito da comunidade de divulgação científica sobre os critérios a serem adotados antes de sua implementação. \nUma questão especialmente relevante no caso do CA-DC é como a aba de popularização da C&T do Currículo Lattes têm sido usada pela comunidade e como ela será utilizada para a extração dos critérios estabelecidos. Destaca-se o fato de pesquisadores da área de DC também atuarem em outras áreas do conhecimento e que essas outras atuações (que refletem em produções, formação de RH, entre outras ações) devem ser mantidas à parte para a avaliação dos critérios da bolsa PQ em DC.", "tags": ["Reserva / Cotas", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)", "Raça / Etnia", "PCD"]}, {"row": 45, "id": 53, "cg": "CGSAB", "ca": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "ca_code": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "ca_name_only": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "programas": "PROGRAMA BASICO DE SAUDE COLETIVA", "responsavel": "Luciana Dias de Lima", "q114": "Não", "q115": "", "obs": "1. Campo de indexação na Planilha de Produção. É a solicitação prioritária do Comitê. Não existe, na versão atual, campo que identifique se o artigo está indexado em JCR, Scopus ou SciELO. Sem esse campo, a condição mínima proposta no Item 3 não é computável e a verificação depende de conferência manual, o que é inviável para o volume da demanda.\n2. Delimitação entre o campo 2.4 e o Critério 3C. Solicita-se que o texto final explicite a distinção entre os dois campos, conforme o ajuste proposto no Item 2, para evitar contagem dupla da trajetória.", "tags": []}, {"row": 46, "id": 54, "cg": "CGCAM", "ca": "CA-EL - Comitê de Assessoramento de Ecologia e Limnologia", "ca_code": "CA-EL - Comitê de Assessoramento de Ecologia e Limnologia", "ca_name_only": "CA-EL - Comitê de Assessoramento de Ecologia e Limnologia", "programas": "PROGRAMA BASICO DE ECOLOGIA E LIMNOLOGIA", "responsavel": "Leandro Juen", "q114": "Sim", "q115": "A janela temporal será ampliada em dois anos para cada nascimento ou adoção ocorrido no período de referência, desde que a informação esteja registrada nos formulários da proposta e no Currículo Lattes. Em caso de licença de saúde, a janela será ampliada pelo período equivalente ao afastamento, mediante informação e comprovação nos termos da chamada. Também serão aplicadas as ações afirmativas e os fatores de correção previstos na chamada ou em norma específica do CNPq. Havendo demanda qualificada e previsão na chamada, será reservada parcela mínima de 30% das bolsas para propostas cuja instituição de execução esteja sediada nas regiões Norte, Nordeste ou Centro-Oeste. A reserva será aplicada após o cálculo da nota final e registrada de forma transparente no julgamento.", "obs": "O CA-EL avalia exclusivamente Bolsas de Produtividade em Pesquisa – PQ, não sendo aplicáveis à área as questões específicas de bolsas DT. Solicita-se que a plataforma permita indicar ‘não se aplica’ nesses campos. Solicita-se também a inclusão das opções de peso 5% e 45%, necessárias para registrar a distribuição aprovada pelo CA-EL. Os critérios qualitativos 3A, 3B e 3C serão avaliados pelo CA-EL com base na Súmula Curricular Narrativa e em evidências verificáveis, sem duplicação de pontuação do mesmo resultado ou impacto entre critérios.", "tags": ["Janela Temporal", "Reserva / Cotas", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)"]}, {"row": 47, "id": 55, "cg": "CGCHS", "ca": "CA-ED - Comitê de Assessoramento de Educação", "ca_code": "CA-ED - Comitê de Assessoramento de Educação", "ca_name_only": "CA-ED - Comitê de Assessoramento de Educação", "programas": "PROGRAMA BASICO DE EDUCACAO", "responsavel": "EURIZE CALDAS PESSANHA", "q114": "Sim", "q115": "Considerando: A ADPF 186 - STF, na qual ficou definido que a Política de Ação Afirmativa em termos étnico- raciais é constitucionalmente válida, proporcional e razoável; o entendimento, baseado na referida ADPF 186, de que é necessário aplicar tratamento desigual para os desiguais, considerado o caráter excludente do Ensino Superior no País e, por analogia, da Ciência e Tecnologia, da Pesquisa e Desenvolvimento, e da Pós-graduação; a desigualdade racial, regional, de gênero e de pessoas com deficiência dentre os Bolsistas de Produtividade vinculados ao Programa Básico de Educação; o CA-ED adotará sistema de preferência ou bônus sobre a nota final para propostas coordenadas por mulheres que tiveram licença-maternidade nos últimos 05 (cinco) anos, transexuais, travestis, negros/as, indígenas e pessoas com deficiência e com agravos de saúde, como forma de estabelecer ações afirmativas a fim de aumentar a representatividade destes grupos na Ciência. Além disso, serão bonificadas propostas cuja instituição executora esteja sediada nas regiões Norte, Nordeste e Centro-Oeste. Para fins de classificação na avaliação de pedidos de Bolsa de Produtividade em Pesquisa, Bolsas no País e no Exterior e Chamada Universal, serão adotados os critérios adicionais listados no documento da área. A aplicação será cumulativa nos casos em que a/o proponente fizer jus a mais de um dos critérios abaixo referidos. Será aplicado bônus percentual de 10% sobre a nota final de solicitantes autodeclarados/as transexuais ou travestis. No caso de proponente com gozo de licença médica ininterrupta igual ou superior a 06 (seis) meses nos últimos 02 (dois) anos, serão considerados 02 (dois) anos adicionais da produção. Será aplicado bônus percentual por Região da Instituição Executora da Proposta da seguinte forma: Instituição executora da região Norte 5%; Instituição executora da região Nordeste 3%; Instituição executora da região Centro-Oeste 2%. Em razão da instituição executora das Bolsas no Exterior ser universidade ou centro de pesquisa estrangeiros, a ação afirmativa de regionalidade não será aplicada às modalidades de bolsas regulamentadas pela RN-007/2018. Em relação a Raça/etnia, será aplicado bônus percentual sobre a nota final de acordo com os seguintes critérios e percentuais: Proponente autodeclarada/o indígena 10%; Proponente autodeclarada/o preta/o 8%; Proponente autodeclarada/o parda/o 4%. Será aplicado bônus percentual de 8% sobre a nota final de solicitantes com deficiência.", "obs": "", "tags": ["Janela Temporal", "Bônus / Percentual", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)", "Raça / Etnia", "PCD"]}, {"row": 48, "id": 56, "cg": "CGSAB", "ca": "CA-IM - Comitê de Assessoramento de Imunologia", "ca_code": "CA-IM - Comitê de Assessoramento de Imunologia", "ca_name_only": "CA-IM - Comitê de Assessoramento de Imunologia", "programas": "PROGRAMA BASICO DE IMUNOLOGIA", "responsavel": "ANA PAULA JUNQUEIRA KIPNIS", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 49, "id": 57, "cg": "CGSAB", "ca": "CA-BF - Comitê de Assessoramento de Biofísica, Bioquímica, Farmacologia, Fisiologia e Neurociências", "ca_code": "CA-BF - Comitê de Assessoramento de Biofísica, Bioquímica, Farmacologia, Fisiologia e Neurociências", "ca_name_only": "CA-BF - Comitê de Assessoramento de Biofísica, Bioquímica, Farmacologia, Fisiologia e Neurociências", "programas": "PROGRAMA BASICO DE BIOFISICA; PROGRAMA BASICO DE BIOQUIMICA; PROGRAMA BASICO DE FARMACOLOGIA; PROGRAMA BASICO DE FISIOLOGIA", "responsavel": "Eneida de Paula", "q114": "Não", "q115": "", "obs": "Sugerimos que a SC tenha 3 campos, um para cada critério (3A, 3B e 3C) propostos.\nSugerimos critérios mínimos quantitativos (de produção, formação de recursos humanos e consolidação na área), a exemplo dos critérios CA-BF adotados para o triênio 2024-2026, para evitar solicitações de pesquisadores ainda muito inexperientes e facilitar o processo decisório.", "tags": []}, {"row": 50, "id": 58, "cg": "CGCHS", "ca": "CA-HI - Comitê de Assessoramento de História", "ca_code": "CA-HI - Comitê de Assessoramento de História", "ca_name_only": "CA-HI - Comitê de Assessoramento de História", "programas": "PROGRAMA BASICO DE HISTORIA", "responsavel": "Gabriela Pellegrino Soares", "q114": "Não", "q115": "", "obs": "De acordo com a ordem acima.", "tags": []}, {"row": 51, "id": 59, "cg": "CGCAM", "ca": "CA-ZO - Comitê de Assessoramento de Zoologia", "ca_code": "CA-ZO - Comitê de Assessoramento de Zoologia", "ca_name_only": "CA-ZO - Comitê de Assessoramento de Zoologia", "programas": "PROGRAMA BASICO DE ZOOLOGIA E RECURSOS PESQUEIROS DE AGUAS INTERIORES", "responsavel": "Frederico Falcão Salles", "q114": "Não", "q115": "", "obs": "Sem observações adicionais.", "tags": []}, {"row": 52, "id": 60, "cg": "CGETE", "ca": "CA-MM - Comitê de Assessoramento de Engenharias de Minas, Metalurgia e Materiais", "ca_code": "CA-MM - Comitê de Assessoramento de Engenharias de Minas, Metalurgia e Materiais", "ca_name_only": "CA-MM - Comitê de Assessoramento de Engenharias de Minas, Metalurgia e Materiais", "programas": "PROGRAMA BASICO DE ENGENHARIA DE MATERIAIS E METALURGIA; PROGRAMA BASICO DE ENGENHARIA DE MINAS", "responsavel": "Ieda Maria Garcia dos Santos", "q114": "Sim", "q115": "Em caso de empate, a mulher é priorizada", "obs": "O CA MM entende que vários itens incluídos nos critérios 1A, 1B e 3A, deveriam estar no critério 3C, pois são referentes à trajetória do pesquisador, tais como coordenação de projetos, em especial projetos em rede, projetos de cooperação internacional e projetos estruturantes; participação em comitês assessores, organização de eventos, editoria de revistas, etc. Acreditamos que o item 1A e 3A deveria estar restrito às publicações e contribuições nas linhas de pesquisa às quais o pesquisador se dedica. Os critérios 1B e 3B poderiam ficar restritos à formação efetiva de recursos humanos, o que poderia incluir também estruturação de cursos de pós graduação, no critério 3B. O critério 3C poderia ter um percentual maior e refletir TODA a contribuição para a academia como um todo.", "tags": ["Desempate", "Gênero / Parentalidade"]}, {"row": 53, "id": 61, "cg": "CGCHS", "ca": "CA-CS - Comitê de Assessoramento de Antropologia, Arqueologia, Ciência Política, Direito, Relações Internacionais e Sociologia", "ca_code": "CA-CS - Comitê de Assessoramento de Antropologia, Arqueologia, Ciência Política, Direito, Relações Internacionais e Sociologia", "ca_name_only": "CA-CS - Comitê de Assessoramento de Antropologia, Arqueologia, Ciência Política, Direito, Relações Internacionais e Sociologia", "programas": "PROGRAMA BASICO DE ANTROPOLOGIA; PROGRAMA BASICO DE ARQUEOLOGIA; PROGRAMA BASICO DE CIENCIA POLITICA; PROGRAMA BASICO DE DIREITO; PROGRAMA BASICO DE SOCIOLOGIA", "responsavel": "Rosângela Lunardelli Cavallazzi", "q114": "Sim", "q115": "Extensões por parentalidade e calamidade; equidade de gênero, raça e região. Sem bônus uniforme. Aplicar as extensões de período previstas na chamada: dois anos por gestação ou adoção; no CA-CS, um ano por criança para paternidade solo ou em relacionamento homoafetivo; e, em calamidade oficialmente reconhecida, três vezes a duração do desastre, observadas as normas e a comprovação pertinente. Considerar desigualdades de gênero, raça, região, instituição e oportunidades de pesquisa na avaliação contextual e em situações de equilíbrio. Não propor bônus percentual uniforme para todas as áreas. Medidas específicas, como a correção de 20% prevista em Antropologia, requerem decisão expressa sobre seu alcance e não são automaticamente generalizadas ao CA-CS.", "obs": "O CA-CS em razão da diversidade de sua  composição reivindica a prerrogativa de estabelecer critérios específicos, segundo cada Programa Básico, conforme sua  trajetória de construção de seus indicadores e pesos, orientados pelos critérios gerais, mas captando especificidades, viabilizando uma melhor análise qualitativa. Nesta perspectiva, os indicadores sempre serão considerados no bojo da trajetória do pesquisador. O processo de avaliação pressupõe a incorporação da transversalidade da política de fomento no sentido da inclusão.", "tags": ["Janela Temporal", "Bônus / Percentual", "Reserva / Cotas", "Gênero / Parentalidade", "Raça / Etnia"]}, {"row": 54, "id": 62, "cg": "CGCAM", "ca": "CA-RF - Comitê de Assessoramento de Recursos Florestais", "ca_code": "CA-RF - Comitê de Assessoramento de Recursos Florestais", "ca_name_only": "CA-RF - Comitê de Assessoramento de Recursos Florestais", "programas": "PROGRAMA BASICO DE RECURSOS FLORESTAIS E ENGENHARIA FLORESTAL", "responsavel": "Recursos Florestais", "q114": "Sim", "q115": "Critério especial para licença-maternidade Será adotado um critério especial para candidata(o) que durante o período de avaliação passarem por gestação ou adoção de filhos. Nesses casos, a janela temporal de avaliação será ampliada para 7 e 12 anos, respectivamente, para nível A, B e C, desde que não ocorra o nascimento ou adoção de filhos no último ano do período de avaliação. Assim, serão também consideradas as publicações, orientações e demais produção intelectual do(a) pesquisador(a) em dois anos adicionais anteriores ao período de avaliação, visando compensar o impacto da gestação ou adoção de filhos na sua produtividade científica. O(a)s pesquisador (a)s que desejarem optar por este critério especial devem, necessariamente, informar as datas de nascimento ou adoção dos filhos na proposta, bem como, na seção do Currículo Lattes que permite o registro dos períodos de licença-maternidade na Plataforma Lattes. Equidade de gênero Do total de bolsas aprovadas, 30% ou mais deverão ser destinados ao gênero Feminino", "obs": "", "tags": ["Janela Temporal", "Reserva / Cotas", "Gênero / Parentalidade"]}, {"row": 55, "id": 63, "cg": "CGCEX", "ca": "CA-CC - Comitê de Assessoramento de Ciência da Computação", "ca_code": "CA-CC - Comitê de Assessoramento de Ciência da Computação", "ca_name_only": "CA-CC - Comitê de Assessoramento de Ciência da Computação", "programas": "PROGRAMA BASICO DE CIENCIA DA COMPUTACAO", "responsavel": "André Carlos Ponce de Leon Ferreirqa de Carvalho", "q114": "Não", "q115": "", "obs": "", "tags": []}, {"row": 56, "id": 64, "cg": "CGSAB", "ca": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_code": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_name_only": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "programas": "PROGRAMA BASICO DE FONOAUDIOLOGIA", "responsavel": "Pedro de Lemos Menezes", "q114": "Não", "q115": "", "obs": "Sem observações.", "tags": []}, {"row": 57, "id": 65, "cg": "CGCEX", "ca": "CA-QU - Comitê de Assessoramento de Química", "ca_code": "CA-QU - Comitê de Assessoramento de Química", "ca_name_only": "CA-QU - Comitê de Assessoramento de Química", "programas": "PROGRAMA BASICO DE QUIMICA", "responsavel": "Dulce Helena Siqueira Silva", "q114": "Sim", "q115": "O CA-QU considera importante adotar bonus/percentual adicional para avançarmos nas questões de equidade de genero e reducao de assimetrias regionais. Nao definimos formato ou porcentual, mas indicamos a necessidade de incluir esta questao.  Com relacao a assimetrias regionais, importante também avançar em discussoes sobre a diferenciacao entre capitais, por exemplo da regiao Nordeste, e IES localizadas no interior.", "obs": "O CA-QU sugere a inclusao de campo para declaracao de genero (opcional) no CV Lattes.", "tags": ["Bônus / Percentual", "Política Institucional CNPq", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)"]}, {"row": 58, "id": 66, "cg": "CGETE", "ca": "CA-BI - Comitê de Assessoramento de Biotecnologia", "ca_code": "CA-BI - Comitê de Assessoramento de Biotecnologia", "ca_name_only": "CA-BI - Comitê de Assessoramento de Biotecnologia", "programas": "PROGRAMA ESPECIAL DE BIOTECNOLOGIA E RECURSOS GENÉTICOS", "responsavel": "Kyria Santiago do Nascimento", "q114": "Sim", "q115": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/cnpq-em-acao/nota-informativa O período de avaliação da produtividade científica da(o)s proponentes será estendido por dois anos, para cada parto ou adoção que ocorrer dentro do prazo estipulado na chamada.", "obs": "Sem comentários adicionais.", "tags": ["Janela Temporal", "Gênero / Parentalidade"]}, {"row": 59, "id": 67, "cg": "CGCEX", "ca": "CA-GC - Comitê de Assessoramento de Geociências", "ca_code": "CA-GC - Comitê de Assessoramento de Geociências", "ca_name_only": "CA-GC - Comitê de Assessoramento de Geociências", "programas": "PROGRAMA BASICO DE GEOCIÊNCIA", "responsavel": "MARIA DE FATIMA BITENCOURT", "q114": "Não", "q115": "", "obs": "O CA-GC considera que a proposta de critérios é muito  coerente com as discussões apresentadas anteriormente. Concordamos particularmente com a retirada de peso anteriormente atribuído ao Projeto de Pesquisa, valorizando, antes, a produção do período.\nComo coordenadora do CA, manifesto minha preocupação com a avaliação qualitativa da produção científica, uma vez que não identifiquei nenhum índice adequado para tal fim. Na área de Geociências, a citação, por exemplo, teria que considerar um período longo, já que a repercussão das publicações me parece mais demorada que em outras áreas. \nNo momento, a perspectiva melhor que eu consigo ver é o peso da avaliação sobre a Súmula Curricular, que é elaborada pelo próprio pesquisador, mas reconheço que o critério ainda não me parece maduro.", "tags": []}];
+
+    function setTab(tab) {
+      ['visao', 'propostas', 'tabela'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tabBtn-' + t).className = (t === tab)
+          ? 'tab-active py-2 px-1 text-sm whitespace-nowrap transition-all'
+          : 'py-2 px-1 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all';
+      });
+    }
+
+    function renderQ115Cards() {
+      const q = document.getElementById('searchQ115').value.toLowerCase().trim();
+      const cg = document.getElementById('filterCG115').value;
+      const tag = document.getElementById('filterTag115').value;
+
+      const items = records.filter(r => {
+        if (!r.q115) return false;
+        if (cg && r.cg !== cg) return false;
+        if (tag && !r.tags.includes(tag)) return false;
+        if (q && !(r.ca + ' ' + r.programas + ' ' + r.q115).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const container = document.getElementById('cardsQ115');
+      if (!items.length) {
+        container.innerHTML = '<div class="col-span-2 text-center py-10 text-slate-400 text-xs">Nenhuma proposta encontrada para os filtros selecionados.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(r => {
+        const tagsHtml = r.tags.map(t => `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">${t}</span>`).join('');
+        return `
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${r.cg}</span>
+                  <span class="font-extrabold text-pink-700 text-sm">${r.ca_code}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-800">Q114: ${r.q114}</span>
+              </div>
+              <h3 class="text-xs font-bold text-slate-900 mb-1">${r.ca_name_only}</h3>
+              <p class="text-[11px] text-slate-500 mb-3">${r.programas}</p>
+              <div class="flex flex-wrap gap-1 mb-3">${tagsHtml}</div>
+              <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed max-h-48 overflow-y-auto whitespace-pre-line">${r.q115}</div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px] text-slate-400">
+              <span>Resp: ${r.responsavel}</span>
+              <button onclick="openModal(${r.row})" class="text-indigo-600 hover:text-indigo-800 font-semibold">Abrir completo →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchAll').value.toLowerCase().trim();
+      const cg = document.getElementById('filterCGAll').value;
+      const q114 = document.getElementById('filterQ114All').value;
+      const tag = document.getElementById('filterTagAll').value;
+
+      const items = records.filter(r => {
+        if (cg && r.cg !== cg) return false;
+        if (q114 && r.q114 !== q114) return false;
+        if (tag && !r.tags.includes(tag)) return false;
+        if (q && !(r.ca + ' ' + r.programas + ' ' + r.responsavel + ' ' + r.q115).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('tableCount').innerText = items.length;
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = items.map(r => {
+        const badge = r.q114 === 'Sim'
+          ? 'bg-pink-100 text-pink-800 border-pink-300'
+          : 'bg-blue-100 text-blue-800 border-blue-300';
+        const tagsHtml = r.tags.length
+          ? r.tags.map(t => `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] bg-indigo-50 text-indigo-800 border border-indigo-200 mr-1 mb-1">${t}</span>`).join('')
+          : '<span class="text-slate-400">—</span>';
+        return `
+          <tr class="hover:bg-slate-50 cursor-pointer" onclick="openModal(${r.row})">
+            <td class="py-3 px-4 text-center font-mono text-slate-400">${r.id}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${r.cg}</span></td>
+            <td class="py-3 px-4 font-semibold text-slate-900">${r.ca_code} • <span class="font-normal text-slate-600">${r.ca_name_only}</span></td>
+            <td class="py-3 px-4 text-slate-600 max-w-xs truncate" title="${r.programas}">${r.programas}</td>
+            <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badge}">${r.q114}</span></td>
+            <td class="py-3 px-4">${tagsHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openModal(rowId) {
+      const r = records.find(x => x.row === rowId);
+      if (!r) return;
+      document.getElementById('mCG').innerText = r.cg;
+      document.getElementById('mTitle').innerText = r.ca;
+      document.getElementById('mProgs').innerText = 'Programas: ' + r.programas;
+      document.getElementById('mQ114').innerText = r.q114;
+      document.getElementById('mQ114').className = 'px-2.5 py-0.5 rounded-full font-bold ' + (r.q114 === 'Sim' ? 'bg-pink-100 text-pink-800' : 'bg-blue-100 text-blue-800');
+      document.getElementById('mTags').innerHTML = r.tags.map(t => `<span class="px-2 py-0.5 rounded text-[10px] bg-indigo-50 text-indigo-800 border border-indigo-200">${t}</span>`).join('');
+      document.getElementById('mQ115').innerText = r.q115 || 'Não preenchido (CA respondeu "Não" na Q114).';
+      document.getElementById('mObs').innerText = r.obs || 'Sem observações adicionais.';
+      document.getElementById('mResp').innerText = r.responsavel || 'Não informado';
+      document.getElementById('mRow').innerText = r.row + ' (ID ' + r.id + ')';
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQ115Cards();
+      renderTable();
+
+      new Chart(document.getElementById('chartQ114'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Sim (28)', 'Não (30)'],
+          datasets: [{ data: [28, 30], backgroundColor: ['#db2777', '#3b82f6'], borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { font: { size: 13 } } } } }
+      });
+
+      new Chart(document.getElementById('chartCG'), {
+        type: 'bar',
+        data: {
+          labels: ["CGCHS", "CGCAM", "CGETE", "CGCEX", "CGSAB"],
+          datasets: [
+            { label: 'Sim', data: [11, 8, 5, 2, 2], backgroundColor: '#db2777' },
+            { label: 'Não', data: [5, 4, 5, 4, 12], backgroundColor: '#3b82f6' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 13 } } },
+            y: { stacked: true, beginAtZero: true, ticks: { font: { size: 13 } } }
+          },
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 13 } } } }
+        }
+      });
+
+      new Chart(document.getElementById('chartTags'), {
+        type: 'bar',
+        data: {
+          labels: ["Janela Temporal", "Bônus / Percentual", "Reserva / Cotas", "Desempate", "Política Institucional CNPq", "Gênero / Parentalidade", "Regionalidade (N/NE/CO)", "Raça / Etnia", "PCD"],
+          datasets: [{ label: 'CAs que mencionam', data: [16, 16, 8, 3, 4, 19, 13, 8, 6], backgroundColor: '#6366f1' }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, ticks: { stepSize: 2, font: { size: 13 } } }, y: { ticks: { font: { size: 13 } } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

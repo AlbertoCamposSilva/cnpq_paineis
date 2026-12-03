@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel RRA CNPq: Considerações Finais dos CAs (Q117)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { font-size: 18px; }
+    body { font-family: 'Inter', sans-serif; }
+    .tab-active {
+      border-bottom: 3px solid #14b8a6;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-teal-950 to-emerald-950 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-teal-500/30 text-teal-200 border border-teal-400/30 uppercase tracking-wide">
+              CNPq • Consulta RRA 2027–2029
+            </span>
+            <span class="text-xs text-slate-300">• Pergunta Q117 (Coluna 138 — Observações Adicionais)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Considerações Finais dos CAs (Q117)
+          </h1>
+          <p class="text-sm text-slate-300 mt-1 max-w-3xl">
+            Agrupamento temático das observações adicionais enviadas pelos Comitês de Assessoramento: ajustes de planilha/Lattes, pesos RRA, autonomia, equidade e pareceres ad-hoc.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="window.print()" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium border border-white/20 transition-all shadow-sm">
+            Imprimir / PDF
+          </button>
+          <button onclick="setTab('temas')" class="inline-flex items-center px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold shadow-md transition-all">
+            Ver por Tema (36 Substantivas)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex space-x-8 mt-5 border-t border-slate-700/60 pt-3 overflow-x-auto">
+        <button id="tabBtn-visao" onclick="setTab('visao')" class="tab-active py-2 px-1 text-sm whitespace-nowrap transition-all">
+          Visão Geral & Síntese
+        </button>
+        <button id="tabBtn-temas" onclick="setTab('temas')" class="py-2 px-1 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all">
+          Agrupamento por Tema (36 CAs)
+        </button>
+        <button id="tabBtn-tabela" onclick="setTab('tabela')" class="py-2 px-1 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all">
+          Quadro Completo (58 CAs)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-slate-700"></div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Consultados</span>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">58</span>
+          <span class="text-sm font-semibold text-slate-500">CAs / Programas</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">41 preencheram a Q117 (17 em branco).</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-teal-600"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Observações Substantivas</span>
+          <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 text-xs font-bold border border-teal-200">62.1%</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">36</span>
+          <span class="text-sm font-semibold text-slate-500">CAs / Programas</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">Trazem pedidos técnicos, ressalvas de pesos, autonomia ou equidade.</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-slate-400"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Protocolares / Sem Obs.</span>
+          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">22</span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">5</span>
+          <span class="text-sm font-semibold text-slate-500">protocolares</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">Ex.: "Sem observações adicionais" + 17 células em branco.</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-600"></div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Eixo Mais Citado</span>
+        <div class="mt-3 flex items-baseline gap-2">
+          <span class="text-3xl font-extrabold text-slate-900">15</span>
+          <span class="text-sm font-semibold text-slate-500">menções</span>
+        </div>
+        <p class="mt-2 text-xs text-slate-700 font-semibold">Pesos & Estrutura RRA</p>
+      </div>
+    </section>
+
+    <!-- TAB 1: VISÃO GERAL -->
+    <div id="view-visao" class="space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 mb-1">Perfil das Respostas (Q117)</h2>
+            <p class="text-xs text-slate-500 mb-4">Substantivas vs. Protocolares vs. Em branco.</p>
+            <div class="relative h-56">
+              <canvas id="chartStatus"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 mb-1">Participação por CG</h2>
+            <p class="text-xs text-slate-500 mb-4">Distribuição das observações nas 5 Coordenações.</p>
+            <div class="relative h-56">
+              <canvas id="chartCG"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 mb-1">Eixos Temáticos na Q117</h2>
+            <p class="text-xs text-slate-500 mb-4">Frequência de temas nas 36 respostas substantivas.</p>
+            <div class="relative h-64">
+              <canvas id="chartThemes"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Síntese Executiva Agrupada -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-100 border-b border-slate-200 px-6 py-4">
+          <h2 class="text-lg font-bold text-slate-900">Síntese Agrupada das Considerações Finais (Q117)</h2>
+        </div>
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-600 leading-relaxed">
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-slate-900 block mb-1">1. Planilha, Indicadores & Lattes</strong>
+            Pedidos de campo de indexação (JCR/Scopus/SciELO) no <strong>CA-SN</strong>, versão do Qualis 2021–2024 (<strong>CA-EP</strong>), distinção entre patente depositada/concedida (<strong>CA-AG</strong>), correção de duplicidades (<strong>CA-SA</strong>), campo opcional de gênero no Lattes (<strong>CA-QU</strong>) e opção "não se aplica" para DT (<strong>CA-EL</strong>).
+          </div>
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-slate-900 block mb-1">2. Pesos & Estrutura do RRA</strong>
+            Críticas ao piso mínimo de 10% por critério no formulário (<strong>CA-MD</strong> e <strong>CA-AE/Contabilidade</strong> queriam 3%–5%), realocação de itens entre 1A/1B/3A e 3C (<strong>CA-MM</strong>), 3 campos separados na Súmula Curricular (<strong>CA-BF</strong>) e inclusão de PQ-Sr (<strong>CA-AQ</strong>).
+          </div>
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-slate-900 block mb-1">3. Autonomia dos CAs & Anexo I</strong>
+            Reivindicação de autonomia e flexibilidade contra padronização excessiva (<strong>CA-FR, CA-CS, CA-EE</strong>) e pedido de prazo para simulações e debate com a comunidade antes de fechar o novo Anexo I (<strong>CA-EC, CA-EN, CA-DC</strong>).
+          </div>
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <strong class="text-slate-900 block mb-1">4. Equidade & Pareceres Ad-Hoc</strong>
+            Proposta de reserva regional de 30% (<strong>CA-VT</strong>), protocolo equitativo sem dupla contagem (<strong>CA-LL</strong>), preocupação com qualidade dos pareceres ad-hoc (<strong>CA-MA</strong>) e roteiro de orientação para a súmula qualitativa DORA (<strong>CA-AE/Economia</strong>).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: AGRUPAMENTO POR TEMA -->
+    <div id="view-temas" class="space-y-6 hidden">
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col lg:flex-row gap-4 justify-between items-center">
+        <input type="text" id="searchTemas" oninput="renderTemaCards()" placeholder="Buscar nas considerações finais (ex: Qualis, 10%, autonomia, ad-hoc)..." class="w-full lg:w-96 px-4 py-2 border border-slate-300 rounded-lg text-xs outline-none focus:ring-2 focus:ring-teal-500">
+        <div class="flex flex-wrap gap-3 w-full lg:w-auto">
+          <select id="filterCGTemas" onchange="renderTemaCards()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Todas as CGs</option>
+            <option value="CGCHS">CGCHS</option>
+            <option value="CGCAM">CGCAM</option>
+            <option value="CGETE">CGETE</option>
+            <option value="CGCEX">CGCEX</option>
+            <option value="CGSAB">CGSAB</option>
+          </select>
+          <select id="filterTemaSelect" onchange="renderTemaCards()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Todos os Eixos Temáticos</option>
+            <option value="Planilha, Indicadores & Lattes">Planilha, Indicadores & Lattes</option><option value="Pesos & Estrutura RRA">Pesos & Estrutura RRA</option><option value="Autonomia dos CAs & Anexo I">Autonomia dos CAs & Anexo I</option><option value="Equidade & Ações Afirmativas">Equidade & Ações Afirmativas</option><option value="Pareceres Ad-Hoc & Qualitativo">Pareceres Ad-Hoc & Qualitativo</option><option value="Outras Considerações">Outras Considerações</option>
+          </select>
+        </div>
+      </div>
+      <div id="cardsTemas" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+
+    <!-- TAB 3: QUADRO COMPLETO -->
+    <div id="view-tabela" class="space-y-6 hidden">
+      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col lg:flex-row gap-4 justify-between items-center">
+        <input type="text" id="searchAll" oninput="renderTable()" placeholder="Buscar por CA, Programa, Responsável ou texto..." class="w-full lg:w-80 px-4 py-2 border border-slate-300 rounded-lg text-xs outline-none focus:ring-2 focus:ring-teal-500">
+        <div class="flex flex-wrap gap-3">
+          <select id="filterCGAll" onchange="renderTable()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Todas as CGs</option>
+            <option value="CGCHS">CGCHS</option>
+            <option value="CGCAM">CGCAM</option>
+            <option value="CGETE">CGETE</option>
+            <option value="CGCEX">CGCEX</option>
+            <option value="CGSAB">CGSAB</option>
+          </select>
+          <select id="filterStatusAll" onchange="renderTable()" class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            <option value="">Todos os Status (58)</option>
+            <option value="Substantiva">Substantiva (36)</option>
+            <option value="Protocolar">Protocolar (5)</option>
+            <option value="Em branco">Em branco (17)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-xs text-slate-500 flex justify-between">
+          <span>Exibindo <strong id="tableCount">58</strong> de <strong>58</strong> registros</span>
+          <span>Clique em qualquer linha para ver a íntegra</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-[11px]">
+                <th class="py-3 px-4 w-12 text-center">ID</th>
+                <th class="py-3 px-4 w-20">CG</th>
+                <th class="py-3 px-4 w-56">CA</th>
+                <th class="py-3 px-4">Programas</th>
+                <th class="py-3 px-4 w-28 text-center">Status</th>
+                <th class="py-3 px-4 w-64">Eixos Temáticos</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden" onclick="if(event.target.id==='detailModal') closeModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="mCG" class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-500/30 text-teal-200 uppercase"></span>
+          <h3 id="mTitle" class="text-lg font-extrabold mt-1"></h3>
+          <p id="mProgs" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700">
+        <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <span class="font-bold text-slate-900">Status:</span>
+          <span id="mStatus" class="px-2.5 py-0.5 rounded-full font-bold"></span>
+          <div id="mThemes" class="flex flex-wrap gap-1 ml-auto"></div>
+        </div>
+        <div class="bg-teal-50/40 p-4 rounded-xl border border-teal-200">
+          <h4 class="font-bold text-teal-950 uppercase text-[11px] mb-2">Considerações Finais (Q117 / Coluna 138)</h4>
+          <p id="mQ117" class="whitespace-pre-line leading-relaxed text-slate-800"></p>
+        </div>
+        <div class="text-[11px] text-slate-400 flex justify-between pt-2 border-t border-slate-200">
+          <span>Responsável: <strong id="mResp" class="text-slate-600"></strong></span>
+          <span>Linha: <span id="mRow"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10 text-center text-xs text-slate-500">
+    CNPq • Quadro de Avaliação Responsável da Pesquisa (RRA) - Bolsas Produtividade 2027–2029 (Q117).
+  </footer>
+
+  <script>
+    const records = [{"row": 2, "id": 7, "cg": "CGCHS", "ca": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "ca_code": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "ca_name_only": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "programas": "PROGRAMA BASICO DE LINGUISTICA", "responsavel": "Mariangela Rios de Oliveira", "q117": "O Programa Básico de Linguística propõe um protocolo explícito e uniforme de avaliação equitativa, complementar à análise da trajetória no Critério 3C. (1) O formulário poderá receber, de modo facultativo e confidencial, informações sobre circunstâncias que afetem oportunidades de pesquisa, orientação, mobilidade, tempo disponível e acesso à infraestrutura, tais como maternidade, adoção, responsabilidades de cuidado, deficiência, afastamentos, condições de vínculo e desigualdades regionais ou institucionais. A comprovação será solicitada apenas quando necessária e nos limites da regulamentação aplicável. (2) Ao avaliar os critérios 2, 3A e 3B, os pareceristas deverão usar uma rubrica qualitativa comum e interpretar cada contribuição segundo a qualidade demonstrada e as oportunidades efetivamente disponíveis, sem presumir produção, internacionalização, financiamento ou volume de orientações equivalentes em contextos desiguais. (3) Cada parecer deverá registrar, de modo sucinto e sem divulgar dados sensíveis, como o contexto relevante foi considerado; avaliações divergentes deverão ser discutidas colegiadamente. (4) Após a avaliação do mérito, os critérios de ações afirmativas e eventual preferência em situações de empate serão aplicados exatamente como previstos nas normas e regras públicas da chamada e da área. O PB não propõe bônus numérico automático adicional nem dupla consideração da mesma circunstância. Recomenda-se revisar periodicamente os resultados distributivos dessa sistemática, respeitando a proteção de dados pessoais.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA", "Equidade & Ações Afirmativas", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 3, "id": 8, "cg": "CGCHS", "ca": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_code": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_name_only": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "programas": "PROGRAMA BASICO DE ARTES", "responsavel": "VERA BEATRIZ CORDEIRO SIQUEIRA", "q117": "O Comitê Assessor de Artes hierarquiza as propostas pela atribuição de notas e estabelecimento de prioridades dentro de cada uma de suas subáreas. As prioridades são expressas por meio da combinação de letras e números que identificam a subárea (D = Artes Cênicas; V = Artes Visuais; U = Música) e a posição da proposta no conjunto recebido por esta subárea.", "status": "Substantiva", "themes": ["Autonomia dos CAs & Anexo I", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 4, "id": 9, "cg": "CGCAM", "ca": "CA-BO - Comitê de Assessoramento de Botânica", "ca_code": "CA-BO - Comitê de Assessoramento de Botânica", "ca_name_only": "CA-BO - Comitê de Assessoramento de Botânica", "programas": "PROGRAMA BASICO DE BOTANICA", "responsavel": "Luis Fernando Pascholati Gusmão", "q117": "O CA irá considerar a produção acadêmico-científica do último decênio para todos os níveis de bolsa. Reforçamos que o CA-BO entende que o parâmetro mais apropriado para a avaliação da produção científica é o que envolve os quartis calculados pelo Scimago (https://www.scimagojr.com/journalrank.php?area=1100&min=0&min_type=cd)", "status": "Substantiva", "themes": ["Outras Considerações"]}, {"row": 5, "id": 11, "cg": "CGCAM", "ca": "CA-ZT - Comitê de Assessoramento de Zootecnia", "ca_code": "CA-ZT - Comitê de Assessoramento de Zootecnia", "ca_name_only": "CA-ZT - Comitê de Assessoramento de Zootecnia", "programas": "PROGRAMA BASICO DE ZOOTECNIA", "responsavel": "Juliana Silva de Oliveira e Edenio Detmann", "q117": "Sugiro a consulta ao documento proposto pelo CA-ZT, uma vez que lá temos a oportunidade de explicar com clareza e objetividade os critérios estabelecidos com os seus respectivos pesos de avaliação.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA", "Autonomia dos CAs & Anexo I"]}, {"row": 6, "id": 12, "cg": "CGSAB", "ca": "CA-MP - Comitê de Assessoramento de Microbiologia e Parasitologia", "ca_code": "CA-MP - Comitê de Assessoramento de Microbiologia e Parasitologia", "ca_name_only": "CA-MP - Comitê de Assessoramento de Microbiologia e Parasitologia", "programas": "PROGRAMA BASICO DE MICROBIOLOGIA; PROGRAMA BASICO DE PARASITOLOGIA", "responsavel": "Antonio Carlos Rosário Vallinoto", "q117": "", "status": "Em branco", "themes": []}, {"row": 7, "id": 13, "cg": "CGCAM", "ca": "CA-AL - Comitê de Assessoramento de Ciência e Tecnologia de Alimentos", "ca_code": "CA-AL - Comitê de Assessoramento de Ciência e Tecnologia de Alimentos", "ca_name_only": "CA-AL - Comitê de Assessoramento de Ciência e Tecnologia de Alimentos", "programas": "PROGRAMA BASICO DE CIENCIA E TECNOLOGIA DE ALIMENTOS", "responsavel": "Sueli Rodrigues", "q117": "As respostas encaminhadas foram discutidas com o CA e refletem o entendimento do CA-AL sobre o que deve ser mais valorizado para a concessão de bolsa de produtividade em pesquisa.", "status": "Substantiva", "themes": ["Outras Considerações"]}, {"row": 8, "id": 14, "cg": "CGETE", "ca": "CA-EP - Comitê de Assessoramento de Engenharias de Produção e Transportes", "ca_code": "CA-EP - Comitê de Assessoramento de Engenharias de Produção e Transportes", "ca_name_only": "CA-EP - Comitê de Assessoramento de Engenharias de Produção e Transportes", "programas": "PROGRAMA BASICO DE ENGENHARIA DE PRODUCAO; PROGRAMA BASICO DE ENGENHARIA DE TRANSPORTES", "responsavel": "Lucila Maria de Souza Campos", "q117": "O CA-EP solicita a identificação de qual versão do Qualis estará sendo usada e disponibilizada na Planilha. Sugere-se que seja a versão 2021-2024.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes"]}, {"row": 9, "id": 15, "cg": "CGSAB", "ca": "CA-MF - Comitê de Assessoramento de Morfologia", "ca_code": "CA-MF - Comitê de Assessoramento de Morfologia", "ca_name_only": "CA-MF - Comitê de Assessoramento de Morfologia", "programas": "PROGRAMA BASICO DE MORFOLOGIA", "responsavel": "Patricia Gama", "q117": "Os critérios relacionados aos períodos de licenças à maternidade, adoção, e paternidade serão adotados utilizando as indicações do CNPq. Também avaliaremos proposições de bonificação e/ou reserva de vagas para PPIs e/ou PCDs adotadas pelo CNPq.", "status": "Substantiva", "themes": ["Equidade & Ações Afirmativas"]}, {"row": 10, "id": 16, "cg": "CGSAB", "ca": "CA-MD - Comitê de Assessoramento de Medicina", "ca_code": "CA-MD - Comitê de Assessoramento de Medicina", "ca_name_only": "CA-MD - Comitê de Assessoramento de Medicina", "programas": "PROGRAMA BASICO DE MEDICINA", "responsavel": "Ana Cristina Simões e Silva", "q117": "Considerando que o formulário só permite percentual mínimo de 10% para cada critério da avaliação, não conseguimos colocar percentual de 5% para os critérios 3B e 3C e nem aumentar o critério 2 (projeto) para 20%. Para adequar ao formulário, aumentamos os critérios 1A e 1B para 30% cada um (avaliação quantitativa correspondendo a 60% da avaliação), mantivemos o critério 2 em 10%, reduzimos o critério 3A para 10% e mantivemos os critérios 3B e 3C como 10% cada um (avaliação qualitativa correspondendo a 40%). A proposta que o CA-MD discutiu e considerou mais adequada para o formulário seria a seguinte: 1A - 30%, IB - 30%, 2 - 20%, 3A - 10%, 3B - 5%, 3C -5%. \n\nPreenchemos os dados referentes à avaliação de Bolsas DT para avançar no preenchimento do formulário. No entanto, como o CA-MD não avalia as Bolsas DT não propusemos nenhuma mudança nos percentuais dos critérios.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA", "Equidade & Ações Afirmativas", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 11, "id": 17, "cg": "CGCHS", "ca": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "ca_code": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "ca_name_only": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "programas": "PROGRAMA BASICO DE PSICOLOGIA", "responsavel": "Marco Aurélio Máximo Prado", "q117": "", "status": "Em branco", "themes": []}, {"row": 12, "id": 18, "cg": "CGCAM", "ca": "CA-EA - Comitê de Assessoramento de Engenharia Agrícola", "ca_code": "CA-EA - Comitê de Assessoramento de Engenharia Agrícola", "ca_name_only": "CA-EA - Comitê de Assessoramento de Engenharia Agrícola", "programas": "PROGRAMA BASICO DE ENGENHARIA AGRICOLA", "responsavel": "Rouverson Pereira da Silva", "q117": "", "status": "Em branco", "themes": []}, {"row": 13, "id": 19, "cg": "CGCAM", "ca": "CA-AQ - Comitê de Assessoramento de Aquicultura e Recursos Pesqueiros", "ca_code": "CA-AQ - Comitê de Assessoramento de Aquicultura e Recursos Pesqueiros", "ca_name_only": "CA-AQ - Comitê de Assessoramento de Aquicultura e Recursos Pesqueiros", "programas": "PROGRAMA BASICO DE AQUICULTURA", "responsavel": "Rodrigo Yudi Fujimoto", "q117": "Acrescentar as sugestões efetuadas no PQ/DT para PQ-Sr. No preenchimento do formulario, não foi contemplado a descrição do PQ-Sr. O CA-AQ reforça a importância de clareza no formulário  de preenchimento da proposta (não somente no edital), em especial quanto a inclusão de anexos, a fim de evitar viéses na avaliação.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA"]}, {"row": 14, "id": 20, "cg": "CGCHS", "ca": "CA-FI - Comitê de Assessoramento de Filosofia e Teologia", "ca_code": "CA-FI - Comitê de Assessoramento de Filosofia e Teologia", "ca_name_only": "CA-FI - Comitê de Assessoramento de Filosofia e Teologia", "programas": "PROGRAMA BASICO DE FILOSOFIA; PROGRAMA BASICO DE TEOLOGIA", "responsavel": "Guido Imaguire", "q117": "", "status": "Em branco", "themes": []}, {"row": 15, "id": 21, "cg": "CGSAB", "ca": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_code": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_name_only": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "programas": "PROGRAMA BASICO DE EDUCACAO FISICA", "responsavel": "Herbert Gustavo Simoes", "q117": "Para a Educação Física, propomos que os candidatos identifiquem sua principal subárea de atuação, de modo a permitir a aplicação dos critérios de correção acordados pelo CA-MS.\n\nEspecificamente, propomos a aplicação de um fator de correção de 1,2 à pontuação obtida no Critério 1A (Indicadores de Produção e Projetos) pelos candidatos das subáreas Sociocultural e/ou Pedagógica da Educação Física, visando contemplar as particularidades da produção científica dessas subáreas.\n\nAdicionalmente, propomos reservar 5% do total de bolsas PQ disponíveis no nível C para candidatos dessas subáreas, respeitados os requisitos mínimos de elegibilidade e os critérios de classificação estabelecidos pelo CA-MS.\n\nPara viabilizar essas medidas, sugerimos incluir na súmula curricular uma breve autodeclaração sobre a principal área de atuação do candidato. Idealmente, no momento da submissão da proposta, o próprio sistema permitiria assinalar uma das duas opções: (1) \"Sociocultural e/ou Pedagógica (Ciências Humanas e Sociais)\" ou (2) \"Biodinâmica, Saúde e Desempenho (Ciências Biológicas e da Saúde)\".\n\nEssa identificação facilitaria o trabalho do CA-MS, daria maior transparência ao processo e reduziria possíveis questionamentos posteriores sobre o enquadramento dos candidatos.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Pesos & Estrutura RRA", "Autonomia dos CAs & Anexo I", "Equidade & Ações Afirmativas"]}, {"row": 16, "id": 23, "cg": "CGCHS", "ca": "CA-SA - Comitê de Assessoramento de Arquitetura e Urbanismo, Demografia, Geografia Humana e Regional, Geografia Física, Planejamento Urbano e Turismo", "ca_code": "CA-SA - Comitê de Assessoramento de Arquitetura e Urbanismo, Demografia, Geografia Humana e Regional, Geografia Física, Planejamento Urbano e Turismo", "ca_name_only": "CA-SA - Comitê de Assessoramento de Arquitetura e Urbanismo, Demografia, Geografia Humana e Regional, Geografia Física, Planejamento Urbano e Turismo", "programas": "PROGRAMA BASICO DE ARQUITETURA E URBANISMO; PROGRAMA BASICO DE DEMOGRAFIA; PROGRAMA BASICO DE GEOGRAFIA FÍSICA; PROGRAMA BASICO DE GEOGRAFIA HUMANA E REGIONAL; PROGRAMA BASICO DE PLANEJAMENTO URBANO E REGIONAL; PROGRAMA BASICO DE TURISMO", "responsavel": "SILVIO CARLOS RODRIGUES", "q117": "Para item 1A é necessário que seja feita uma melhor seleção da  produção, pois nas tabelas atuais ocorre duplicidade de alguns produtos, em especial artigos publicados em periódicos.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes"]}, {"row": 17, "id": 24, "cg": "CGETE", "ca": "CA-EE - Comitê de Assessoramento de Engenharias Elétrica e Biomédica", "ca_code": "CA-EE - Comitê de Assessoramento de Engenharias Elétrica e Biomédica", "ca_name_only": "CA-EE - Comitê de Assessoramento de Engenharias Elétrica e Biomédica", "programas": "PROGRAMA BASICO DE ENGENHARIA BIOMEDICA; PROGRAMA BASICO DE ENGENHARIA ELETRICA", "responsavel": "JOSE ANTENOR POMILIO", "q117": "Consideramos importante que o CA possa trabalhar com uma planilha própria, que se adeque aos termos e condições do futuro Anexo I, cujos resultados serão ajustados, respeitando o ordenamento obtido, para serem inseridos na planilha geral, conforme o quadro apresentado no início deste for", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Autonomia dos CAs & Anexo I"]}, {"row": 18, "id": 25, "cg": "CGETE", "ca": "CA-EQ - Comitê de Assessoramento de Engenharia Química", "ca_code": "CA-EQ - Comitê de Assessoramento de Engenharia Química", "ca_name_only": "CA-EQ - Comitê de Assessoramento de Engenharia Química", "programas": "PROGRAMA BASICO DE ENGENHARIA QUIMICA", "responsavel": "Débora de Oliveira", "q117": "Sugestões de inclusão:\nQuestão 5: ART_ULTIMO_AUTOR - incluir PENULTIMO\nQuestão 5: PRODUCOES_EDUC_POP_CT\n\nQuestão 6: MEMBRO_EQUIPE_PROJ_DESENV, MEMBRO_EQUIPE_PROJ_EXTENSAO, MEMBRO_EQUIPE_PROJ_PESQ, PARTICIP_PROJETOS_PESQUISA", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes"]}, {"row": 19, "id": 26, "cg": "CGCEX", "ca": "CA-ME - Comitê de Assessoramento de Microeletrônica", "ca_code": "CA-ME - Comitê de Assessoramento de Microeletrônica", "ca_name_only": "CA-ME - Comitê de Assessoramento de Microeletrônica", "programas": "PROGRAMA BÁSICO DE MICROELETRÔNICA", "responsavel": "Raimundo Carlos Silvério Freire", "q117": "", "status": "Em branco", "themes": []}, {"row": 20, "id": 27, "cg": "CGCAM", "ca": "CA-AG - Comitê de Assessoramento de Agronomia", "ca_code": "CA-AG - Comitê de Assessoramento de Agronomia", "ca_name_only": "CA-AG - Comitê de Assessoramento de Agronomia", "programas": "PROGRAMA BASICO DE AGRONOMIA", "responsavel": "Mirian Cristina Gomes Costa", "q117": "Para o critério 1A na parte de produção, solicitamos que a área técnica viabilize como distinguir patente depositada de patente concedida. Para o critério 1A na parte de projetos, solicitamos que a área técnica viabilize como extrair somente os projetos de pesquisa que receberam financiamento.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Pesos & Estrutura RRA"]}, {"row": 21, "id": 28, "cg": "CGCEX", "ca": "CA-MA - Comitê de Assessoramento de Matemática e Estatística", "ca_code": "CA-MA - Comitê de Assessoramento de Matemática e Estatística", "ca_name_only": "CA-MA - Comitê de Assessoramento de Matemática e Estatística", "programas": "PROGRAMA BASICO DE MATEMATICA; PROGRAMA BASICO DE PROBABILIDADE E ESTATISTICA", "responsavel": "Jorge Vitório Bacellar dos Santos Pereira", "q117": "O CA-MA tem grande preocupação com a qualidade suboptimal dos pareceres ad-hoc. Hoje, os pareceres têm utilidade limitada para o CA-MA. Entendemos necessárias ações educativas para melhorar a qualidade dos pareceres, e talvez a reformulação do sistema de avaliação ad-hoc, para que isto possa subsidiar de fato as decisões do CA-MA. O CA-MA frente ao problema, aventou algumas possíveis soluções sem chegar a um veredito final. De qualquer forma, compartilhamos aqui duas delas.\n\n A primeira é convidar um conjunto de pesquisadores, a ser determinado pelos CAs, para contribuir com a elaboração de vários pareceres para a chamada corrente. Sugerimos não manter a escala de 2 ou 3 processos por pesquisador, mas sim aumentar de forma considerável o número de processos para esses pesquisadores selecionados, que funcionariam como uma espécie de parecerista convidado para a chamada e receberiam remuneração condizente com a importância e dificuldade da atividade. As propostas seriam divididas em subáreas de conhecimento e avaliadas por um ou dois especialistas dessas áreas, incluídos os membros do CA-MA e os pareceristas convidados. \n\nOutra preocupação é o uso indiscriminado de IA. Temos cada vez mais pareceres que parecem gerados por IA e acreditamos que trata-se de um fenômeno irreversível. Uma possibilidade para aumentar a participação dos pareceristas ad-hoc, minimizando o uso das IAs, seria fazer que uma parte substancial do parecer seja feita através de questões de múltipla escolha. Teria ainda a vantagem de tornar pareceres distintos facilmente comparáveis. É claro, que trata-se de tarefa não trivial a elaboração de tais questionários. Estes deveriam ser específicos de cada CA. O CA-MA desde já coloca-se à disposição para fazer tal tarefa.", "status": "Substantiva", "themes": ["Autonomia dos CAs & Anexo I", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 22, "id": 29, "cg": "CGCEX", "ca": "CA-FA - Comitê de Assessoramento de Física e Astronomia", "ca_code": "CA-FA - Comitê de Assessoramento de Física e Astronomia", "ca_name_only": "CA-FA - Comitê de Assessoramento de Física e Astronomia", "programas": "PROGRAMA BASICO DE ASTRONOMIA; PROGRAMA BASICO DE FISICA", "responsavel": "Solange Binotto Fagan", "q117": "Em votação realizada pelos membros do CA, o grupo se dividiu quanto ao estabelecimento do tempo mínimo de doutorado para a Chamada de Bolsas de Produtividade: 2 ou 5 anos. Contudo, houve unanimidade quanto ao fato de que ambos os prazos são extremos e que o período ideal seria de 3 anos, o que favoreceria a maturidade e a independência acadêmica do pesquisador.", "status": "Substantiva", "themes": ["Pareceres Ad-Hoc & Qualitativo"]}, {"row": 23, "id": 30, "cg": "CGCHS", "ca": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "ca_code": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "ca_name_only": "CA-LL - Comitê de Assessoramento de Letras e Linguística", "programas": "PROGRAMA BASICO DE LETRAS", "responsavel": "José Luís Jobim de Salles Fonseca", "q117": "Sem observações adicionais.", "status": "Protocolar", "themes": []}, {"row": 24, "id": 31, "cg": "CGCHS", "ca": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "ca_code": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "ca_name_only": "CA-PS - Comitê de Assessoramento de Psicologia e Serviço Social", "programas": "PROGRAMA BASICO DE SERVICO SOCIAL", "responsavel": "Reginaldo Ghiraldelli", "q117": "Não temos observações adicionais", "status": "Substantiva", "themes": ["Outras Considerações"]}, {"row": 25, "id": 32, "cg": "CGCHS", "ca": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_code": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_name_only": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "programas": "PROGRAMA BASICO DE ADMINISTRACAO", "responsavel": "Rosilene Marcon", "q117": "Em áreas com uma demanda de propostas siginificativas, consideramos  importante atribuir maior peso aos critérios quantitativos, uma vez que o grande volume de informações a serem analisadas aumenta o risco de equívocos e inconsistências nas avaliações de natureza qualitativa.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 26, "id": 33, "cg": "CGSAB", "ca": "CA-GE - Comitê de Assessoramento de Genética", "ca_code": "CA-GE - Comitê de Assessoramento de Genética", "ca_name_only": "CA-GE - Comitê de Assessoramento de Genética", "programas": "PROGRAMA BASICO DE GENETICA", "responsavel": "Andrea Pedrosa Harand", "q117": "", "status": "Em branco", "themes": []}, {"row": 27, "id": 34, "cg": "CGCHS", "ca": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_code": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_name_only": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "programas": "PROGRAMA BASICO DE CIENCIA DA INFORMACAO; PROGRAMA BASICO DE MUSEOLOGIA", "responsavel": "Icleia Thiesen (UNIRIO) e Maria Claudia Cabrini Grácio (UNESP)", "q117": "O preenchimento do presente formulário seguiu decisões deliberadas anteriormente pelo CA-AC, contidas no documento intitulado Critérios de Julgamento: Artes, Ciência da Informação (e Museologia), Comunicação, datado de setembro de 2026.", "status": "Substantiva", "themes": ["Outras Considerações"]}, {"row": 28, "id": 36, "cg": "CGSAB", "ca": "CA-EF - Comitê de Assessoramento de Enfermagem", "ca_code": "CA-EF - Comitê de Assessoramento de Enfermagem", "ca_name_only": "CA-EF - Comitê de Assessoramento de Enfermagem", "programas": "PROGRAMA BASICO DE ENFERMAGEM", "responsavel": "Mônica Oliveira Batista Oriá", "q117": "", "status": "Em branco", "themes": []}, {"row": 29, "id": 37, "cg": "CGETE", "ca": "CA-EM - Comitê de Assessoramento de Engenharias Mecânica, Naval e Oceânica e Aeroespacial", "ca_code": "CA-EM - Comitê de Assessoramento de Engenharias Mecânica, Naval e Oceânica e Aeroespacial", "ca_name_only": "CA-EM - Comitê de Assessoramento de Engenharias Mecânica, Naval e Oceânica e Aeroespacial", "programas": "PROGRAMA BASICO DE ENGENHARIA AEROESPACIAL; PROGRAMA BASICO DE ENGENHARIA MECANICA; PROGRAMA BASICO DE ENGENHARIA NAVAL E OCEANICA", "responsavel": "Álisson Rocha Machado", "q117": "Na questão: Qual o entendimento do CA/Programa quanto ao tempo mínimo de Doutorado para a Chamada de Bolsas Produtividade? *\nO CA sugere 4 anos.", "status": "Substantiva", "themes": ["Pareceres Ad-Hoc & Qualitativo"]}, {"row": 30, "id": 38, "cg": "CGSAB", "ca": "CA-OD - Comitê de Assessoramento de Odontologia", "ca_code": "CA-OD - Comitê de Assessoramento de Odontologia", "ca_name_only": "CA-OD - Comitê de Assessoramento de Odontologia", "programas": "PROGRAMA BASICO DE ODONTOLOGIA", "responsavel": "Altair Antoninha Del Bel Cury", "q117": "", "status": "Em branco", "themes": []}, {"row": 31, "id": 39, "cg": "CGETE", "ca": "CA-DT - Desenvolvimento Tecnológico e Extensão Inovadora", "ca_code": "CA-DT - Desenvolvimento Tecnológico e Extensão Inovadora", "ca_name_only": "CA-DT - Desenvolvimento Tecnológico e Extensão Inovadora", "programas": "PROGRAMA TECNOLÓGICO DA SAÚDE; PROGRAMA TECNOLÓGICO DE ENERGIA; PROGRAMA TECNOLÓGICO DE MATERIAIS; PROGRAMA TECNOLÓGICO DE MEIO AMBIENTE; PROGRAMA TECNOLÓGICO DE BIOTECNOLOGIA; PROGRAMA TECNOLÓGICO DIGITAL; PROGRAMA TECNOLÓGICO SOCIAL E EDUCACIONAL; PROGRAMA TECNOLÓGICO DAS AGRÁRIAS; PROGRAMA TECNOLÓGICO DE PRODUÇÃO INDUSTRIAL E SERVIÇOS", "responsavel": "HERVE LOUIS GHISLAIN ROGEZ", "q117": "", "status": "Em branco", "themes": []}, {"row": 32, "id": 40, "cg": "CGSAB", "ca": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "ca_code": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "ca_name_only": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "programas": "PROGRAMA BASICO DE NUTRICAO", "responsavel": "Dirce Maria Lobo Marchioni", "q117": "", "status": "Em branco", "themes": []}, {"row": 33, "id": 41, "cg": "CGCHS", "ca": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_code": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "ca_name_only": "CA-AC - Comitê de Assessoramento de Artes, Ciência da Informação, Comunicação e Museologia", "programas": "PROGRAMA BASICO DE COMUNICACAO", "responsavel": "Raquel Recuero", "q117": "O presente formulário não contempla os critérios acordados pelo Ca-Comunicação com a área conforme instruções recebidas em abril de 2026. Particularmente, não há espaço para critérios como inserção internacional, atividade editorial e Contribuição institucional para a ciência e nem para os pesos acordados. Solicita-se ao CNPq que consulte o documento ja enviado pelo CA em e-mail dirigido ao COCHS e ao SEAOC em setembro de 2026.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA"]}, {"row": 34, "id": 42, "cg": "CGCAM", "ca": "CA-VT - Comitê de Assessoramento de Medicina Veterinária", "ca_code": "CA-VT - Comitê de Assessoramento de Medicina Veterinária", "ca_name_only": "CA-VT - Comitê de Assessoramento de Medicina Veterinária", "programas": "PROGRAMA BASICO DE MEDICINA VETERINARIA", "responsavel": "Livio Martins Costa Junior", "q117": "O CA-VT manifesta preocupação com a assimetria regional na distribuição das Bolsas de Produtividade e propõe que o CNPq avalie a instituição de uma reserva de 30% das bolsas concedidas em cada modalidade (PQ, PQ-Sr e DT) para pesquisadores vinculados a instituições sediadas nas regiões Norte, Nordeste e Centro-Oeste.\n\nA medida visa reduzir as desigualdades estruturais relacionadas ao acesso à infraestrutura de pesquisa, às redes de colaboração e à visibilidade científica, que afetam de maneira desproporcional os pesquisadores dessas regiões.\n\nSugere-se que a elegibilidade seja definida com base no vínculo institucional do proponente com uma instituição sediada em uma das regiões contempladas. As bolsas eventualmente não preenchidas por insuficiência de candidatos elegíveis deverão ser revertidas à ampla concorrência, de modo a assegurar o aproveitamento integral das bolsas disponíveis.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA", "Equidade & Ações Afirmativas"]}, {"row": 35, "id": 43, "cg": "CGCHS", "ca": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_code": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_name_only": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "programas": "PROGRAMA BASICO DE CIENCIAS CONTABEIS", "responsavel": "Jacqueline Veneroso Alves da Cunha", "q117": "Quanto aos pesos atribuídos aos fatores considerados na avaliação, o Programa Básico de Contabilidade sugere que os critérios 3A, 3B e 3C, tenham pesos de 3%, 3% e 4%, respectivamente, e não 10% conforme foi possível colocar, já que não foi permitido colocar um percentual menor que 10%. Isso vale para PQ e DT. Para PQ-Sr, os pesos seria de 5% para 3A, 3B e 3C.\nQuanto aos pesos atribuídos aos fatores considerados na avaliação (1A, 1B e 2), a sugestão do Programa Básico de Contabilidade é critério 1A, 35% para PQ-Sr, PQ e DT; critério 1B, 40% para PQ-Sr, PQ e DT; critério 2, 10% para PQ-Sr e 15% para PQ e DT.\n\nOutra observação: nos projetos de pesquisa financiados, considerar apenas coordenação de projetos de pesquisa financiados por agências de fomento.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA"]}, {"row": 36, "id": 44, "cg": "CGCAM", "ca": "CA-CA - Comitê de Assessoramento de Engenharia e Ciências Ambientais", "ca_code": "CA-CA - Comitê de Assessoramento de Engenharia e Ciências Ambientais", "ca_name_only": "CA-CA - Comitê de Assessoramento de Engenharia e Ciências Ambientais", "programas": "PROGRAMA BASICO DE CIÊNCIAS AMBIENTAIS", "responsavel": "Adilson Pinheiro", "q117": "", "status": "Em branco", "themes": []}, {"row": 37, "id": 45, "cg": "CGSAB", "ca": "CA-FR - Comitê de Assessoramento de Farmácia", "ca_code": "CA-FR - Comitê de Assessoramento de Farmácia", "ca_name_only": "CA-FR - Comitê de Assessoramento de Farmácia", "programas": "PROGRAMA BASICO DE FARMACIA", "responsavel": "LUCINDO JOSE QUINTANS JUNIOR", "q117": "O CA-FR manifesta sua discordância em relação ao modelo adotado pelo CNPq, por considerar que a excessiva padronização dos instrumentos de avaliação restringiu a autonomia técnico-científica do Comitê, limitando sua capacidade de realizar análises qualitativas e contemplar as especificidades das diferentes subáreas das Ciências Farmacêuticas. O Comitê considera inadequada a implementação de mudanças dessa natureza sem sua efetiva participação e recomenda que futuras reformulações sejam construídas de forma colegiada, transparente e participativa, valorizando a experiência e as atribuições institucionais dos Comitês de Assessoramento.", "status": "Substantiva", "themes": ["Autonomia dos CAs & Anexo I", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 38, "id": 46, "cg": "CGSAB", "ca": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_code": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_name_only": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "programas": "PROGRAMA BASICO DE FISIOTERAPIA E TERAPIA OCUPACIONAL", "responsavel": "ARMELE DE FATIMA DORNELAS DE ANDRADE", "q117": "A análise de todos os critérios levará em consideração a priorização de proponentes que tenham formação e atuação especificas nas áreas de Fisioterapia ou Terapia Ocupacional.", "status": "Substantiva", "themes": ["Outras Considerações"]}, {"row": 39, "id": 47, "cg": "CGCAM", "ca": "CA-OC - Comitê de Assessoramento de Oceanografia", "ca_code": "CA-OC - Comitê de Assessoramento de Oceanografia", "ca_name_only": "CA-OC - Comitê de Assessoramento de Oceanografia", "programas": "PROGRAMA BASICO DE OCEANOGRAFIA, RECURSOS PESQUEIROS MARINHOS E ENGENHARIA DE PESCA", "responsavel": "Joel Christopher Creed", "q117": "", "status": "Em branco", "themes": []}, {"row": 40, "id": 48, "cg": "CGETE", "ca": "CA-EC - Comitê de Assessoramento de Engenharia Civil", "ca_code": "CA-EC - Comitê de Assessoramento de Engenharia Civil", "ca_name_only": "CA-EC - Comitê de Assessoramento de Engenharia Civil", "programas": "PROGRAMA BASICO DE ENGENHARIA CIVIL", "responsavel": "Alexandre Abrahão Cury", "q117": "O CA-EC solicita que seja dado tempo para que os critérios mínimos e de bonificação sejam reavaliados antes da divulgação do novo Anexo I.", "status": "Substantiva", "themes": ["Autonomia dos CAs & Anexo I", "Equidade & Ações Afirmativas"]}, {"row": 41, "id": 49, "cg": "CGCHS", "ca": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_code": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "ca_name_only": "CA-AE - Comitê de Assessoramento de Administração Contabilidade e Economia", "programas": "PROGRAMA BASICO DE ECONOMIA; PROGRAMA BASICO DE ECONOMIA DOMESTICA", "responsavel": "Flávia Lúcia Chein Feres", "q117": "O CA-Economia entende que seria importante uma orientação adicional/roteiro para o pesquisador elaborar a sua súmula, de forma que seja possível realizar a análise qualitativa a partir dos parâmetros que o DORA acredita serem relevantes.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 42, "id": 50, "cg": "CGETE", "ca": "CA-DI - Comitê de Assessoramento de Design", "ca_code": "CA-DI - Comitê de Assessoramento de Design", "ca_name_only": "CA-DI - Comitê de Assessoramento de Design", "programas": "PROGRAMA BASICO DE DESIGN", "responsavel": "Maria Lúcia Leite Ribeiro Okimoto", "q117": "", "status": "Em branco", "themes": []}, {"row": 43, "id": 51, "cg": "CGETE", "ca": "CA-EN - Comitê de Assessoramento de Engenharia Nuclear, Energia Renovável e Planejamento Energético", "ca_code": "CA-EN - Comitê de Assessoramento de Engenharia Nuclear, Energia Renovável e Planejamento Energético", "ca_name_only": "CA-EN - Comitê de Assessoramento de Engenharia Nuclear, Energia Renovável e Planejamento Energético", "programas": "PROGRAMA BASICO DE ENGENHARIA NUCLEAR; PROGRAMA BASICO DE ENGENHARIA DE ENERGIA", "responsavel": "CLAUBIA PEREIRA BEZERRA LIMA", "q117": "Faremos uma discussão e simulações considerando o universo de pesquisadore do nosso CA-EN, para avaliar o impacto de modificações no nosso atual ANEXO I, de forma a introduzir novos índices nas avaliações quantitativas e qualitativas, de forma gradual e responsável, sem prejudicar temáticas tecnológicas, de fronteira ou aplicadas.", "status": "Substantiva", "themes": ["Autonomia dos CAs & Anexo I", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 44, "id": 52, "cg": "CGCHS", "ca": "CA-DC - Comitê de Assessoramento de Divulgação Científica", "ca_code": "CA-DC - Comitê de Assessoramento de Divulgação Científica", "ca_name_only": "CA-DC - Comitê de Assessoramento de Divulgação Científica", "programas": "PROGRAMA TEMATICO DE DIVULGACAO CIENTIFICA", "responsavel": "Carla da Silva Almeida", "q117": "Ressalta-se a necessidade de uma discussão mais ampla no âmbito da comunidade de divulgação científica sobre os critérios a serem adotados antes de sua implementação. \nUma questão especialmente relevante no caso do CA-DC é como a aba de popularização da C&T do Currículo Lattes têm sido usada pela comunidade e como ela será utilizada para a extração dos critérios estabelecidos. Destaca-se o fato de pesquisadores da área de DC também atuarem em outras áreas do conhecimento e que essas outras atuações (que refletem em produções, formação de RH, entre outras ações) devem ser mantidas à parte para a avaliação dos critérios da bolsa PQ em DC.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Autonomia dos CAs & Anexo I"]}, {"row": 45, "id": 53, "cg": "CGSAB", "ca": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "ca_code": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "ca_name_only": "CA-SN - Comitê de Assessoramento de Saúde Coletiva e Nutrição", "programas": "PROGRAMA BASICO DE SAUDE COLETIVA", "responsavel": "Luciana Dias de Lima", "q117": "1. Campo de indexação na Planilha de Produção. É a solicitação prioritária do Comitê. Não existe, na versão atual, campo que identifique se o artigo está indexado em JCR, Scopus ou SciELO. Sem esse campo, a condição mínima proposta no Item 3 não é computável e a verificação depende de conferência manual, o que é inviável para o volume da demanda.\n2. Delimitação entre o campo 2.4 e o Critério 3C. Solicita-se que o texto final explicite a distinção entre os dois campos, conforme o ajuste proposto no Item 2, para evitar contagem dupla da trajetória.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Pesos & Estrutura RRA"]}, {"row": 46, "id": 54, "cg": "CGCAM", "ca": "CA-EL - Comitê de Assessoramento de Ecologia e Limnologia", "ca_code": "CA-EL - Comitê de Assessoramento de Ecologia e Limnologia", "ca_name_only": "CA-EL - Comitê de Assessoramento de Ecologia e Limnologia", "programas": "PROGRAMA BASICO DE ECOLOGIA E LIMNOLOGIA", "responsavel": "Leandro Juen", "q117": "O CA-EL avalia exclusivamente Bolsas de Produtividade em Pesquisa – PQ, não sendo aplicáveis à área as questões específicas de bolsas DT. Solicita-se que a plataforma permita indicar ‘não se aplica’ nesses campos. Solicita-se também a inclusão das opções de peso 5% e 45%, necessárias para registrar a distribuição aprovada pelo CA-EL. Os critérios qualitativos 3A, 3B e 3C serão avaliados pelo CA-EL com base na Súmula Curricular Narrativa e em evidências verificáveis, sem duplicação de pontuação do mesmo resultado ou impacto entre critérios.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Pesos & Estrutura RRA", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 47, "id": 55, "cg": "CGCHS", "ca": "CA-ED - Comitê de Assessoramento de Educação", "ca_code": "CA-ED - Comitê de Assessoramento de Educação", "ca_name_only": "CA-ED - Comitê de Assessoramento de Educação", "programas": "PROGRAMA BASICO DE EDUCACAO", "responsavel": "EURIZE CALDAS PESSANHA", "q117": "", "status": "Em branco", "themes": []}, {"row": 48, "id": 56, "cg": "CGSAB", "ca": "CA-IM - Comitê de Assessoramento de Imunologia", "ca_code": "CA-IM - Comitê de Assessoramento de Imunologia", "ca_name_only": "CA-IM - Comitê de Assessoramento de Imunologia", "programas": "PROGRAMA BASICO DE IMUNOLOGIA", "responsavel": "ANA PAULA JUNQUEIRA KIPNIS", "q117": "", "status": "Em branco", "themes": []}, {"row": 49, "id": 57, "cg": "CGSAB", "ca": "CA-BF - Comitê de Assessoramento de Biofísica, Bioquímica, Farmacologia, Fisiologia e Neurociências", "ca_code": "CA-BF - Comitê de Assessoramento de Biofísica, Bioquímica, Farmacologia, Fisiologia e Neurociências", "ca_name_only": "CA-BF - Comitê de Assessoramento de Biofísica, Bioquímica, Farmacologia, Fisiologia e Neurociências", "programas": "PROGRAMA BASICO DE BIOFISICA; PROGRAMA BASICO DE BIOQUIMICA; PROGRAMA BASICO DE FARMACOLOGIA; PROGRAMA BASICO DE FISIOLOGIA", "responsavel": "Eneida de Paula", "q117": "Sugerimos que a SC tenha 3 campos, um para cada critério (3A, 3B e 3C) propostos.\nSugerimos critérios mínimos quantitativos (de produção, formação de recursos humanos e consolidação na área), a exemplo dos critérios CA-BF adotados para o triênio 2024-2026, para evitar solicitações de pesquisadores ainda muito inexperientes e facilitar o processo decisório.", "status": "Substantiva", "themes": ["Outras Considerações"]}, {"row": 50, "id": 58, "cg": "CGCHS", "ca": "CA-HI - Comitê de Assessoramento de História", "ca_code": "CA-HI - Comitê de Assessoramento de História", "ca_name_only": "CA-HI - Comitê de Assessoramento de História", "programas": "PROGRAMA BASICO DE HISTORIA", "responsavel": "Gabriela Pellegrino Soares", "q117": "De acordo com a ordem acima.", "status": "Protocolar", "themes": []}, {"row": 51, "id": 59, "cg": "CGCAM", "ca": "CA-ZO - Comitê de Assessoramento de Zoologia", "ca_code": "CA-ZO - Comitê de Assessoramento de Zoologia", "ca_name_only": "CA-ZO - Comitê de Assessoramento de Zoologia", "programas": "PROGRAMA BASICO DE ZOOLOGIA E RECURSOS PESQUEIROS DE AGUAS INTERIORES", "responsavel": "Frederico Falcão Salles", "q117": "Sem observações adicionais.", "status": "Protocolar", "themes": []}, {"row": 52, "id": 60, "cg": "CGETE", "ca": "CA-MM - Comitê de Assessoramento de Engenharias de Minas, Metalurgia e Materiais", "ca_code": "CA-MM - Comitê de Assessoramento de Engenharias de Minas, Metalurgia e Materiais", "ca_name_only": "CA-MM - Comitê de Assessoramento de Engenharias de Minas, Metalurgia e Materiais", "programas": "PROGRAMA BASICO DE ENGENHARIA DE MATERIAIS E METALURGIA; PROGRAMA BASICO DE ENGENHARIA DE MINAS", "responsavel": "Ieda Maria Garcia dos Santos", "q117": "O CA MM entende que vários itens incluídos nos critérios 1A, 1B e 3A, deveriam estar no critério 3C, pois são referentes à trajetória do pesquisador, tais como coordenação de projetos, em especial projetos em rede, projetos de cooperação internacional e projetos estruturantes; participação em comitês assessores, organização de eventos, editoria de revistas, etc. Acreditamos que o item 1A e 3A deveria estar restrito às publicações e contribuições nas linhas de pesquisa às quais o pesquisador se dedica. Os critérios 1B e 3B poderiam ficar restritos à formação efetiva de recursos humanos, o que poderia incluir também estruturação de cursos de pós graduação, no critério 3B. O critério 3C poderia ter um percentual maior e refletir TODA a contribuição para a academia como um todo.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA"]}, {"row": 53, "id": 61, "cg": "CGCHS", "ca": "CA-CS - Comitê de Assessoramento de Antropologia, Arqueologia, Ciência Política, Direito, Relações Internacionais e Sociologia", "ca_code": "CA-CS - Comitê de Assessoramento de Antropologia, Arqueologia, Ciência Política, Direito, Relações Internacionais e Sociologia", "ca_name_only": "CA-CS - Comitê de Assessoramento de Antropologia, Arqueologia, Ciência Política, Direito, Relações Internacionais e Sociologia", "programas": "PROGRAMA BASICO DE ANTROPOLOGIA; PROGRAMA BASICO DE ARQUEOLOGIA; PROGRAMA BASICO DE CIENCIA POLITICA; PROGRAMA BASICO DE DIREITO; PROGRAMA BASICO DE SOCIOLOGIA", "responsavel": "Rosângela Lunardelli Cavallazzi", "q117": "O CA-CS em razão da diversidade de sua  composição reivindica a prerrogativa de estabelecer critérios específicos, segundo cada Programa Básico, conforme sua  trajetória de construção de seus indicadores e pesos, orientados pelos critérios gerais, mas captando especificidades, viabilizando uma melhor análise qualitativa. Nesta perspectiva, os indicadores sempre serão considerados no bojo da trajetória do pesquisador. O processo de avaliação pressupõe a incorporação da transversalidade da política de fomento no sentido da inclusão.", "status": "Substantiva", "themes": ["Pesos & Estrutura RRA", "Autonomia dos CAs & Anexo I", "Pareceres Ad-Hoc & Qualitativo"]}, {"row": 54, "id": 62, "cg": "CGCAM", "ca": "CA-RF - Comitê de Assessoramento de Recursos Florestais", "ca_code": "CA-RF - Comitê de Assessoramento de Recursos Florestais", "ca_name_only": "CA-RF - Comitê de Assessoramento de Recursos Florestais", "programas": "PROGRAMA BASICO DE RECURSOS FLORESTAIS E ENGENHARIA FLORESTAL", "responsavel": "Recursos Florestais", "q117": "", "status": "Em branco", "themes": []}, {"row": 55, "id": 63, "cg": "CGCEX", "ca": "CA-CC - Comitê de Assessoramento de Ciência da Computação", "ca_code": "CA-CC - Comitê de Assessoramento de Ciência da Computação", "ca_name_only": "CA-CC - Comitê de Assessoramento de Ciência da Computação", "programas": "PROGRAMA BASICO DE CIENCIA DA COMPUTACAO", "responsavel": "André Carlos Ponce de Leon Ferreirqa de Carvalho", "q117": "", "status": "Em branco", "themes": []}, {"row": 56, "id": 64, "cg": "CGSAB", "ca": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_code": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "ca_name_only": "CA-MS - Comitê de Assessoramento de Educação Física, Fonoaudiologia, Fisioterapia e Terapia Ocupacional", "programas": "PROGRAMA BASICO DE FONOAUDIOLOGIA", "responsavel": "Pedro de Lemos Menezes", "q117": "Sem observações.", "status": "Protocolar", "themes": []}, {"row": 57, "id": 65, "cg": "CGCEX", "ca": "CA-QU - Comitê de Assessoramento de Química", "ca_code": "CA-QU - Comitê de Assessoramento de Química", "ca_name_only": "CA-QU - Comitê de Assessoramento de Química", "programas": "PROGRAMA BASICO DE QUIMICA", "responsavel": "Dulce Helena Siqueira Silva", "q117": "O CA-QU sugere a inclusao de campo para declaracao de genero (opcional) no CV Lattes.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Equidade & Ações Afirmativas"]}, {"row": 58, "id": 66, "cg": "CGETE", "ca": "CA-BI - Comitê de Assessoramento de Biotecnologia", "ca_code": "CA-BI - Comitê de Assessoramento de Biotecnologia", "ca_name_only": "CA-BI - Comitê de Assessoramento de Biotecnologia", "programas": "PROGRAMA ESPECIAL DE BIOTECNOLOGIA E RECURSOS GENÉTICOS", "responsavel": "Kyria Santiago do Nascimento", "q117": "Sem comentários adicionais.", "status": "Protocolar", "themes": []}, {"row": 59, "id": 67, "cg": "CGCEX", "ca": "CA-GC - Comitê de Assessoramento de Geociências", "ca_code": "CA-GC - Comitê de Assessoramento de Geociências", "ca_name_only": "CA-GC - Comitê de Assessoramento de Geociências", "programas": "PROGRAMA BASICO DE GEOCIÊNCIA", "responsavel": "MARIA DE FATIMA BITENCOURT", "q117": "O CA-GC considera que a proposta de critérios é muito  coerente com as discussões apresentadas anteriormente. Concordamos particularmente com a retirada de peso anteriormente atribuído ao Projeto de Pesquisa, valorizando, antes, a produção do período.\nComo coordenadora do CA, manifesto minha preocupação com a avaliação qualitativa da produção científica, uma vez que não identifiquei nenhum índice adequado para tal fim. Na área de Geociências, a citação, por exemplo, teria que considerar um período longo, já que a repercussão das publicações me parece mais demorada que em outras áreas. \nNo momento, a perspectiva melhor que eu consigo ver é o peso da avaliação sobre a Súmula Curricular, que é elaborada pelo próprio pesquisador, mas reconheço que o critério ainda não me parece maduro.", "status": "Substantiva", "themes": ["Planilha, Indicadores & Lattes", "Pesos & Estrutura RRA", "Pareceres Ad-Hoc & Qualitativo"]}];
+
+    function setTab(tab) {
+      ['visao', 'temas', 'tabela'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tabBtn-' + t).className = (t === tab)
+          ? 'tab-active py-2 px-1 text-sm whitespace-nowrap transition-all'
+          : 'py-2 px-1 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap transition-all';
+      });
+    }
+
+    function renderTemaCards() {
+      const q = document.getElementById('searchTemas').value.toLowerCase().trim();
+      const cg = document.getElementById('filterCGTemas').value;
+      const theme = document.getElementById('filterTemaSelect').value;
+
+      const items = records.filter(r => {
+        if (r.status !== 'Substantiva') return false;
+        if (cg && r.cg !== cg) return false;
+        if (theme && !r.themes.includes(theme)) return false;
+        if (q && !(r.ca + ' ' + r.programas + ' ' + r.q117).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const container = document.getElementById('cardsTemas');
+      if (!items.length) {
+        container.innerHTML = '<div class="col-span-2 text-center py-10 text-slate-400 text-xs">Nenhuma consideração encontrada para os filtros selecionados.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(r => {
+        const tagsHtml = r.themes.map(t => `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-teal-50 text-teal-800 border border-teal-200">${t}</span>`).join('');
+        return `
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${r.cg}</span>
+                  <span class="font-extrabold text-teal-700 text-sm">${r.ca_code}</span>
+                </div>
+              </div>
+              <h3 class="text-xs font-bold text-slate-900 mb-1">${r.ca_name_only}</h3>
+              <p class="text-[11px] text-slate-500 mb-3">${r.programas}</p>
+              <div class="flex flex-wrap gap-1 mb-3">${tagsHtml}</div>
+              <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed max-h-48 overflow-y-auto whitespace-pre-line">${r.q117}</div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px] text-slate-400">
+              <span>Resp: ${r.responsavel}</span>
+              <button onclick="openModal(${r.row})" class="text-teal-700 hover:text-teal-900 font-semibold">Abrir completo →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchAll').value.toLowerCase().trim();
+      const cg = document.getElementById('filterCGAll').value;
+      const st = document.getElementById('filterStatusAll').value;
+
+      const items = records.filter(r => {
+        if (cg && r.cg !== cg) return false;
+        if (st && r.status !== st) return false;
+        if (q && !(r.ca + ' ' + r.programas + ' ' + r.responsavel + ' ' + r.q117).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('tableCount').innerText = items.length;
+      document.getElementById('tableBody').innerHTML = items.map(r => {
+        const badge = r.status === 'Substantiva'
+          ? 'bg-teal-100 text-teal-800 border-teal-300'
+          : (r.status === 'Protocolar' ? 'bg-slate-100 text-slate-700 border-slate-300' : 'bg-amber-50 text-amber-700 border-amber-200');
+        const tagsHtml = r.themes.length
+          ? r.themes.map(t => `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] bg-teal-50 text-teal-800 border border-teal-200 mr-1 mb-1">${t}</span>`).join('')
+          : '<span class="text-slate-400">—</span>';
+        return `
+          <tr class="hover:bg-slate-50 cursor-pointer" onclick="openModal(${r.row})">
+            <td class="py-3 px-4 text-center font-mono text-slate-400">${r.id}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">${r.cg}</span></td>
+            <td class="py-3 px-4 font-semibold text-slate-900">${r.ca_code} • <span class="font-normal text-slate-600">${r.ca_name_only}</span></td>
+            <td class="py-3 px-4 text-slate-600 max-w-xs truncate" title="${r.programas}">${r.programas}</td>
+            <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badge}">${r.status}</span></td>
+            <td class="py-3 px-4">${tagsHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openModal(rowId) {
+      const r = records.find(x => x.row === rowId);
+      if (!r) return;
+      document.getElementById('mCG').innerText = r.cg;
+      document.getElementById('mTitle').innerText = r.ca;
+      document.getElementById('mProgs').innerText = 'Programas: ' + r.programas;
+      document.getElementById('mStatus').innerText = r.status;
+      document.getElementById('mStatus').className = 'px-2.5 py-0.5 rounded-full font-bold ' + (r.status === 'Substantiva' ? 'bg-teal-100 text-teal-800' : 'bg-slate-200 text-slate-700');
+      document.getElementById('mThemes').innerHTML = r.themes.map(t => `<span class="px-2 py-0.5 rounded text-[10px] bg-teal-50 text-teal-800 border border-teal-200">${t}</span>`).join('');
+      document.getElementById('mQ117').innerText = r.q117 || 'Não preenchido.';
+      document.getElementById('mResp').innerText = r.responsavel || 'Não informado';
+      document.getElementById('mRow').innerText = r.row + ' (ID ' + r.id + ')';
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTemaCards();
+      renderTable();
+
+      new Chart(document.getElementById('chartStatus'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Substantiva (36)', 'Protocolar (5)', 'Em branco (17)'],
+          datasets: [{ data: [36, 5, 17], backgroundColor: ['#0d9488', '#94a3b8', '#e2e8f0'], borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { font: { size: 13 } } } } }
+      });
+
+      new Chart(document.getElementById('chartCG'), {
+        type: 'bar',
+        data: {
+          labels: ["CGCHS", "CGCAM", "CGETE", "CGCEX", "CGSAB"],
+          datasets: [
+            { label: 'Substantiva', data: [11, 7, 7, 4, 7], backgroundColor: '#0d9488' },
+            { label: 'Protocolar', data: [2, 1, 1, 0, 1], backgroundColor: '#94a3b8' },
+            { label: 'Em branco', data: [3, 4, 2, 2, 6], backgroundColor: '#e2e8f0' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { x: { stacked: true, grid: { display: false }, ticks: { font: { size: 13 } } }, y: { stacked: true, beginAtZero: true, ticks: { font: { size: 13 } } } },
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 13 } } } }
+        }
+      });
+
+      new Chart(document.getElementById('chartThemes'), {
+        type: 'bar',
+        data: {
+          labels: ["Planilha, Indicadores & Lattes", "Pesos & Estrutura RRA", "Autonomia dos CAs & Anexo I", "Equidade & Ações Afirmativas", "Pareceres Ad-Hoc & Qualitativo", "Outras Considerações"],
+          datasets: [{ label: 'CAs que citam', data: [12, 15, 10, 7, 13, 6], backgroundColor: '#0f766e' }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: { x: { beginAtZero: true, ticks: { stepSize: 2, font: { size: 13 } } }, y: { ticks: { font: { size: 13 } } } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
