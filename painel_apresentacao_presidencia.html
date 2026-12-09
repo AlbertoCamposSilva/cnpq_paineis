@@ -554,7 +554,8 @@
             <option value="Plataforma & Qualidade">Plataforma &amp; Qualidade</option>
           </select>
           <select id="filterNewIndAcesso" onchange="filterNewIndicatorsTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
-            <option value="">Base: Todas</option>
+            <option value="NAO_PAGAS" selected>Não Pagas (exceto Pagas)</option>
+            <option value="">Base: Todas (incl. Pagas)</option>
             <option value="Interna CNPq">Interna CNPq</option>
             <option value="Aberta">Aberta</option>
             <option value="Fechada (Gratuita na web)">Fechada (Gratuita na web)</option>
@@ -652,7 +653,8 @@
         <input type="text" id="searchBySource" oninput="renderBySourceView()" placeholder="Filtrar por fonte ou indicador (ex: Web of Science, SciELO, Lattes, patente)..." class="w-full lg:w-96 px-4 py-2 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500">
         <div class="flex flex-wrap gap-2 w-full lg:w-auto">
           <select id="filterSourceAcesso" onchange="renderBySourceView()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
-            <option value="">Tipo de Acesso: Todos</option>
+            <option value="NAO_PAGAS" selected>Não Pagas (exceto Pagas)</option>
+            <option value="">Tipo de Acesso: Todos (incl. Pagas)</option>
             <option value="Paga">Paga</option>
             <option value="Fechada (Gratuita na web)">Fechada (Gratuita na web)</option>
             <option value="Aberta">Aberta</option>
@@ -1045,7 +1047,8 @@
 
       const filtered = newIndicatorsData.filter(item => {
         if (grp && item.grupo !== grp) return false;
-        if (acesso && item.acesso !== acesso) return false;
+        if (acesso === 'NAO_PAGAS' && item.acesso === 'Paga') return false;
+        if (acesso && acesso !== 'NAO_PAGAS' && item.acesso !== acesso) return false;
         if (fac && item.fac !== fac) return false;
         if (dora && item.dora !== dora) return false;
         if (q && !(item.ind + ' ' + item.grupo + ' ' + item.fonte + ' ' + item.origem + ' ' + item.acesso + ' ' + item.cas).toLowerCase().includes(q)) return false;
@@ -1092,7 +1095,8 @@
 
       const byFonte = {};
       newIndicatorsData.forEach(item => {
-        if (acessoFilter && item.acesso !== acessoFilter) return;
+        if (acessoFilter === 'NAO_PAGAS' && item.acesso === 'Paga') return;
+        if (acessoFilter && acessoFilter !== 'NAO_PAGAS' && item.acesso !== acessoFilter) return;
         if (q && !(item.fonte + ' ' + item.origem + ' ' + item.ind + ' ' + item.cas + ' ' + item.grupo).toLowerCase().includes(q)) return;
         if (!byFonte[item.fonte]) byFonte[item.fonte] = { fonte: item.fonte, acesso: item.acesso, items: [] };
         byFonte[item.fonte].items.push(item);
