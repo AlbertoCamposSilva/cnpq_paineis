@@ -375,11 +375,11 @@
               Indicadores Novos Solicitados (Ainda Não Oferecidos pela TI) — Por Família
             </h3>
             <p class="text-sm sm:text-base text-slate-600 font-medium">
-              Distribuição dos 70 itens não atendidos nos Critérios 1A e 1B (descrições em português; detalhes um a um no Slide 4)
+              Distribuição dos 85 indicadores novos auditados (detalhes um a um, origem da base, facilidade e DORA no Slide 4)
             </p>
           </div>
           <span class="text-sm font-mono font-bold bg-rose-50 text-rose-800 px-3.5 py-1.5 rounded-xl border border-rose-200">
-            Total: 70 Itens
+            Total: 85 Indicadores
           </span>
         </div>
 
@@ -526,128 +526,85 @@
       </div>
     </div>
 
-    <!-- SLIDE 4: NOVOS INDICADORES UNIFICADO (PRIORIZAÇÃO EXECUTIVA x CATÁLOGO GRANULAR) -->
+    <!-- SLIDE 4: LISTA UNIFICADA UM A UM DE NOVOS INDICADORES -->
     <div id="slide-4" class="slide space-y-6">
-      <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 text-white p-6 sm:p-7 rounded-2xl card-shadow border border-emerald-800/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">
-            Auditoria contra o Dicionário Oficial da TI/CNPq (148 campos)
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Novos Indicadores Solicitados pelos CAs</h2>
-          <p class="text-xs sm:text-sm text-slate-300 max-w-3xl">
-            Alterne entre a <strong>Visão Executiva Priorizada (27 grupos — Viabilidade × DORA)</strong> para decisão e o <strong>Catálogo Técnico Granular (70 itens — Custo TI)</strong> para detalhamento operacional.
-          </p>
+      <div class="bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 text-white p-6 sm:p-7 rounded-2xl card-shadow border border-emerald-800/50 space-y-2">
+        <div class="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">
+          Auditoria contra o Dicionário Oficial da TI/CNPq (148 campos)
         </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Novos Indicadores Solicitados pelos CAs (Um a Um)</h2>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-4xl">
+          Lista unificada dos <strong>85 indicadores efetivamente novos</strong> (não existentes nem deriváveis dos 148 campos atuais da TI), com grupo, origem da base de dados (<strong>Interna CNPq</strong>, <strong>Aberta</strong> ou <strong>Paga</strong>), facilidade técnica e atendimento à DORA — ordenados do mais viável e aderente à DORA (topo) ao mais complexo e distante da DORA (base).
+        </p>
+      </div>
 
-        <!-- Seletor de Visão do Slide 4 -->
-        <div class="flex items-center bg-slate-800/90 p-1.5 rounded-xl border border-slate-700 shrink-0 self-start lg:self-center">
-          <button id="btnViewExec4" onclick="setSlide4View('exec')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow transition-all">
-            Visão Executiva (27 Grupos)
-          </button>
-          <button id="btnViewGran4" onclick="setSlide4View('granular')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all">
-            Catálogo Granular (70 Itens)
-          </button>
+      <!-- Filtros -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl card-shadow border border-slate-200 flex flex-col xl:flex-row gap-3 justify-between items-center">
+        <input type="text" id="searchNewInd" oninput="filterNewIndicatorsTable()" placeholder="Buscar por indicador, base, grupo ou CA (ex: patente, SciELO, Lattes, CA-DT)..." class="w-full xl:w-80 px-4 py-2 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+        <div class="flex flex-wrap gap-2 w-full xl:w-auto">
+          <select id="filterNewIndGroup" onchange="filterNewIndicatorsTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
+            <option value="">Todos os Grupos (85)</option>
+            <option value="1A - Bibliográfica e Autoral">1A - Bibliográfica e Autoral</option>
+            <option value="1A - Técnica e Inovação">1A - Técnica e Inovação</option>
+            <option value="1A - Projetos">1A - Projetos</option>
+            <option value="1A - Artística, Eventos e Divulgação">1A - Artística, Eventos e Divulgação</option>
+            <option value="1A - Bases e Métricas Agregadas">1A - Bases e Métricas Agregadas</option>
+            <option value="1B - Formação de RH e Consolidação">1B - Formação de RH e Consolidação</option>
+            <option value="Plataforma & Qualidade">Plataforma &amp; Qualidade</option>
+          </select>
+          <select id="filterNewIndAcesso" onchange="filterNewIndicatorsTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
+            <option value="">Base: Todas</option>
+            <option value="Interna CNPq">Interna CNPq</option>
+            <option value="Aberta">Aberta</option>
+            <option value="Paga">Paga</option>
+          </select>
+          <select id="filterNewIndFac" onchange="filterNewIndicatorsTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
+            <option value="">Facilidade: Todas</option>
+            <option value="Fácil">Fácil</option>
+            <option value="Médio">Médio</option>
+            <option value="Difícil">Difícil</option>
+          </select>
+          <select id="filterNewIndDora" onchange="filterNewIndicatorsTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
+            <option value="">DORA: Todos</option>
+            <option value="Atende">Atende</option>
+            <option value="Médio">Médio</option>
+            <option value="Não atende">Não atende</option>
+          </select>
         </div>
       </div>
 
-      <!-- SUB-VISÃO A: EXECUTIVA PRIORIZADA (27 GRUPOS - VIABILIDADE x DORA) -->
-      <div id="slide4-exec" class="space-y-5">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl card-shadow border border-slate-200 flex flex-col lg:flex-row gap-3 justify-between items-center">
-          <input type="text" id="searchNewInd" oninput="filterNewIndicatorsTable()" placeholder="Buscar por indicador, grupo ou CA (ex: patente, SciELO, CA-DT)..." class="w-full lg:w-96 px-4 py-2 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500">
-          <div class="flex flex-wrap gap-2 w-full lg:w-auto">
-            <select id="filterNewIndGroup" onchange="filterNewIndicatorsTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
-              <option value="">Todos os Grupos</option>
-              <option value="Produção & Autoria">Produção &amp; Autoria</option>
-              <option value="Indexação & Métricas">Indexação &amp; Métricas</option>
-              <option value="Métricas de Impacto">Métricas de Impacto</option>
-              <option value="Patentes & Produtos">Patentes &amp; Produtos</option>
-              <option value="Projetos de Pesquisa">Projetos de Pesquisa</option>
-              <option value="Projetos & Consolidação">Projetos &amp; Consolidação</option>
-              <option value="Formação de RH">Formação de RH</option>
-              <option value="Consolidação da Área">Consolidação da Área</option>
-              <option value="Fontes Bibliométricas">Fontes Bibliométricas</option>
-              <option value="Qualidade da Planilha">Qualidade da Planilha</option>
-              <option value="Plataforma / Lattes">Plataforma / Lattes</option>
-              <option value="Plataforma / Formulário">Plataforma / Formulário</option>
-            </select>
-            <select id="filterNewIndFac" onchange="filterNewIndicatorsTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
-              <option value="">Facilidade: Todas</option>
-              <option value="Fácil">Fácil</option>
-              <option value="Médio">Médio</option>
-              <option value="Difícil">Difícil</option>
-            </select>
-            <select id="filterNewIndDora" onchange="filterNewIndicatorsTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
-              <option value="">DORA: Todos</option>
-              <option value="Atende">Atende</option>
-              <option value="Médio">Médio</option>
-              <option value="Não atende">Não atende</option>
-            </select>
-          </div>
+      <!-- Tabela Única Unificada -->
+      <div class="bg-white rounded-2xl card-shadow border border-slate-200 overflow-hidden">
+        <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 text-xs sm:text-sm text-slate-600 flex flex-wrap justify-between items-center gap-2">
+          <span>Exibindo <strong id="newIndCount">85</strong> de <strong>85</strong> indicadores novos</span>
+          <span class="text-slate-400">Ordenação crescente por prioridade (Facilidade × DORA)</span>
         </div>
-
-        <div class="bg-white rounded-2xl card-shadow border border-slate-200 overflow-hidden">
-          <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 text-xs sm:text-sm text-slate-600 flex flex-wrap justify-between items-center gap-2">
-            <span>Exibindo <strong id="newIndCount">27</strong> de <strong>27</strong> indicadores efetivamente novos</span>
-            <span class="text-slate-400">Ordenação crescente por prioridade (Facilidade × DORA)</span>
-          </div>
-          <div class="overflow-x-auto max-h-[560px] overflow-y-auto custom-scrollbar">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead class="bg-slate-900 text-white sticky top-0 z-10 text-xs uppercase tracking-wider">
-                <tr>
-                  <th class="py-3.5 px-4">Indicador / Campo Solicitado</th>
-                  <th class="py-3.5 px-4 w-44">Grupo</th>
-                  <th class="py-3.5 px-4 w-56">CAs que Pediram</th>
-                  <th class="py-3.5 px-4 w-36 text-center">Facilidade</th>
-                  <th class="py-3.5 px-4 w-36 text-center">Atendimento à DORA</th>
-                </tr>
-              </thead>
-              <tbody id="newIndicatorsBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="bg-slate-100/80 rounded-2xl border border-slate-200 p-5 text-xs sm:text-sm text-slate-700 space-y-2">
-          <h3 class="font-bold text-slate-900">Nota de Auditoria — Pedidos já existentes ou diretamente deriváveis do Dicionário da TI (fora da tabela acima)</h3>
-          <p class="text-slate-600">
-            <strong>Já existem nos 148 campos:</strong> <code>PRODUCOES_EDUC_POP_CT</code>, <code>MEMBRO_EQUIPE_PROJ_*</code>, <code>SUPERV_PD_*</code>, <code>INDICE_H_ISI/SCOPUS_*</code>, <code>INDEX_GOOGLE</code>, <code>ORGANIZ_EVENTOS</code>, <code>ORIENT_TCC_CONCLUIDAS</code>, <code>MEMBRO_CORPO_EDITORIAL</code>, <code>PARTICIP_DGP</code>.
-          </p>
-          <p class="text-slate-600">
-            <strong>Diretamente deriváveis (soma/razão na planilha):</strong> faixas largas de JCR (<strong>CA-QU</strong> <code>&gt;4,5</code>, <strong>CA-FA</strong> <code>&ge;1,5</code>, <strong>CA-MM</strong> sem cruzamento), somatório 1º + último autor (<strong>CA-QU</strong>), artigos ponderados por orientações MS/DS e peso por FI JCR (<strong>CA-ZT</strong>).
-          </p>
+        <div class="overflow-x-auto max-h-[600px] overflow-y-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-900 text-white sticky top-0 z-10 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="py-3.5 px-4">Indicador</th>
+                <th class="py-3.5 px-4 w-48">Grupo</th>
+                <th class="py-3.5 px-4 w-56">Origem / Base de Dados</th>
+                <th class="py-3.5 px-4 w-44">CAs Solicitantes</th>
+                <th class="py-3.5 px-4 w-28 text-center">Facilidade</th>
+                <th class="py-3.5 px-4 w-32 text-center">Atendimento à DORA</th>
+              </tr>
+            </thead>
+            <tbody id="newIndicatorsBody" class="divide-y divide-slate-200 text-slate-700"></tbody>
+          </table>
         </div>
       </div>
 
-      <!-- SUB-VISÃO B: CATÁLOGO GRANULAR (70 ITENS - CUSTO & VIABILIDADE TI) -->
-      <div id="slide4-granular" class="space-y-5 hidden">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl card-shadow border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div class="text-xs sm:text-sm text-slate-600">
-            <strong class="text-slate-900">Catálogo Técnico Granular (70 itens)</strong> — detalhamento item a item nos Critérios 1A e 1B com estimativa de viabilidade técnica e custo aproximado para a TI.
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="searchMissing" type="text" placeholder="Buscar indicador ou CA..." oninput="filterMissingTable()" class="bg-white border-2 border-slate-300 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none w-52">
-            <select id="filterMissingFam" onchange="filterMissingTable()" class="bg-white border-2 border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-medium">
-              <option value="">Todas as Famílias (70)</option>
-            </select>
-            <span id="missingCount" class="text-xs font-mono bg-rose-100 text-rose-900 px-3 py-1.5 rounded-xl font-bold">70 itens</span>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 card-shadow overflow-hidden">
-          <div class="overflow-x-auto max-h-[580px] overflow-y-auto custom-scrollbar">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead class="bg-slate-900 text-white sticky top-0 z-10 text-xs uppercase tracking-wider select-none">
-                <tr>
-                  <th onclick="sortMissing('fam')" class="py-3 px-4 cursor-pointer hover:bg-slate-800 transition-colors">Família / Critério <span id="sort-fam" class="ml-1 text-slate-400">⇅</span></th>
-                  <th onclick="sortMissing('desc')" class="py-3 px-4 cursor-pointer hover:bg-slate-800 transition-colors">Descrição do Indicador <span id="sort-desc" class="ml-1 text-slate-400">⇅</span></th>
-                  <th onclick="sortMissing('cas')" class="py-3 px-3 cursor-pointer hover:bg-slate-800 transition-colors">CAs Solicitantes <span id="sort-cas" class="ml-1 text-slate-400">⇅</span></th>
-                  <th onclick="sortMissing('viab')" class="py-3 px-4 cursor-pointer hover:bg-slate-800 transition-colors">Viabilidade Técnica <span id="sort-viab" class="ml-1 text-blue-300">▲</span></th>
-                  <th onclick="sortMissing('custo')" class="py-3 px-4 cursor-pointer hover:bg-slate-800 transition-colors">Custo Aproximado <span id="sort-custo" class="ml-1 text-slate-400">⇅</span></th>
-                </tr>
-              </thead>
-              <tbody id="missingTableBody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
+      <!-- Nota de Auditoria -->
+      <div class="bg-slate-100/80 rounded-2xl border border-slate-200 p-5 text-xs sm:text-sm text-slate-700 space-y-2">
+        <h3 class="font-bold text-slate-900">Nota de Auditoria — Pedidos já existentes ou diretamente deriváveis do Dicionário da TI (fora da tabela acima)</h3>
+        <p class="text-slate-600">
+          <strong>Já existem nos 148 campos:</strong> <code>PRODUCOES_EDUC_POP_CT</code>, <code>MEMBRO_EQUIPE_PROJ_*</code>, <code>SUPERV_PD_*</code>, <code>INDICE_H_ISI/SCOPUS_*</code>, <code>INDEX_GOOGLE</code>, <code>ORGANIZ_EVENTOS</code>, <code>ORIENT_TCC_CONCLUIDAS</code>, <code>MEMBRO_CORPO_EDITORIAL</code>, <code>PARTICIP_DGP</code>.
+        </p>
+        <p class="text-slate-600">
+          <strong>Diretamente deriváveis (soma/razão na planilha):</strong> faixas largas de JCR (<strong>CA-QU</strong> <code>&gt;4,5</code>, <strong>CA-FA</strong> <code>&ge;1,5</code>, <strong>CA-MM</strong> sem cruzamento), somatório 1º + último autor (<strong>CA-QU</strong>), artigos ponderados por orientações MS/DS e peso por FI JCR (<strong>CA-ZT</strong>).
+        </p>
       </div>
     </div>
 
@@ -866,34 +823,34 @@
         '1A - Projetos': 'bg-blue-600',
         '1A - Artística, Eventos e Divulgação': 'bg-amber-600',
         '1A - Bases e Métricas Agregadas': 'bg-teal-600',
-        '1B - Formação de RH e Consolidação': 'bg-purple-600'
+        '1B - Formação de RH e Consolidação': 'bg-purple-600',
+        'Plataforma & Qualidade': 'bg-emerald-600'
       };
       const groups = {};
-      missingData.forEach(item => {
-        if (!groups[item.fam]) groups[item.fam] = [];
-        groups[item.fam].push(item);
+      newIndicatorsData.forEach(item => {
+        if (!groups[item.grupo]) groups[item.grupo] = [];
+        groups[item.grupo].push(item);
       });
       const chart = document.getElementById('missingFamiliesChart');
-      const sel = document.getElementById('filterMissingFam');
+      if (!chart) return;
       chart.innerHTML = '';
       Object.keys(groups).forEach(fam => {
         const list = groups[fam];
-        const pct = ((list.length / missingData.length) * 100).toFixed(1);
-        const examples = list.slice(0, 4).map(x => x.desc.split(' (')[0]).join(', ') + (list.length > 4 ? '...' : '');
+        const pct = ((list.length / newIndicatorsData.length) * 100).toFixed(1);
+        const examples = list.slice(0, 4).map(x => x.ind.split(' (')[0]).join(', ') + (list.length > 4 ? '...' : '');
         const barColor = famColors[fam] || 'bg-slate-600';
         chart.innerHTML += `
           <div class="space-y-1">
             <div class="flex justify-between items-center text-sm font-bold">
-              <span>${fam} <span class="text-slate-500 text-xs font-normal">(${examples})</span></span>
-              <span class="font-mono text-slate-900 font-black">${list.length} (${pct}%)</span>
+              <span class="text-slate-800">${fam}</span>
+              <span class="font-mono text-slate-700">${list.length} (${pct}%)</span>
             </div>
-            <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden"><div class="${barColor} h-3.5 rounded-full" style="width: ${pct}%"></div></div>
+            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+              <div class="${barColor} h-3 rounded-full" style="width: ${pct}%"></div>
+            </div>
+            <div class="text-xs text-slate-500 truncate">${examples}</div>
           </div>
         `;
-        const opt = document.createElement('option');
-        opt.value = fam;
-        opt.innerText = `${fam} (${list.length})`;
-        sel.appendChild(opt);
       });
     }
 
@@ -1011,53 +968,30 @@
       renderTable(filtered);
     }
 
-    const newIndicatorsData = [
-      { ind: 'Remoção de duplicidades de artigos na Planilha', grupo: 'Qualidade da Planilha', cas: 'CA-SA', fac: 'Fácil', dora: 'Atende' },
-      { ind: '3 campos na Súmula Curricular (3A, 3B, 3C) e opção "não se aplica" para DT', grupo: 'Plataforma / Formulário', cas: 'CA-BF, CA-EL, CA-MD', fac: 'Fácil', dora: 'Atende' },
-      { ind: 'ART_MENOR_IGUAL_5_AUTORES (artigos com até 5 autores)', grupo: 'Produção & Autoria', cas: 'CA-AC', fac: 'Fácil', dora: 'Atende' },
-      { ind: 'Incluir penúltimo autor em ART_ULTIMO_AUTOR', grupo: 'Produção & Autoria', cas: 'CA-EQ', fac: 'Fácil', dora: 'Atende' },
-      { ind: 'Projetos de Ensino e de Inovação (COORD/PARTICIP_PROJETOS_ENSINO, INOVACAO) e filtro por projetos concluídos', grupo: 'Projetos de Pesquisa', cas: 'CA-DC, CA-DT', fac: 'Fácil', dora: 'Atende' },
-      { ind: 'Orientação de IC concluída com bolsa', grupo: 'Formação de RH', cas: 'CA-MS', fac: 'Fácil', dora: 'Atende' },
-      { ind: 'Orientações IT, TCC em andamento, Especialização, Extensão, Técnica, Monitoria; Bancas de TCC e Mestrado Profissional', grupo: 'Formação de RH', cas: 'CA-DT', fac: 'Fácil', dora: 'Atende' },
-      { ind: 'Aba analítica por artigo (NME_RH, SEQAUTORIA, JCR, QTDEAUTORES)', grupo: 'Produção & Autoria', cas: 'CA-GE, CA-EC', fac: 'Fácil', dora: 'Médio' },
-      { ind: 'Distinção de patentes: depositada vs. concedida vs. licenciada (e Invenção vs. Modelo de Utilidade)', grupo: 'Patentes & Produtos', cas: 'CA-EC, CA-EE, CA-AG, CA-MA, CA-DT', fac: 'Médio', dora: 'Atende' },
-      { ind: 'Projetos de pesquisa com financiamento (separar de bolsas IC/MS/DS)', grupo: 'Projetos de Pesquisa', cas: 'CA-AG, CA-BO, CA-MS, CA-EF, CA-MM', fac: 'Médio', dora: 'Atende' },
-      { ind: 'Consolidação: Editor-Chefe/Associado separado, Coordenador de Laboratório, Diretoria de Associações, Comitês de FAPs, Parecerista ad-hoc / Revisor, Org. exposições/feiras/olimpíadas', grupo: 'Consolidação da Área', cas: 'CA-GC, CA-AE, CA-ED, CA-LL, CA-DC, CA-AC, CA-DT', fac: 'Médio', dora: 'Atende' },
-      { ind: 'Traduções, artigos aceitos, prefácio/posfácio, partituras, entrevistas/mídia, redes sociais web, relatório de pesquisa, marca registrada, assessoria/consultoria, part. societária, conselho científico, mentoria empreendedora, curso curta duração, material didático', grupo: 'Patentes & Produtos', cas: 'CA-HI, CA-DT, CA-CS', fac: 'Médio', dora: 'Atende' },
-      { ind: 'Bases externas abertas/regionais: SciELO, OpenAlex, Latindex, DOAJ, Redalyc, Diadorim, MIAR, BRAPCI, CUIDEN, REPEC, IDEAS, ECONLINT, APA, SELL, Sucupira/CAPES', grupo: 'Fontes Bibliométricas', cas: 'CA-SN, CA-DC, CA-ED, CA-EF, CA-AC, CA-AE, CA-DI, CA-SA, CA-CS, CA-PS', fac: 'Médio', dora: 'Atende' },
-      { ind: 'Campo opcional de declaração de gênero no Lattes', grupo: 'Plataforma / Lattes', cas: 'CA-QU', fac: 'Médio', dora: 'Atende' },
-      { ind: 'Explicitar versão do Qualis (2021–2024) na Planilha', grupo: 'Qualidade da Planilha', cas: 'CA-EP', fac: 'Fácil', dora: 'Não atende' },
-      { ind: 'Faixa ART_JCR_MAIOR_IGUAL_7_E_MEIO e MEDIA_AUTORES_JCR_MAIOR_1_E_MEIO', grupo: 'Indexação & Métricas', cas: 'CA-FA', fac: 'Fácil', dora: 'Não atende' },
-      { ind: 'Cruzamento JCR × nº de autores (1–7, 8–10, >10) × 1º/último autor', grupo: 'Produção & Autoria', cas: 'CA-MM', fac: 'Fácil', dora: 'Não atende' },
-      { ind: 'Faixas JCR (<1,8; <5,0; >5,0) × Coautor vs. 1º/Último Autor', grupo: 'Indexação & Métricas', cas: 'CA-MP', fac: 'Fácil', dora: 'Não atende' },
-      { ind: 'Autor de correspondência', grupo: 'Produção & Autoria', cas: 'CA-AL, CA-QU', fac: 'Difícil', dora: 'Atende' },
-      { ind: 'Coordenação e participação em comitês de normas técnicas', grupo: 'Projetos & Consolidação', cas: 'CA-EC', fac: 'Difícil', dora: 'Atende' },
-      { ind: 'Campo de indexação (JCR / Scopus / SciELO) e percentil do JCR na área', grupo: 'Indexação & Métricas', cas: 'CA-SN', fac: 'Médio', dora: 'Médio' },
-      { ind: 'Quartis SJR / SCImago (Q1–Q4, últimos 3 anos, por área)', grupo: 'Indexação & Métricas', cas: 'CA-BO, CA-AE, CA-EM, CA-MA, CA-GC', fac: 'Médio', dora: 'Não atende' },
-      { ind: 'Quartis Web of Science (Q1–Q4)', grupo: 'Indexação & Métricas', cas: 'CA-EC', fac: 'Médio', dora: 'Não atende' },
-      { ind: 'Quartis SPELL (Q1–Q4) e Academic Journal Guide / ABS (*4..1)', grupo: 'Indexação & Métricas', cas: 'CA-AE', fac: 'Médio', dora: 'Não atende' },
-      { ind: 'FWCI (Scopus/SciVal), Beamplot (WoS), Top citation percentiles, Top 25% journals, Colaboração Internacional/Empresa', grupo: 'Métricas de Impacto', cas: 'CA-EC, CA-EN', fac: 'Difícil', dora: 'Médio' },
-      { ind: 'Índice MCQ (MathSciNet / AMS)', grupo: 'Indexação & Métricas', cas: 'CA-MA', fac: 'Difícil', dora: 'Não atende' },
-      { ind: 'Índice h5 (Google Scholar)', grupo: 'Métricas de Impacto', cas: 'CA-PS', fac: 'Difícil', dora: 'Não atende' }
-    ];
+    const newIndicatorsData = [{"ind": "Apresentação de obra artística/cultural", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Apresentação de palestra ou conferência", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Apresentação de trabalho em evento científico", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Curso de curta duração ministrado", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Divulgação científica em redes sociais e web", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Entrevistas, mesas-redondas e programas na mídia", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Manutenção de obra artística", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Maquete ou modelo arquitetônico/técnico", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Partitura musical publicada", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Produção artística em artes cênicas (separada por linguagem)", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Produção artística em artes visuais (separada por linguagem)", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Produção artística em música (separada por linguagem)", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Textos publicados em jornais ou revistas (não científicos)", "grupo": "1A - Artística, Eventos e Divulgação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Artigos aceitos para publicação (ainda não publicados)", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Artigos com até 5 autores (ART_MENOR_IGUAL_5_AUTORES)", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-AC", "fac": "Fácil", "dora": "Atende"}, {"ind": "Desenvolvimento de material didático ou instrucional", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Editoração de livros, periódicos ou anais", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Incluir penúltimo autor em ART_ULTIMO_AUTOR", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-EQ", "fac": "Fácil", "dora": "Atende"}, {"ind": "Posfácio de obra científica ou técnica", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Prefácio de obra científica ou técnica", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Relatório técnico de pesquisa", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Tradução publicada de livro ou artigo", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT, CA-HI", "fac": "Fácil", "dora": "Atende"}, {"ind": "Coordenação de projeto de desenvolvimento concluído", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Coordenação de projeto de extensão concluído", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Coordenação de projeto de pesquisa concluído", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Coordenação e participação em projeto de ensino", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DC, CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Coordenação e participação em projetos de inovação", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DC", "fac": "Fácil", "dora": "Atende"}, {"ind": "Membro em projeto de desenvolvimento concluído", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Membro em projeto de extensão concluído", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Membro em projeto de pesquisa concluído", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Produtos técnicos e tecnológicos diversos", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Trabalhos técnicos especializados", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Bancas de TCC e separação Mestrado Acadêmico vs. Profissional", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Orientação de Iniciação Científica concluída com bolsa", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-MS", "fac": "Fácil", "dora": "Atende"}, {"ind": "Orientações de Especialização concluídas e em andamento", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Orientações de Extensão, Monitoria e Técnica (concluídas/andamento)", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Orientações de Iniciação Tecnológica (IT) concluídas e em andamento", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Orientações de TCC em andamento", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "Participação em bancas de comissões julgadoras / concursos", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Fácil", "dora": "Atende"}, {"ind": "3 campos separados na Súmula Curricular (3A, 3B e 3C)", "grupo": "Plataforma & Qualidade", "origem": "Plataforma Carlos Chagas", "acesso": "Interna CNPq", "cas": "CA-BF", "fac": "Fácil", "dora": "Atende"}, {"ind": "Opção 'não se aplica' para bolsas DT no formulário", "grupo": "Plataforma & Qualidade", "origem": "Plataforma Carlos Chagas", "acesso": "Interna CNPq", "cas": "CA-EL, CA-MD", "fac": "Fácil", "dora": "Atende"}, {"ind": "Remoção de duplicidades de artigos na Planilha de Produção", "grupo": "Plataforma & Qualidade", "origem": "Planilha TI / Lattes", "acesso": "Interna CNPq", "cas": "CA-SA", "fac": "Fácil", "dora": "Atende"}, {"ind": "Aba analítica por artigo (NME_RH, SEQAUTORIA, JCR, QTDEAUTORES)", "grupo": "1A - Bibliográfica e Autoral", "origem": "Lattes + Web of Science (JCR)", "acesso": "Paga", "cas": "CA-EC, CA-GE", "fac": "Fácil", "dora": "Médio"}, {"ind": "Indexação em BRAPCI (Ciência da Informação)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "BRAPCI", "acesso": "Aberta", "cas": "CA-AC", "fac": "Médio", "dora": "Atende"}, {"ind": "Indexação em CUIDEN (Enfermagem)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "Fundación Index (CUIDEN)", "acesso": "Aberta", "cas": "CA-EF", "fac": "Médio", "dora": "Atende"}, {"ind": "Indexação em RePEc / IDEAS / EconLit", "grupo": "1A - Bases e Métricas Agregadas", "origem": "RePEc / IDEAS (abertas) e EconLit (paga)", "acesso": "Aberta", "cas": "CA-AE", "fac": "Médio", "dora": "Atende"}, {"ind": "Indexação em SciELO", "grupo": "1A - Bases e Métricas Agregadas", "origem": "SciELO", "acesso": "Aberta", "cas": "CA-AC, CA-AE, CA-DC, CA-DI, CA-ED, CA-EF, CA-SN", "fac": "Médio", "dora": "Atende"}, {"ind": "Indexação em bases abertas/regionais (Latindex, DOAJ, Redalyc, Diadorim, MIAR)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "Latindex / DOAJ / Redalyc / Diadorim / MIAR", "acesso": "Aberta", "cas": "CA-DI", "fac": "Médio", "dora": "Atende"}, {"ind": "OpenAlex (citações abertas, FWCI aberto e verificação de artigos)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "OpenAlex", "acesso": "Aberta", "cas": "13 CAs", "fac": "Médio", "dora": "Atende"}, {"ind": "Pareceres técnicos/científicos emitidos", "grupo": "1A - Bibliográfica e Autoral", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-LL", "fac": "Médio", "dora": "Atende"}, {"ind": "Projetos de pesquisa com financiamento externo (separar de bolsas IC/MS/DS)", "grupo": "1A - Projetos", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-AE, CA-AG, CA-BO, CA-EF, CA-MM, CA-MS", "fac": "Médio", "dora": "Atende"}, {"ind": "Distinção entre patentes depositadas, concedidas e licenciadas", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes / INPI", "acesso": "Aberta", "cas": "CA-AG, CA-EC, CA-EE, CA-MA", "fac": "Médio", "dora": "Atende"}, {"ind": "Inovações sociais e acervos de pesquisa", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-CS", "fac": "Médio", "dora": "Atende"}, {"ind": "Marca registrada", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes / INPI", "acesso": "Aberta", "cas": "CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Mentoria empreendedora", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Participação em conselho científico ou consultivo", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Participação societária em empresa ou startup", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes / Receita", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Patentes de invenção (separadas das demais)", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes / INPI", "acesso": "Aberta", "cas": "CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Patentes de modelo de utilidade (separadas das demais)", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes / INPI", "acesso": "Aberta", "cas": "CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Serviços de assessoria técnica/científica", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Serviços de consultoria prestados", "grupo": "1A - Técnica e Inovação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Coordenação de laboratório de pesquisa", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-GC", "fac": "Médio", "dora": "Atende"}, {"ind": "Diretoria ou conselho de sociedades/associações científicas", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-AC, CA-AE, CA-ED, CA-GE", "fac": "Médio", "dora": "Atende"}, {"ind": "Editor-chefe ou editor associado de periódico científico", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-AE, CA-GC", "fac": "Médio", "dora": "Atende"}, {"ind": "Organização específica de congressos, exposições, feiras e mesas-redondas", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-AC, CA-DT", "fac": "Médio", "dora": "Atende"}, {"ind": "Revisor / parecerista ad hoc de periódicos e agências de fomento", "grupo": "1B - Formação de RH e Consolidação", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-AC, CA-DC, CA-DT, CA-LL", "fac": "Médio", "dora": "Atende"}, {"ind": "Campo opcional de declaração de gênero no Currículo Lattes", "grupo": "Plataforma & Qualidade", "origem": "Currículo Lattes", "acesso": "Interna CNPq", "cas": "CA-QU", "fac": "Médio", "dora": "Atende"}, {"ind": "Faixa ART_JCR_MAIOR_IGUAL_7_E_MEIO e MEDIA_AUTORES_JCR_MAIOR_1_E_MEIO", "grupo": "1A - Bases e Métricas Agregadas", "origem": "Web of Science / JCR (Clarivate)", "acesso": "Paga", "cas": "CA-FA", "fac": "Fácil", "dora": "Não atende"}, {"ind": "Faixas JCR (<1,8; <5,0; >5,0) cruzadas com Coautor vs. 1º/Último Autor", "grupo": "1A - Bases e Métricas Agregadas", "origem": "Web of Science / JCR (Clarivate)", "acesso": "Paga", "cas": "CA-MP", "fac": "Fácil", "dora": "Não atende"}, {"ind": "Cruzamento JCR × nº de autores (1–7, 8–10, >10) × 1º/último autor", "grupo": "1A - Bibliográfica e Autoral", "origem": "Lattes + Web of Science (JCR)", "acesso": "Paga", "cas": "CA-MM", "fac": "Fácil", "dora": "Não atende"}, {"ind": "Explicitar versão do Qualis utilizada na Planilha (2021–2024)", "grupo": "Plataforma & Qualidade", "origem": "CAPES (Sucupira / Qualis)", "acesso": "Aberta", "cas": "CA-EP", "fac": "Fácil", "dora": "Não atende"}, {"ind": "Autor de correspondência (Corresponding Author)", "grupo": "1A - Bibliográfica e Autoral", "origem": "CrossRef / OpenAlex / PubMed", "acesso": "Aberta", "cas": "CA-AL, CA-QU", "fac": "Difícil", "dora": "Atende"}, {"ind": "Coordenação e participação em comitê de normas técnicas", "grupo": "1A - Projetos", "origem": "Não estruturado no Lattes (ABNT/ISO)", "acesso": "Aberta", "cas": "CA-EC", "fac": "Difícil", "dora": "Atende"}, {"ind": "Campo de indexação consolidado (JCR / Scopus / SciELO) na Planilha", "grupo": "1A - Bases e Métricas Agregadas", "origem": "WoS (Paga) + Scopus (Paga) + SciELO (Aberta)", "acesso": "Paga", "cas": "CA-SN", "fac": "Médio", "dora": "Médio"}, {"ind": "Academic Journal Guide — Lista AJG/ABS (*4, 4, 3, 2, 1)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "CABS (Academic Journal Guide)", "acesso": "Paga", "cas": "CA-AE", "fac": "Médio", "dora": "Não atende"}, {"ind": "Percentil do JCR do periódico na sua área de inserção", "grupo": "1A - Bases e Métricas Agregadas", "origem": "Web of Science / JCR (Clarivate)", "acesso": "Paga", "cas": "CA-SN", "fac": "Médio", "dora": "Não atende"}, {"ind": "Quartis Q1–Q4 da Web of Science (Clarivate)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "Web of Science / JCR (Clarivate)", "acesso": "Paga", "cas": "CA-EC", "fac": "Médio", "dora": "Não atende"}, {"ind": "Quartis Q1–Q4 da base SPELL (ANPAD)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "SPELL / ANPAD", "acesso": "Aberta", "cas": "CA-AE", "fac": "Médio", "dora": "Não atende"}, {"ind": "SCImago Institutions Rankings (SIR)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "SCImago (SIR público)", "acesso": "Aberta", "cas": "11 CAs", "fac": "Médio", "dora": "Não atende"}, {"ind": "SCImago Journal Rank (SJR) e Quartis Q1–Q4 / intervalos", "grupo": "1A - Bases e Métricas Agregadas", "origem": "SCImago / Scopus (SJR público)", "acesso": "Aberta", "cas": "24 CAs (ex.: CA-AE, CA-BO, CA-EM, CA-GC, CA-MA)", "fac": "Médio", "dora": "Não atende"}, {"ind": "Base bibliográfica APA (PsycINFO)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "APA / PsycINFO", "acesso": "Paga", "cas": "CA-PS", "fac": "Difícil", "dora": "Médio"}, {"ind": "InCites e Author Impact Beamplot Summary (Clarivate)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "InCites / Web of Science (Clarivate)", "acesso": "Paga", "cas": "13 CAs (incl. CA-EC)", "fac": "Difícil", "dora": "Médio"}, {"ind": "SciVal Analytics (FWCI, Top 10%/25%, colaboração internacional/empresa)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "SciVal / Scopus (Elsevier)", "acesso": "Paga", "cas": "19 CAs (incl. CA-EC, CA-EN)", "fac": "Difícil", "dora": "Médio"}, {"ind": "Mathematical Citation Quotient (MCQ — MathSciNet)", "grupo": "1A - Bases e Métricas Agregadas", "origem": "MathSciNet / AMS", "acesso": "Paga", "cas": "CA-MA", "fac": "Difícil", "dora": "Não atende"}, {"ind": "Índice h5 de periódicos no Google Scholar Metrics", "grupo": "1A - Bases e Métricas Agregadas", "origem": "Google Scholar Metrics (sem API oficial)", "acesso": "Aberta", "cas": "CA-PS", "fac": "Difícil", "dora": "Não atende"}];
 
     function filterNewIndicatorsTable() {
       const q = document.getElementById('searchNewInd').value.toLowerCase().trim();
       const grp = document.getElementById('filterNewIndGroup').value;
+      const acesso = document.getElementById('filterNewIndAcesso').value;
       const fac = document.getElementById('filterNewIndFac').value;
       const dora = document.getElementById('filterNewIndDora').value;
 
       const filtered = newIndicatorsData.filter(item => {
         if (grp && item.grupo !== grp) return false;
+        if (acesso && item.acesso !== acesso) return false;
         if (fac && item.fac !== fac) return false;
         if (dora && item.dora !== dora) return false;
-        if (q && !(item.ind + ' ' + item.grupo + ' ' + item.cas).toLowerCase().includes(q)) return false;
+        if (q && !(item.ind + ' ' + item.grupo + ' ' + item.origem + ' ' + item.acesso + ' ' + item.cas).toLowerCase().includes(q)) return false;
         return true;
       });
 
       document.getElementById('newIndCount').innerText = filtered.length;
       const tbody = document.getElementById('newIndicatorsBody');
       tbody.innerHTML = filtered.map(item => {
+        const acessoBadge = item.acesso === 'Interna CNPq'
+          ? 'bg-blue-50 text-blue-800 border-blue-200'
+          : (item.acesso === 'Aberta' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200');
         const facBadge = item.fac === 'Fácil'
           ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
           : (item.fac === 'Médio' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300');
@@ -1066,36 +1000,21 @@
           : (item.dora === 'Médio' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300');
         return `
           <tr class="hover:bg-slate-50 transition-colors">
-            <td class="py-3.5 px-4 font-semibold text-slate-900">${item.ind}</td>
-            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${item.grupo}</span></td>
-            <td class="py-3.5 px-4 text-slate-600 text-xs font-medium">${item.cas}</td>
-            <td class="py-3.5 px-4 text-center"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${facBadge}">${item.fac}</span></td>
-            <td class="py-3.5 px-4 text-center"><span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${doraBadge}">${item.dora}</span></td>
+            <td class="py-3 px-4 font-semibold text-slate-900">${item.ind}</td>
+            <td class="py-3 px-4"><span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${item.grupo}</span></td>
+            <td class="py-3 px-4">
+              <div class="text-xs font-medium text-slate-800">${item.origem}</div>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold border ${acessoBadge}">${item.acesso}</span>
+            </td>
+            <td class="py-3 px-4 text-slate-600 text-xs font-medium">${item.cas}</td>
+            <td class="py-3 px-4 text-center"><span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${facBadge}">${item.fac}</span></td>
+            <td class="py-3 px-4 text-center"><span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${doraBadge}">${item.dora}</span></td>
           </tr>
         `;
       }).join('');
     }
 
-    function setSlide4View(mode) {
-      const execEl = document.getElementById('slide4-exec');
-      const granEl = document.getElementById('slide4-granular');
-      const btnExec = document.getElementById('btnViewExec4');
-      const btnGran = document.getElementById('btnViewGran4');
-      if (mode === 'exec') {
-        execEl.classList.remove('hidden');
-        granEl.classList.add('hidden');
-        btnExec.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow transition-all';
-        btnGran.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all';
-      } else {
-        execEl.classList.add('hidden');
-        granEl.classList.remove('hidden');
-        btnGran.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white shadow transition-all';
-        btnExec.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all';
-      }
-    }
-
     renderMissingFamiliesChart();
-    filterMissingTable();
     filterNewIndicatorsTable();
     renderTable(caData);
     goToSlide(1);
